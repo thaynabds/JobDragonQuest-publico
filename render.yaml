@@ -1,0 +1,29 @@
+# Deploy privado no Render (plano gratuito): só a API. O banco fica no Neon e o painel na Vercel (docs/deploy.md).
+services:
+  - type: web
+    name: jobdragonquest-api
+    runtime: docker
+    plan: free
+    region: ohio
+    rootDir: src/jobdragonquest-api
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /actuator/health
+    autoDeploy: true
+    envVars:
+      - key: JOBDRAGONQUEST_DB_URL
+        value: jdbc:postgresql://ep-calm-truth-bdpat1o3.c-8.us-east-2.aws.neon.tech/neondb?sslmode=require
+      - key: JOBDRAGONQUEST_DB_USER
+        value: neondb_owner
+      # Senha do banco: colada à mão no painel do Render, nunca no repositório.
+      - key: JOBDRAGONQUEST_DB_PASSWORD
+        sync: false
+      - key: JOBDRAGONQUEST_JWT_SECRET
+        generateValue: true
+      # Só este e-mail consegue criar conta.
+      - key: JOBDRAGONQUEST_ALLOWED_EMAILS
+        value: thaynabdstec@gmail.com
+      - key: JOBDRAGONQUEST_ALLOWED_ORIGINS
+        value: https://jobdragonquest.vercel.app
+      - key: JOBDRAGONQUEST_PORT
+        value: "8080"
