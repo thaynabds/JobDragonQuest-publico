@@ -1,4 +1,4 @@
-# Deploy privado no Render (plano gratuito): só a API. O banco fica no Neon e o painel na Vercel (docs/deploy.md).
+# Deploy privado no Render (plano gratuito): API e painel. O banco fica no Neon (docs/deploy.md).
 services:
   - type: web
     name: jobdragonquest-api
@@ -24,6 +24,25 @@ services:
       - key: JOBDRAGONQUEST_ALLOWED_EMAILS
         value: thaynabdstec@gmail.com
       - key: JOBDRAGONQUEST_ALLOWED_ORIGINS
-        value: https://jobdragonquest.vercel.app
+        value: https://jobdragonquest.onrender.com
       - key: JOBDRAGONQUEST_PORT
         value: "8080"
+
+  # Painel (site estático gratuito). /api/* é encaminhado para a API, então login e cookie ficam no mesmo endereço.
+  - type: web
+    name: jobdragonquest
+    runtime: static
+    rootDir: src/jobdragonquest-web
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+    routes:
+      - type: rewrite
+        source: /api/*
+        destination: https://jobdragonquest-api.onrender.com/api/*
+      - type: rewrite
+        source: /*
+        destination: /index.html
