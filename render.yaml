@@ -12,17 +12,17 @@ services:
     autoDeploy: true
     envVars:
       - key: JOBDRAGONQUEST_DB_URL
-        value: jdbc:postgresql://ep-calm-truth-bdpat1o3.c-8.us-east-2.aws.neon.tech/neondb?sslmode=require
+        sync: false
       - key: JOBDRAGONQUEST_DB_USER
-        value: neondb_owner
+        sync: false
       # Senha do banco: colada à mão no painel do Render, nunca no repositório.
       - key: JOBDRAGONQUEST_DB_PASSWORD
         sync: false
       - key: JOBDRAGONQUEST_JWT_SECRET
         generateValue: true
-      # Só este e-mail consegue criar conta.
+      # E-mails que podem criar conta: definidos no painel do Render, fora do repositório.
       - key: JOBDRAGONQUEST_ALLOWED_EMAILS
-        value: thaynabdstec@gmail.com
+        sync: false
       - key: JOBDRAGONQUEST_ALLOWED_ORIGINS
         value: https://jobdragonquest.onrender.com
       - key: JOBDRAGONQUEST_PORT

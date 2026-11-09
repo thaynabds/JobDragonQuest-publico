@@ -13,7 +13,7 @@ class ResumeParserTest {
 
     private static final String CV = """
             Maria Exemplo
-            maria@exemplo.dev  (81) 90000-0000
+            maria@exemplo.dev
             R E S U M O   P R O F I S S I O N A L
             Pessoa desenvolvedora Java.
             EXPERIÊNCIA PROFISSIONAL
