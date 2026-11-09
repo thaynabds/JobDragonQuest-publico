@@ -112,7 +112,7 @@ export function SourcesPage() {
               <tr>
                 <th>{t("sources.kind")}</th>
                 <th>{t("sources.name")}</th>
-                <th>{t("sources.target")}</th>
+                <th>{t("sources.target")} <span className="info-tip inline"><button type="button" aria-label={t("help.sources.target")}>i</button><span role="tooltip">{t("help.sources.target")}</span></span></th>
                 <th />
               </tr>
             </thead>
@@ -175,10 +175,10 @@ export function SourcesPage() {
                 {profiles.data?.length === 0 && <span className="muted">{t("jobs.noProfiles")}</span>}
               </div>
             </fieldset>
-            <Field label={t("sources.frequency")}>
+            <Field label={t("sources.frequency")} info={t("help.sources.frequency")}>
               <FrequencyInput value={frequency} onChange={setFrequency} label={t("sources.frequency")} />
             </Field>
-            <Field label={t("sources.keywords")} hint={t("sources.keywordsHint")} wide>
+            <Field label={t("sources.keywords")} info={t("help.sources.keywords")} hint={t("sources.keywordsHint")} wide>
               <input value={keywords} onChange={(e) => setKeywords(e.target.value)} />
             </Field>
           </div>

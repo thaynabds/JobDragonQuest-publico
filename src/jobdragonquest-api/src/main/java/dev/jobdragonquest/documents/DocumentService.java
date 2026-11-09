@@ -191,6 +191,9 @@ public class DocumentService {
         String extension = switch (type) {
             case PDF -> ".pdf";
             case DOCX -> ".docx";
+            case ODT -> ".odt";
+            case XLSX -> ".xlsx";
+            case ODS -> ".ods";
             case TEXT -> ".txt";
             case PNG -> ".png";
             case JPEG -> ".jpg";

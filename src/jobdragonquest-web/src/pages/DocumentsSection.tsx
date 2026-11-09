@@ -8,7 +8,7 @@ import { useAsync } from "../utils/useAsync";
 
 const MAX_BYTES = 5 * 1024 * 1024;
 const ACCEPT =
-  ".pdf,.docx,.txt,.png,.jpg,.jpeg,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,image/png,image/jpeg";
+  ".pdf,.docx,.odt,.xlsx,.ods,.csv,.tsv,.txt,.md,.markdown,.png,.jpg,.jpeg";
 
 interface Draft {
   kind: "COURSE" | "CERTIFICATION";
@@ -124,6 +124,7 @@ export function DocumentsSection({ profileId, onAdded }: { profileId: string; on
   return (
     <Card title={t("documents.title")}>
       <p className="muted small">{t("documents.intro")}</p>
+      <p className="small"><strong>{t("documents.formats")}</strong></p>
       {notice && (
         <Notice tone={notice.tone} onClose={() => setNotice(null)}>
           {notice.text}
