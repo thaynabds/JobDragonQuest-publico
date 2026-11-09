@@ -135,6 +135,8 @@ export interface Entry {
 export interface Answer {
   question: string;
   answer: string;
+  category?: string | null;
+  updatedOn?: string | null;
 }
 
 /** Campos do perfil que não dependem do formato de idioma (iguais na edição e na resposta). */
@@ -857,6 +859,8 @@ export interface ProfileOptions {
   military?: "YES" | "NO" | "PREFER_NOT_TO_SAY" | null;
   diversity?: (typeof DIVERSITY_OPTIONS)[number][] | null;
   diversityOther?: string[] | null;
+  drivingLicense?: string | null;
+  securityClearance?: string | null;
   resumeHidden?: (typeof RESUME_FIELDS)[number][] | null;
   softSkills?: string[] | null;
   contactHours?: { day: string; slots: { start: string; end: string }[] }[] | null;
@@ -865,4 +869,35 @@ export interface ProfileOptions {
   documentsInJobLanguage?: boolean | null;
   autoTranslate?: boolean | null;
   translations?: { language: string; headline: string | null; summary: string | null; coverLetter: string | null }[] | null;
+}
+
+export interface ContestStage {
+  title: string;
+  date: string | null;
+  deadline: string | null;
+  status: "PLANNED" | "OPEN" | "DONE" | "MISSED" | "NOT_APPLICABLE";
+  url: string | null;
+  note: string | null;
+}
+
+export interface ContestInput {
+  name: string;
+  organ: string | null;
+  board: string | null;
+  notice: string | null;
+  roleName: string | null;
+  stateCode?: string | null;
+  city?: string | null;
+  registration: string | null;
+  searchName: string | null;
+  validUntil: string | null;
+  notes: string | null;
+  stages: ContestStage[];
+}
+
+export interface Contest extends ContestInput {
+  id: string;
+  watches: { id: string; url: string; label: string | null; status: string; lastCheckedAt: string | null }[];
+  documents: { url: string; status: string; readAt: string }[];
+  matches: { url: string; kind: string; confidence: "HIGH" | "MEDIUM"; line: string; foundAt: string }[];
 }
