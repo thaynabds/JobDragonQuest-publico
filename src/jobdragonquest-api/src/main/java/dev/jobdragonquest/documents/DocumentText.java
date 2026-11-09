@@ -94,6 +94,8 @@ final class DocumentText {
             }
             PDFTextStripper stripper = new PDFTextStripper();
             stripper.setEndPage(MAX_PDF_PAGES);
+            // Na ordem visual da página: sem isso, currículo com blocos e colunas sai embaralhado.
+            stripper.setSortByPosition(true);
             return stripper.getText(document);
         } catch (IOException | RuntimeException ex) {
             if (ex instanceof DomainException domain) {
@@ -103,6 +105,7 @@ final class DocumentText {
         }
     }
 
+    /** O prefixo do XML varia conforme o programa que gerou o arquivo ({@code w:}, {@code ns0:}...). */
     private static String docx(byte[] data) {
         try (ZipInputStream zip = new ZipInputStream(new ByteArrayInputStream(data))) {
             ZipEntry entry;
@@ -110,7 +113,8 @@ final class DocumentText {
                 if ("word/document.xml".equals(entry.getName())) {
                     byte[] xml = readLimited(zip, MAX_DOCX_XML);
                     String text = new String(xml, StandardCharsets.UTF_8)
-                            .replaceAll("</w:p>", "\n").replaceAll("<w:tab/>", "\t").replaceAll("<w:br/>", "\n");
+                            .replaceAll("(?s)<(\\w+:)?Fallback\\b.*?</(\\w+:)?Fallback>", "")
+                            .replaceAll("</(\\w+:)?p>", "\n").replaceAll("<(\\w+:)?tab\\s*/>", "\t").replaceAll("<(\\w+:)?br\\b[^>]*/>", "\n");
                     return HtmlUtils.htmlUnescape(TAGS.matcher(text).replaceAll(""));
                 }
             }
