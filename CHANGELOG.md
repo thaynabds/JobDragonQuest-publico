@@ -16,7 +16,11 @@ repositório principal; a lista completa está em [docs/historico-issues-prs.md]
 - Base de perguntas de triagem, central de ajuda, exportação CSV, exclusão de conta, filtro por idioma da vaga e preenchimento de formulário pela extensão (#192).
 - Francês, italiano, chinês, japonês, hindi, árabe, bengali, russo e indonésio nas telas principais; o restante aparece em inglês (#192).
 
+### Alterado
+- O painel de acessibilidade próprio deu lugar ao AccessAbility Widget 2.3.0; as preferências ficam neste navegador (#196).
+
 ### Corrigido
+- O painel de avisos não alarga mais a tela (#194).
 - Método HTTP não aceito responde 405 em vez de 500 (#190).
 
 ## [0.6.2] - 2026-11-09
