@@ -19,7 +19,7 @@ class ProfileOptionsTest extends ApiTestSupport {
         String token = newUser();
         String id = read(postJson(token, "/api/v1/profiles", withOptions("""
                 {"targetSeniorities":["INTERN","JUNIOR","MID"],"locationRadiusKm":50,"jobLanguages":["pt","en"],
-                 "coverLetterMode":"GENERATED","phoneCountryCode":"+55","phone":"81 90000-0000","phoneWhatsapp":true,
+                 "coverLetterMode":"GENERATED","phoneCountryCode":"+55","phone":"000","phoneWhatsapp":true,
                  "socialName":"Nome Social","diversity":["WOMAN"],"softSkills":["Comunicação"],"birthDate":"2000-01-31",
                  "military":"PREFER_NOT_TO_SAY","salaryMin":1000,"salaryMax":2000,
                  "contactHours":[{"day":"MONDAY","slots":[{"start":"08:00","end":"12:00"}]}],"resumeVisible":["CONTACT","SOFT_SKILLS"]}"""))
