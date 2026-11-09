@@ -1132,7 +1132,8 @@ input, select, textarea { max-width: 100%; min-width: 0; }
 .page-header h1 { min-width: 0; }
 .form-row .field, .form-row .field-with-info { flex: 1 1 min(220px, 100%); min-width: 0; }
 .password-input button { white-space: nowrap; flex: none; }
-.bell-panel { max-width: calc(100vw - 16px); max-height: min(80vh, 640px); overflow-y: auto; }
+/* Fixo na janela: nunca empurra a página nem cria rolagem horizontal, em qualquer largura. */
+.bell-panel { position: fixed; top: 3.75rem; left: auto; right: 8px; width: min(420px, calc(100vw - 16px)); max-width: calc(100vw - 16px); max-height: min(80vh, 640px); overflow-x: hidden; overflow-y: auto; }
 .info-tip [role="tooltip"] { max-width: calc(100vw - 32px); }
 .topbar-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
