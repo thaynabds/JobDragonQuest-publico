@@ -33,6 +33,48 @@ class CareerTest extends ApiTestSupport {
     }
 
     @Test
+    void itemEscondidoSaiDoCurriculoEDadoSensivelSoComPermissao() throws Exception {
+        String token = newUser();
+        String body = """
+                {"name":"Escolhas","seniority":"JUNIOR","headline":"Some","summary":"Fica",
+                 "skills":[{"name":"Java","level":4},{"name":"Cobol","level":1,"showInResume":false}],
+                 "languages":[{"code":"en","level":"B2","showInResume":false}],
+                 "entries":[{"kind":"PROJECT","title":"Visivel","extraUrls":["https://exemplo.test/a","https://exemplo.test/b"]},
+                            {"kind":"PROJECT","title":"Oculto","showInResume":false}],
+                 "options":{"resumeHidden":["HEADLINE"],"birthDate":"2000-01-02","gpa":"3.5","resumeVisible":["GPA"],
+                            "diversityOther":["Texto livre"],
+                            "extraLinks":[{"label":"A","url":"https://exemplo.test/um"},
+                                          {"label":"B","url":"https://exemplo.test/dois","showInResume":false}]}}""";
+        String profile = read(postJson(token, "/api/v1/profiles", body).andExpect(status().isCreated()), "$.id");
+        getJson(token, "/api/v1/profiles/" + profile).andExpect(jsonPath("$.entries[0].extraUrls.length()").value(2));
+        getJson(token, "/api/v1/profiles/" + profile + "/resume")
+                .andExpect(jsonPath("$.headline").doesNotExist())
+                .andExpect(jsonPath("$.summary").value("Fica"))
+                .andExpect(jsonPath("$.skills[*].name").value(not(hasItem("Cobol"))))
+                .andExpect(jsonPath("$.languages.length()").value(0))
+                .andExpect(jsonPath("$.other[*].title").value(not(hasItem("Oculto"))))
+                .andExpect(jsonPath("$.links").value(hasItem("https://exemplo.test/um")))
+                .andExpect(jsonPath("$.links").value(not(hasItem("https://exemplo.test/dois"))))
+                .andExpect(jsonPath("$.extras[0].section").value("GPA"))
+                .andExpect(jsonPath("$.extras.length()").value(1));
+    }
+
+    @Test
+    void linkExtraDoItemNaoAceitaJavascript() throws Exception {
+        String token = newUser();
+        postJson(token, "/api/v1/profiles", """
+                {"name":"X","seniority":"JUNIOR","entries":[{"kind":"PROJECT","title":"T","extraUrls":["javascript:alert(1)"]}]}""")
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void metodoNaoAceitoResponde405() throws Exception {
+        String token = newUser();
+        String profile = read(postJson(token, "/api/v1/profiles", PROFILE).andExpect(status().isCreated()), "$.id");
+        postJson(token, "/api/v1/profiles/" + profile + "/resume", "{}").andExpect(status().isMethodNotAllowed());
+    }
+
+    @Test
     void resumeAndLetterUseOnlyProfileDataAndHighlightWhatTheJobAsks() throws Exception {
         String token = newUser();
         String profile = read(postJson(token, "/api/v1/profiles", PROFILE).andExpect(status().isCreated()), "$.id");
