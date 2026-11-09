@@ -12,6 +12,7 @@ import java.util.Set;
 import java.util.regex.Pattern;
 
 import dev.jobdragonquest.common.domain.WorkMode;
+import dev.jobdragonquest.common.text.MultilingualTerms;
 import dev.jobdragonquest.common.text.TextNormalizer;
 import dev.jobdragonquest.jobs.JobSnapshot;
 import dev.jobdragonquest.matching.MatchResult.Blocker;
@@ -197,6 +198,13 @@ public final class PreferenceFilters {
         if (needle.isEmpty()) {
             return false;
         }
+        if (MultilingualTerms.equivalents(needle).size() > 1) {
+            return MultilingualTerms.equivalents(needle).stream().anyMatch(term -> literalWords(normalizedText, term));
+        }
+        return literalWords(normalizedText, needle);
+    }
+
+    private static boolean literalWords(String normalizedText, String needle) {
         return Pattern.compile("(?<![\\p{L}\\p{N}])" + Pattern.quote(needle) + "(?![\\p{L}\\p{N}])").matcher(normalizedText).find();
     }
 
