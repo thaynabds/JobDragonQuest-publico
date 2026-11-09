@@ -887,4 +887,7 @@ export const es: Messages = {
   "documents.formats": "Formatos que puedo leer: PDF, Word (.docx), OpenDocument (.odt), hojas de cálculo (.xlsx, .ods, .csv, .tsv), texto (.txt), Markdown (.md) y fotos (.png, .jpg). Word (.doc) y Excel (.xls) antiguos: guárdalos como .docx o .xlsx antes.",
   "auth.attemptsLeft": "Te quedan {count} intento(s) antes de un bloqueo temporal.",
   "error.account_locked": "Demasiados intentos erróneos. Acceso bloqueado por {minutes} minuto(s). Si olvidaste la contraseña, usa \"¿Olvidaste tu contraseña?\".",
+  "documentKind.DIPLOMA": "Diploma",
+  "documentKind.TRANSCRIPT": "Historial académico",
+  "documentKind.MEDICAL_REPORT": "Informe médico",
 };

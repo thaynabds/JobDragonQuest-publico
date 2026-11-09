@@ -887,4 +887,7 @@ export const en: Messages = {
   "documents.formats": "Formats I can read: PDF, Word (.docx), OpenDocument (.odt), spreadsheets (.xlsx, .ods, .csv, .tsv), text (.txt), Markdown (.md) and photos (.png, .jpg). Old Word (.doc) and Excel (.xls): save as .docx or .xlsx first.",
   "auth.attemptsLeft": "You have {count} attempt(s) left before a temporary lock.",
   "error.account_locked": "Too many wrong attempts. Sign-in locked for {minutes} minute(s). If you forgot your password, use \"Forgot your password?\".",
+  "documentKind.DIPLOMA": "Diploma",
+  "documentKind.TRANSCRIPT": "Transcript",
+  "documentKind.MEDICAL_REPORT": "Medical report",
 };

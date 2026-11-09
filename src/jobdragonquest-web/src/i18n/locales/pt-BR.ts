@@ -886,6 +886,9 @@ export const ptBR = {
   "documents.formats": "Formatos que consigo ler: PDF, Word (.docx), OpenDocument (.odt), planilhas (.xlsx, .ods, .csv, .tsv), texto (.txt), Markdown (.md) e fotos (.png, .jpg). Word antigo (.doc) e Excel antigo (.xls): salve em .docx ou .xlsx antes.",
   "auth.attemptsLeft": "Você ainda tem {count} tentativa(s) antes de um bloqueio temporário.",
   "error.account_locked": "Muitas tentativas erradas. Entrada bloqueada por {minutes} minuto(s). Se esqueceu a senha, use \"Esqueceu sua senha?\".",
+  "documentKind.DIPLOMA": "Diploma",
+  "documentKind.TRANSCRIPT": "Histórico escolar",
+  "documentKind.MEDICAL_REPORT": "Laudo médico",
 };
 
 export type MessageKey = keyof typeof ptBR;
