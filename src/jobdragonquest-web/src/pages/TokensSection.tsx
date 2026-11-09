@@ -24,7 +24,7 @@ export function TokensSection() {
     setBusy(true);
     setMessage(null);
     try {
-      setCreated((await api.createToken({ name: name.trim(), days })).data);
+      setCreated((await api.createToken(days === 0 ? { name: name.trim(), neverExpires: true } : { name: name.trim(), days })).data);
       setCopied(false);
       setName("");
       tokens.reload();
@@ -88,6 +88,7 @@ export function TokensSection() {
                 {t("tokens.daysOption", { days: option })}
               </option>
             ))}
+            <option value={0}>{t("tokens.never")}</option>
           </select>
         </Field>
         <Button type="submit" variant="primary" disabled={busy || !name.trim()}>
@@ -119,7 +120,7 @@ export function TokensSection() {
                     <code>{token.prefix}</code>
                   </td>
                   <td>{formatDate(token.createdAt)}</td>
-                  <td>{formatDate(token.expiresAt)}</td>
+                  <td>{token.expiresAt ? formatDate(token.expiresAt) : t("tokens.never")}</td>
                   <td>{formatDate(token.lastUsedAt, true)}</td>
                   <td>{token.active ? <Badge tone="good">{t("tokens.active")}</Badge> : <Badge>{t("tokens.inactive")}</Badge>}</td>
                   <td>
