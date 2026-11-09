@@ -58,6 +58,8 @@ public record ProfileOptions(
         Answer military,
         @Size(max = 6) Set<@NotNull Diversity> diversity,
         @Size(max = 30) List<@NotBlank @Size(max = 120) String> diversityOther,
+        @Size(max = 120) String drivingLicense,
+        @Size(max = 120) String securityClearance,
         // Currículo
         @Size(max = 50) List<@NotBlank @Size(max = 80) String> softSkills,
         @Size(max = 7) List<@Valid @NotNull ContactDay> contactHours,

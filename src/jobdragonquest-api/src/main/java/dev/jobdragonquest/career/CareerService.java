@@ -21,6 +21,7 @@ import dev.jobdragonquest.jobs.JobDtos.JobResponse;
 import dev.jobdragonquest.jobs.JobDtos.RequirementDto;
 import dev.jobdragonquest.jobs.JobRequirement;
 import dev.jobdragonquest.jobs.JobService;
+import dev.jobdragonquest.common.text.TextLanguage;
 import dev.jobdragonquest.jobs.JobSnapshot;
 import dev.jobdragonquest.profiles.ProfileDtos.LanguageView;
 import dev.jobdragonquest.profiles.ProfileOptions;

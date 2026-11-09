@@ -155,7 +155,7 @@ public class ProfileService {
         Set<EmploymentType> types = r.employmentTypes() == null || r.employmentTypes().isEmpty()
                 ? EnumSet.noneOf(EmploymentType.class) : EnumSet.copyOf(r.employmentTypes());
         List<ProfileAnswer> answers = nullToEmpty(r.answers()).stream()
-                .map(a -> new ProfileAnswer(a.question().strip(), a.answer().strip())).toList();
+                .map(a -> new ProfileAnswer(a.question().strip(), a.answer().strip()).details(blankToNull(a.category()), a.updatedOn())).toList();
         boolean disability = Boolean.TRUE.equals(r.disability());
         if (r.options() != null && r.options().extraLinks() != null) {
             r.options().extraLinks().forEach(extra -> link(extra.url()));
