@@ -60,7 +60,9 @@ test("todas as telas cabem em todas as larguras", async ({ page }) => {
   const rotas = ["/", "/candidaturas", "/revisao", "/vagas", `/vagas/${dados.vaga}`, "/fontes", "/perfis", "/perfis/novo", `/perfis/${dados.perfil}`, `/perfis/${dados.perfil}/curriculo`, "/carreira", "/configuracoes"];
   for (const rota of rotas) {
     await page.goto(rota);
-    await page.waitForLoadState("networkidle");
+    // Os avisos consultam a API o tempo todo: não dá para esperar a rede parar.
+    await page.locator("h1, h3").first().waitFor();
+    await page.waitForTimeout(1200);
     await conferir(rota);
   }
 
