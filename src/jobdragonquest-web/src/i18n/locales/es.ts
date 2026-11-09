@@ -856,6 +856,7 @@ export const es: Messages = {
   "assistants.item.aprendizado": "Aprendizaje y capacitación",
   "assistants.item.mercado": "Panorama del mercado",
   "assistants.item.treinar_triagem": "Revisar respuestas de selección",
+  "assistants.item.acompanhar_email": "Seguir correos de candidaturas",
   "assistants.item.otimizar_busca": "Mejorar la búsqueda",
   "assistants.field.jobTitle": "Cargo",
   "assistants.field.years": "Años de experiencia",

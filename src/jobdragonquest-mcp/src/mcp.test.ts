@@ -394,3 +394,12 @@ describe("assistentes por MCP", () => {
     expect(ferramenta!.schema.safeParse({ assistente: "apagar_tudo" }).success).toBe(false);
   });
 });
+
+describe("e-mail pela IA", () => {
+  it("o roteiro proíbe apagar e enviar", async () => {
+    const ferramenta = TOOLS.find((t) => t.name === "jobdragonquest_assistente");
+    const r = (await ferramenta!.run(undefined as never, { assistente: "acompanhar_email" } as never)) as { objetivo: string };
+    expect(r.objetivo).toContain("nunca apague");
+    expect(r.objetivo).toContain("Só leia");
+  });
+});

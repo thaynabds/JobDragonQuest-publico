@@ -14,6 +14,7 @@ export const ASSISTENTES = {
   aprendizado: "Liste competências pedidas para o cargo-alvo e recomende cursos e certificações, priorizando opções gratuitas, comparando com o que o perfil já tem.",
   mercado: "Resuma o mercado para o cargo e local: demanda, competências e tendências. Use jobdragonquest_mercado e separe dados da conta de conhecimento geral.",
   treinar_triagem: "Revise as perguntas de triagem do perfil: aponte respostas vazias, antigas ou contraditórias e proponha novas redações para a pessoa aprovar.",
+  acompanhar_email: "Com o conector de e-mail que a pessoa já ligou nesta IA, busque mensagens sobre candidaturas. Compare com jobdragonquest_listar_candidaturas, mostre o que encontrou e, com a aprovação da pessoa, registre com jobdragonquest_atualizar_etapa, jobdragonquest_adicionar_nota e jobdragonquest_registrar_contato. Só leia: nunca apague, arquive, responda ou envie e-mail. Silêncio não é reprovação. Não copie senhas, códigos ou tokens que apareçam nas mensagens. Se não houver conector de e-mail, diga como ligar um.",
   otimizar_busca: "Analise perfil, fontes e vagas recentes e sugira mudanças que tragam mais vagas adequadas: títulos, locais, nível, palavras-chave e idiomas.",
 } as const;
 
