@@ -1,3 +1,7 @@
+import { AssistantsPage } from "./pages/AssistantsPage";
+import { ContestsPage } from "./pages/ContestsPage";
+import { HelpPage } from "./pages/HelpPage";
+import { ScreeningPage } from "./pages/ScreeningPage";
 import { BrowserRouter, Route, Routes } from "react-router";
 
 import { A11yAccountSync } from "./a11y/A11yAccountSync";
@@ -44,6 +48,10 @@ function Routed() {
         <Route path="perfis/:id" element={<ProfileEditorPage />} />
         <Route path="perfis/:id/curriculo" element={<ResumePage />} />
         <Route path="carreira" element={<CareerPage />} />
+        <Route path="assistentes" element={<AssistantsPage />} />
+        <Route path="triagem" element={<ScreeningPage />} />
+        <Route path="concursos" element={<ContestsPage />} />
+        <Route path="ajuda" element={<HelpPage />} />
         <Route path="configuracoes" element={<SettingsPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>

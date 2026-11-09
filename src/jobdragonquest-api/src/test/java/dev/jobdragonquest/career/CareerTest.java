@@ -68,6 +68,25 @@ class CareerTest extends ApiTestSupport {
     }
 
     @Test
+    void excluirContaExigeSenhaEApagaOsDados() throws Exception {
+        String token = newUser();
+        postJson(token, "/api/v1/profiles", PROFILE).andExpect(status().isCreated());
+        postJson(token, "/api/v1/me/delete", "{\"currentPassword\":\"senha-errada-123456\"}").andExpect(status().is4xxClientError());
+        getJson(token, "/api/v1/profiles").andExpect(status().isOk());
+        postJson(token, "/api/v1/me/delete", "{\"currentPassword\":\"" + PASSWORD + "\"}").andExpect(status().isNoContent());
+        getJson(token, "/api/v1/profiles").andExpect(jsonPath("$.length()").value(0));
+    }
+
+    @Test
+    void idiomaDaVagaForaDaListaBloqueia() {
+        var filters = new dev.jobdragonquest.profiles.ProfileSnapshot.Filters(java.util.List.of(), java.util.List.of(), java.util.List.of(),
+                java.util.Set.of(), java.util.Set.of(), null, null, null, java.util.Set.of("pt"));
+        org.assertj.core.api.Assertions.assertThat(dev.jobdragonquest.matching.PreferenceFilters.hardBlockers(filters, "A", "Engineer",
+                "You will work with the team and our product, and experience for the role are welcome to you"))
+                .extracting(b -> b.code()).contains("JOB_LANGUAGE");
+    }
+
+    @Test
     void metodoNaoAceitoResponde405() throws Exception {
         String token = newUser();
         String profile = read(postJson(token, "/api/v1/profiles", PROFILE).andExpect(status().isCreated()), "$.id");

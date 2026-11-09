@@ -76,7 +76,7 @@ public final class ProfileDtos {
             @Size(max = 50) List<@NotBlank @Size(max = 80) String> includeKeywords,
             @Size(max = 50) List<@NotBlank @Size(max = 80) String> excludeKeywords,
             @Size(max = 20) List<@NotBlank @Size(max = 120) String> industries,
-            @Size(max = 50) List<@Valid @NotNull AnswerDto> answers,
+            @Size(max = 500) List<@Valid @NotNull AnswerDto> answers,
             AutomationMode automationMode,
             @Valid ProfileOptions options) {
     }
@@ -124,7 +124,8 @@ public final class ProfileDtos {
             @Size(max = 50) List<@NotBlank @Size(max = 2048) String> extraUrls) {
     }
 
-    public record AnswerDto(@NotBlank @Size(max = 500) String question, @NotBlank @Size(max = 4000) String answer) {
+    public record AnswerDto(@NotBlank @Size(max = 500) String question, @NotBlank @Size(max = 4000) String answer,
+            @Size(max = 60) String category, LocalDate updatedOn) {
     }
 
     public record SkillView(String name, int level, Integer years, Integer months, Integer days, BigDecimal totalYears, boolean showInResume) {
@@ -161,7 +162,7 @@ public final class ProfileDtos {
                     d.availableFrom(), d.currentSalary(), d.salaryPeriod(), d.linkedinUrl(), d.githubUrl(), d.portfolioUrl(),
                     d.websiteUrl(), d.coverLetter(), d.disability(), d.disabilityDetails(), d.workAuthorization(),
                     d.employmentTypes(), d.excludedCompanies(), d.includeKeywords(), d.excludeKeywords(), d.industries(),
-                    d.answers().stream().map(a -> new AnswerDto(a.getQuestion(), a.getAnswer())).toList(),
+                    d.answers().stream().map(a -> new AnswerDto(a.getQuestion(), a.getAnswer(), a.getCategory(), a.getUpdatedOn())).toList(),
                     p.getCreatedAt(), p.getUpdatedAt(), p.getVersion(), p.getAutomationMode(), d.options());
         }
 

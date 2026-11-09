@@ -128,6 +128,8 @@ export function ProfileOptionsSection({ value, onChange }: { value: ProfileOptio
             {text("birthDate", "options.birthDate", 10, "date")}
             {check("over18", "options.over18")}
             {text("gpa", "options.gpa", 10)}
+            {text("drivingLicense", "options.drivingLicense", 120)}
+            {text("securityClearance", "options.securityClearance", 120)}
             <Field label={t("options.military")}>
               <select value={o.military ?? ""} onChange={(e) => set({ military: (e.target.value || null) as ProfileOptions["military"] })}>
                 <option value="">{t("common.none")}</option>
