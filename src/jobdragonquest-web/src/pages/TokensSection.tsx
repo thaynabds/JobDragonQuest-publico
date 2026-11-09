@@ -78,10 +78,10 @@ export function TokensSection() {
         </Notice>
       )}
       <form className="form-row" onSubmit={(event) => void submit(event)}>
-        <Field label={t("tokens.name")}>
+        <Field label={t("tokens.name")} info={t("help.tokens.name")}>
           <input value={name} onChange={(event) => setName(event.target.value)} maxLength={80} required placeholder={t("tokens.namePlaceholder")} />
         </Field>
-        <Field label={t("tokens.days")}>
+        <Field label={t("tokens.days")} info={t("help.tokens.days")}>
           <select value={days} onChange={(event) => setDays(Number(event.target.value))}>
             {DAY_OPTIONS.map((option) => (
               <option key={option} value={option}>

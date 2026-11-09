@@ -1109,3 +1109,10 @@ a:focus-visible {
 
 .sidebar.open { transform: translateX(0); visibility: visible; }
 @media print { .topbar, .menu-backdrop { display: none; } }
+
+.field-with-info { position: relative; }
+.info-tip { position: absolute; top: 0; right: 0; }
+.info-tip button { width: 1.25rem; height: 1.25rem; padding: 0; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: inherit; font: italic 700 0.75rem serif; cursor: help; }
+.info-tip [role="tooltip"] { display: none; position: absolute; z-index: 50; right: 0; top: 1.5rem; width: min(280px, 70vw); padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); box-shadow: 0 4px 16px rgb(0 0 0 / 25%); font-size: 0.85rem; font-weight: 400; }
+.info-tip:hover [role="tooltip"], .info-tip:focus-within [role="tooltip"] { display: block; }
+.info-tip.inline { position: relative; display: inline-block; margin-left: 0.35rem; }

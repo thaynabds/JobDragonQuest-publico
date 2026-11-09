@@ -24,12 +24,12 @@ export function ProfileOptionsSection({ value, onChange }: { value: ProfileOptio
     return current.includes(item) ? current.filter((x) => x !== item) : [...current, item];
   };
   const text = (field: keyof ProfileOptions, key: string, max: number, type = "text") => (
-    <Field label={k(key)}>
+    <Field label={k(key)} info={key === "options.socialName" ? t("help.options.socialName") : key === "options.gpa" ? t("help.options.gpa") : undefined}>
       <input type={type} maxLength={max} value={(o[field] as string | null | undefined) ?? ""} onChange={(e) => set({ [field]: blank(e.target.value) })} />
     </Field>
   );
   const number = (field: keyof ProfileOptions, key: string) => (
-    <Field label={k(key)}>
+    <Field label={k(key)} info={key === "options.salaryFrom" ? t("help.options.salaryFrom") : undefined}>
       <input type="number" min={0} step="0.01" value={(o[field] as number | null | undefined) ?? ""} onChange={(e) => set({ [field]: money(e.target.value) })} />
     </Field>
   );
@@ -83,7 +83,7 @@ export function ProfileOptionsSection({ value, onChange }: { value: ProfileOptio
             </fieldset>
             {list("timeZones", "options.timeZones")}
             {list("jobLanguages", "options.jobLanguages")}
-            <Field label={t("options.radius")}>
+            <Field label={t("options.radius")} info={t("help.options.radius")}>
               <input type="number" min={0} max={1000} value={o.locationRadiusKm ?? ""} onChange={(e) => set({ locationRadiusKm: e.target.value === "" ? null : Number(e.target.value) })} />
             </Field>
           </>
@@ -97,7 +97,7 @@ export function ProfileOptionsSection({ value, onChange }: { value: ProfileOptio
                 <option value="OWN">{t("options.letterOwn")}</option>
               </select>
             </Field>
-            <Field label={t("options.writingStyle")} wide>
+            <Field label={t("options.writingStyle")} info={t("help.options.writingStyle")} wide>
               <textarea rows={2} maxLength={1000} value={o.writingStyle ?? ""} onChange={(e) => set({ writingStyle: blank(e.target.value) })} />
             </Field>
             {text("phoneCountryCode", "options.phoneCountryCode", 8)}

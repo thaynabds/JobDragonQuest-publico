@@ -226,6 +226,7 @@ export const api = {
     request<void>("/api/v1/auth/recover", { method: "POST", body, anonymous: true }),
   recoveryStatus: () => request<{ remaining: number }>("/api/v1/me/recovery-codes"),
   newRecoveryCodes: (currentPassword: string) => request<{ codes: string[] }>("/api/v1/me/recovery-codes", { method: "POST", body: { currentPassword } }),
+  currencyRates: () => request<{ base: string; updatedAt: string; rates: Record<string, number> }>("/api/v1/currency/rates"),
   markAllRead: () =>
     request<{ count: number }>("/api/v1/notifications/read-all", {
       method: "POST",
