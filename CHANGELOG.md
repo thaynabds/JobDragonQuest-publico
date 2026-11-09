@@ -6,6 +6,8 @@ repositório principal; a lista completa está em [docs/historico-issues-prs.md]
 
 ## [Não lançado]
 
+## [0.6.0] - 2026-11-09
+
 ### Adicionado
 - Conta: ver senha, permanecer conectado, alterar nome, e-mail e senha, e códigos de recuperação para quem esquecer a senha (#172).
 - Perfil: níveis aceitos, fusos, idiomas, raio, telefones, nacionalidades, faixa salarial, nome social, diversidade, horários de contato, competências comportamentais, links extras e escolha do que aparece no currículo (#172).
@@ -149,7 +151,8 @@ repositório principal; a lista completa está em [docs/historico-issues-prs.md]
 - Núcleo da API: contas, perfis, vagas, compatibilidade, candidaturas de qualquer origem, Kanban, pendências e auditoria,
   rodando no PostgreSQL local.
 
-[Não lançado]: https://github.com/thaynabds/JobDragonQuest-publico/compare/v0.5.1...develop
+[Não lançado]: https://github.com/thaynabds/JobDragonQuest-publico/compare/v0.6.0...develop
+[0.6.0]: https://github.com/thaynabds/JobDragonQuest-publico/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/thaynabds/JobDragonQuest-publico/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/thaynabds/JobDragonQuest-publico/compare/v0.4.2...v0.5.0
 [0.4.2]: https://github.com/thaynabds/JobDragonQuest-publico/compare/v0.4.1...v0.4.2
