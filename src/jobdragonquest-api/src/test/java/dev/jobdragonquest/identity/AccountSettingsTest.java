@@ -163,4 +163,18 @@ class AccountSettingsTest extends ApiTestSupport {
         attempt(email, PASSWORD).andExpect(status().isOk());
         attempt(email, "senha-errada").andExpect(jsonPath("$.attemptsLeft").value(4));
     }
+
+    /** Abrir muitas páginas em seguida não pode derrubar a sessão. */
+    @Test
+    void manyRefreshesInARowKeepTheSession() throws Exception {
+        String email = email();
+        register(email);
+        var login = mvc.perform(post("/api/v1/auth/login").contentType(MediaType.APPLICATION_JSON).content("""
+                {"email":"%s","password":"%s"}""".formatted(email, PASSWORD))).andReturn().getResponse();
+        jakarta.servlet.http.Cookie cookie = login.getCookie(AuthController.REFRESH_COOKIE);
+        for (int i = 0; i < 15; i++) {
+            var refreshed = mvc.perform(post("/api/v1/auth/refresh").cookie(cookie)).andExpect(status().isOk()).andReturn().getResponse();
+            cookie = refreshed.getCookie(AuthController.REFRESH_COOKIE);
+        }
+    }
 }

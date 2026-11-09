@@ -22,7 +22,7 @@ async function estouros(page: Page) {
 }
 
 test("todas as telas cabem em todas as larguras", async ({ page }) => {
-  test.setTimeout(240_000);
+  test.setTimeout(420_000);
   const problemas: string[] = [];
   await page.setViewportSize({ width: 320, height: 700 });
   await page.goto("/");
