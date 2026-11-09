@@ -855,6 +855,7 @@ export const ptBR = {
   "assistants.item.aprendizado": "Aprendizado e qualificação",
   "assistants.item.mercado": "Panorama do mercado",
   "assistants.item.treinar_triagem": "Revisar respostas de triagem",
+  "assistants.item.acompanhar_email": "Acompanhar e-mails de candidaturas",
   "assistants.item.otimizar_busca": "Melhorar a busca de vagas",
   "assistants.field.jobTitle": "Cargo",
   "assistants.field.years": "Anos de experiência",

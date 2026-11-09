@@ -856,6 +856,7 @@ export const en: Messages = {
   "assistants.item.aprendizado": "Learning and upskilling",
   "assistants.item.mercado": "Market overview",
   "assistants.item.treinar_triagem": "Review screening answers",
+  "assistants.item.acompanhar_email": "Track application emails",
   "assistants.item.otimizar_busca": "Improve job search",
   "assistants.field.jobTitle": "Job title",
   "assistants.field.years": "Years of experience",

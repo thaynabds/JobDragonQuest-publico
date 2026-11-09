@@ -18,6 +18,7 @@ const ASSISTANTS: { id: string; fields: readonly string[] }[] = [
   { id: "aprendizado", fields: [...COMMON, "targetTitle", "targetIndustry"] },
   { id: "mercado", fields: COMMON },
   { id: "treinar_triagem", fields: [] },
+  { id: "acompanhar_email", fields: [] },
   { id: "otimizar_busca", fields: [] },
 ];
 
