@@ -1138,8 +1138,8 @@ input, select, textarea { max-width: 100%; min-width: 0; }
 
 @media (max-width: 860px) {
   .two-columns { grid-template-columns: minmax(0, 1fr); }
-  .kanban { scroll-snap-type: x proximity; }
-  .kanban > * { scroll-snap-align: start; }
+  .board { scroll-snap-type: x proximity; }
+  .column { flex-basis: min(280px, 82vw); scroll-snap-align: start; }
 }
 
 @media (max-width: 640px) {
