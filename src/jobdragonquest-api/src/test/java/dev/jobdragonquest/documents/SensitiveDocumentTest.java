@@ -17,7 +17,7 @@ class SensitiveDocumentTest extends ApiTestSupport {
 
     private String upload(String token, String profile, String kind) throws Exception {
         var file = new MockMultipartFile("file", "arquivo.txt", "text/plain", "conteudo do documento".getBytes(StandardCharsets.UTF_8));
-        return read(mvc.perform(auth(multipart("/api/v1/profiles/" + profile + "/documents").file(file).param("kind", kind), token))
+        return read(mvc.perform(multipart("/api/v1/profiles/" + profile + "/documents").file(file).param("kind", kind).header("Authorization", "Bearer " + token))
                 .andExpect(status().isCreated()), "$.id");
     }
 
