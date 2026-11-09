@@ -76,6 +76,10 @@ test("todas as telas cabem em todas as larguras", async ({ page }) => {
   await page.keyboard.press("Escape");
   await expect(page.getByRole("link", { name: "Candidaturas" })).toBeHidden();
 
+  // O widget oficial de acessibilidade precisa estar na página.
+  await page.goto("/");
+  await expect(page.locator("#a11y-btn")).toBeVisible();
+
   // Painel de avisos aberto: fica dentro da janela e não cria rolagem na página.
   await page.goto("/");
   for (const largura of [...LARGURAS, 700]) {
