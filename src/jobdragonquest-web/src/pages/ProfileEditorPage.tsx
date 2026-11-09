@@ -29,6 +29,7 @@ import { isLocale, LOCALE_NAMES, LOCALES, type Locale, type MessageKey } from ".
 import { countryCode, countryName, countryOptions, languageName, languageOptions } from "../utils/places";
 import { splitList } from "../utils/safe";
 import { DocumentsSection } from "./DocumentsSection";
+import { ProfileOptionsSection } from "./ProfileOptionsSection";
 
 /** Campos de lista editados como texto separado por vírgula. */
 const LIST_FIELDS = ["desiredTitles", "locations", "industries", "includeKeywords", "excludeKeywords", "excludedCompanies"] as const;
@@ -634,6 +635,8 @@ export function ProfileEditorPage() {
           );
         })}
       </Card>
+
+      <ProfileOptionsSection value={form.options} onChange={(options) => patch({ options })} />
 
       <Section title={t("profiles.coverLetter")}>
         <Field label={t("profiles.coverLetter")} hint={t("profiles.coverLetterHint")} wide>
