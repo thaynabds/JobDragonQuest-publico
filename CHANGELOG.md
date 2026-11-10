@@ -9,6 +9,9 @@ repositório principal; a lista completa está em [docs/historico-issues-prs.md]
 ## [0.7.1] - 2026-11-09
 
 ### Corrigido
+- Pergunta de experiência não mostra mais o prefixo "Mencionado na descrição" (#208).
+
+### Corrigido
 - A análise de perguntas da vaga ia sem o perfil e dava erro interno; parâmetro obrigatório ausente agora responde 400 (#205).
 
 ### Alterado
