@@ -81,7 +81,7 @@ O JobDragonQuest junta tudo numa central única e explicável:
 
 | Área | O que faz |
 |---|---|
-| Currículo e carreira | Prévia em tempo real, escolha do que aparece, download em Word, assistentes de carreira executados pela IA ligada por MCP (gratuito) e base de perguntas de triagem |
+| Currículo e carreira | Prévia em tempo real, escolha do que aparece, download em Word, assistentes de carreira e chat com a IA dentro do painel (Ollama gratuito no seu computador, ou Anthropic/OpenAI com a sua chave), além da IA ligada por MCP e base de perguntas de triagem |
 | Concursos | Etapas e prazos, páginas oficiais vigiadas, leitura de PDFs, possíveis menções por nome e inscrição e aviso quando um documento não pôde ser lido |
 | Idiomas | Busca em português, inglês e espanhol; painel completo nesses três e telas principais em francês, italiano, chinês, japonês, hindi, árabe, bengali, russo e indonésio |
 | Documentos | Currículos com versão, cartas, certificados e anexos de candidatura (até 5 MB, tipo conferido pelo conteúdo, só a sua conta vê). Atualize o currículo mandando um certificado em PDF, um Word, um link ou uma foto: o texto é lido no seu computador (PDF com Apache PDFBox, foto com Tesseract se instalado ou pela sua IA) e vira uma proposta de item que você confere antes de entrar no perfil |
