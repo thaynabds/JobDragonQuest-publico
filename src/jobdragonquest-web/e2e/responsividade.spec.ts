@@ -54,6 +54,15 @@ test("todas as telas cabem em todas as larguras", async ({ page }) => {
   }
   await page.evaluate(() => localStorage.removeItem("a11y-widget-v2"));
   await page.reload();
+
+  // Cadastro antes de tudo que exige sessão (menu, avisos, dados).
+  await page.getByRole("button", { name: "Não tem conta? Crie uma." }).click();
+  await page.getByLabel("Seu nome").fill("Pessoa Responsiva");
+  await page.getByLabel("E-mail").fill(`resp-${Date.now()}@teste.dev`);
+  await page.locator('input[autocomplete="new-password"]').fill("senha-forte-de-teste-123");
+  await page.getByRole("button", { name: "Criar conta" }).click();
+  await expect(page.getByRole("heading", { name: "Visão geral" })).toBeVisible();
+
   // Menu aberto no celular.
   await page.setViewportSize({ width: 320, height: 700 });
   await page.goto("/");
@@ -127,13 +136,6 @@ test("todas as telas cabem em todas as larguras", async ({ page }) => {
   await page.locator(".bell-button").click();
   await page.evaluate(() => localStorage.removeItem("a11y-widget-v2"));
   await page.reload();
-
-  await page.getByRole("button", { name: "Não tem conta? Crie uma." }).click();
-  await page.getByLabel("Seu nome").fill("Pessoa Responsiva");
-  await page.getByLabel("E-mail").fill(`resp-${Date.now()}@teste.dev`);
-  await page.locator('input[autocomplete="new-password"]').fill("senha-forte-de-teste-123");
-  await page.getByRole("button", { name: "Criar conta" }).click();
-  await expect(page.getByRole("heading", { name: "Visão geral" })).toBeVisible();
 
   expect(problemas).toEqual([]);
 });
