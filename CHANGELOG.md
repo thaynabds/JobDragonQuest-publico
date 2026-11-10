@@ -6,6 +6,8 @@ repositório principal; a lista completa está em [docs/historico-issues-prs.md]
 
 ## [Não lançado]
 
+## [0.7.2] - 2026-11-10
+
 ### Alterado
 - Painel de avisos com a mesma transparência do menu lateral (#210).
 
