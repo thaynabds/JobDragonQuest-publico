@@ -6,7 +6,13 @@ repositório principal; a lista completa está em [docs/historico-issues-prs.md]
 
 ## [Não lançado]
 
+### Adicionado
+- Chat com a IA dentro do painel, em Assistentes: a pessoa escolhe Ollama no próprio computador (gratuito), Anthropic ou OpenAI com a chave dela, e a IA usa as mesmas ferramentas do servidor MCP. Toda alteração pede permissão antes; a chave vai direto do navegador ao provedor e o JobDragonQuest não a recebe (#221).
+
 ## [0.7.3] - 2026-11-10
+
+### Corrigido
+- Com um tema do widget de acessibilidade ligado, cartões, tabelas, barra superior e campos voltam a usar a cor de superfície do tema, e o texto continua legível (#220).
 
 ### Adicionado
 - Cartões da visão geral clicáveis, levando à tela certa, com explicação em português, inglês e espanhol (#221).
