@@ -112,6 +112,9 @@ test("todas as telas cabem em todas as larguras", async ({ page }) => {
     const caixa = await page.locator("#bell-panel").boundingBox();
     const medida = await estouros(page);
     if (!caixa || caixa.x < 0 || caixa.x + caixa.width > medida.largura || medida.pagina > medida.largura + 1) problemas.push(`avisos @${largura}: ${JSON.stringify(caixa)} ${medida.pagina}/${medida.largura}`);
+    const fundoAvisos = await page.locator("#bell-panel").evaluate((el) => getComputedStyle(el).backgroundColor);
+    const alfaAvisos = Number(/(?:\/|,)\s*([0-9.]+)\s*\)$/.exec(fundoAvisos)?.[1] ?? "1");
+    if (!(alfaAvisos >= 0.85 && alfaAvisos < 1)) problemas.push(`painel de avisos com opacidade ${alfaAvisos} @${largura}`);
     await page.locator(".bell-button").click();
     await expect(page.locator("#bell-panel")).toBeHidden();
   }
