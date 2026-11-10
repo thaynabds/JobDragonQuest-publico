@@ -36,6 +36,15 @@ test("todas as telas cabem em todas as larguras", async ({ page }) => {
   };
   await conferir("login");
 
+  // Quadro de candidaturas no desktop: nenhuma coluna com cartões fica fora da tela.
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/candidaturas");
+  await page.locator(".column").first().waitFor();
+  const colunas = await page.locator(".column").evaluateAll((els) => els.filter((el) => el.querySelector(".kanban-card")).map((el) => ({ direita: el.getBoundingClientRect().right, janela: document.documentElement.clientWidth })));
+  for (const c of colunas) {
+    if (c.direita > c.janela + 1) problemas.push(`coluna do quadro fora da tela: ${Math.round(c.direita)}/${c.janela}`);
+  }
+
   // Os links da tela de entrada continuam parecendo links, também com um tema do widget ligado.
   for (const tema of [null, "dark"]) {
     if (tema) {

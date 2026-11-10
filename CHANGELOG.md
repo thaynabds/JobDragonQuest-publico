@@ -6,6 +6,9 @@ repositório principal; a lista completa está em [docs/historico-issues-prs.md]
 
 ## [Não lançado]
 
+### Corrigido
+- Colunas do quadro de candidaturas dividem a largura da tela; a coluna Reprovada não fica mais cortada (#211).
+
 ### Alterado
 - Painel de avisos com a mesma transparência do menu lateral (#210).
 
