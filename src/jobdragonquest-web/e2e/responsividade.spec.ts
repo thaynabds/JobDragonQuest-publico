@@ -89,7 +89,7 @@ test("todas as telas cabem em todas as larguras", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
   await page.goto("/");
   await page.getByRole("button", { name: /Menu/ }).click();
-  await expect(page.getByRole("link", { name: "Candidaturas" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Candidaturas", exact: true })).toBeVisible();
   const menu = await estouros(page);
   if (menu.pagina > menu.largura + 1) problemas.push(`menu aberto: ${menu.pagina}/${menu.largura}`);
   const fundo = await page.locator(".sidebar").evaluate((el) => getComputedStyle(el).backgroundColor);
@@ -97,7 +97,7 @@ test("todas as telas cabem em todas as larguras", async ({ page }) => {
   const alfa = Number(casou?.[1] ?? "1");
   if (!(alfa >= 0.85 && alfa < 1)) problemas.push(`menu lateral com opacidade ${alfa}`);
   await page.keyboard.press("Escape");
-  await expect(page.getByRole("link", { name: "Candidaturas" })).toBeHidden();
+  await expect(page.getByRole("link", { name: "Candidaturas", exact: true })).toBeHidden();
 
   // O widget oficial de acessibilidade precisa estar na página.
   await page.goto("/");
@@ -122,7 +122,7 @@ test("todas as telas cabem em todas as larguras", async ({ page }) => {
   // Quadro de candidaturas no desktop: nenhuma coluna com cartões fica fora da tela.
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.getByRole("button", { name: /Menu/ }).click();
-  await page.getByRole("link", { name: "Candidaturas" }).click();
+  await page.getByRole("link", { name: "Candidaturas", exact: true }).click();
   await expect(page.locator(".board")).toBeVisible();
   await page.waitForTimeout(1500);
   const colunas = await page.locator(".column").evaluateAll((els) => els.filter((el) => el.querySelector(".kanban-card")).map((el) => ({ direita: el.getBoundingClientRect().right, janela: document.documentElement.clientWidth })));

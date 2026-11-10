@@ -6,6 +6,9 @@ repositório principal; a lista completa está em [docs/historico-issues-prs.md]
 
 ## [Não lançado]
 
+### Alterado
+- O assistente de e-mail pelo MCP extrai empresa, cargo, link, plataforma, etapa, próxima ação e prazo de cada e-mail, lê o link da vaga para confirmar os dados e registra no JobDragonQuest (#221).
+
 ### Corrigido
 - Colunas do quadro de candidaturas dividem a largura da tela; a coluna Reprovada não fica mais cortada (#211).
 
