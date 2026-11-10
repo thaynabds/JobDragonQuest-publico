@@ -7,6 +7,7 @@ repositório principal; a lista completa está em [docs/historico-issues-prs.md]
 ## [Não lançado]
 
 ### Adicionado
+- Atalho **JobDragonQuest** no menu de aplicativos (Linux) ou em Aplicativos (macOS), criado por `scripts/instalar-atalho.sh`: liga o que estiver desligado e abre o painel no navegador, sem terminal (#222).
 - Chat com a IA dentro do painel, em Assistentes: a pessoa escolhe Ollama no próprio computador (gratuito), Anthropic ou OpenAI com a chave dela, e a IA usa as mesmas ferramentas do servidor MCP. Toda alteração pede permissão antes; a chave vai direto do navegador ao provedor e o JobDragonQuest não a recebe (#221).
 
 ## [0.7.3] - 2026-11-10
