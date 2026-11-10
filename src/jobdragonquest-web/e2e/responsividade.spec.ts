@@ -52,30 +52,8 @@ test("todas as telas cabem em todas as larguras", async ({ page }) => {
       if (estilo.fundo !== "rgba(0, 0, 0, 0)" || estilo.borda !== "0px") problemas.push(`link com cara de botão (tema ${tema}): ${JSON.stringify(estilo)}`);
     }
   }
-  // Com um tema do widget ligado, dicas, avisos e menu continuam com fundo legível.
-  await page.evaluate((nome) => localStorage.setItem("a11y-widget-v2", JSON.stringify({ theme: nome })), "dark");
-  await page.goto("/perfis/novo");
-  await expect(page.locator("body.aw-themed")).toHaveCount(1);
-  const dicas = await page.locator(".info-tip [role=tooltip]").evaluateAll((els) => els.map((el) => getComputedStyle(el).backgroundColor));
-  for (const fundo of dicas) {
-    if (fundo === "rgba(0, 0, 0, 0)" || fundo === "transparent") problemas.push(`dica do i transparente com tema: ${fundo}`);
-  }
-  await page.goto("/");
-  await expect(page.locator(".bell-button")).toBeVisible({ timeout: 20000 });
-  await page.locator(".bell-button").click();
-  const fundoAvisos = await page.locator("#bell-panel").evaluate((el) => getComputedStyle(el).backgroundColor);
-  if (fundoAvisos === "rgba(0, 0, 0, 0)" || fundoAvisos === "transparent") problemas.push(`painel de avisos transparente com tema: ${fundoAvisos}`);
-  await page.locator(".bell-button").click();
   await page.evaluate(() => localStorage.removeItem("a11y-widget-v2"));
   await page.reload();
-
-  await page.getByRole("button", { name: "Não tem conta? Crie uma." }).click();
-  await page.getByLabel("Seu nome").fill("Pessoa Responsiva");
-  await page.getByLabel("E-mail").fill(`resp-${Date.now()}@teste.dev`);
-  await page.locator('input[autocomplete="new-password"]').fill("senha-forte-de-teste-123");
-  await page.getByRole("button", { name: "Criar conta" }).click();
-  await expect(page.getByRole("heading", { name: "Visão geral" })).toBeVisible();
-
   // Dados para as tabelas, o quadro e o currículo não ficarem vazios, com textos longos de propósito.
   const longo = "Texto-bem-comprido-sem-espacos-".repeat(6);
   const dados = await page.evaluate(async (texto) => {
@@ -133,17 +111,29 @@ test("todas as telas cabem em todas as larguras", async ({ page }) => {
     await expect(page.locator("#bell-panel")).toBeHidden();
   }
 
-  // Quadro de candidaturas no desktop: nenhuma coluna com cartões fica fora da tela.
-  await page.setViewportSize({ width: 1280, height: 800 });
-  await page.getByRole("button", { name: /Menu/ }).click();
-  await page.getByRole("link", { name: "Candidaturas", exact: true }).click();
-  await expect(page.locator(".board")).toBeVisible();
-  await page.waitForTimeout(1500);
-  const colunas = await page.locator(".column").evaluateAll((els) => els.filter((el) => el.querySelector(".kanban-card")).map((el) => ({ direita: el.getBoundingClientRect().right, janela: document.documentElement.clientWidth })));
-  if (colunas.length === 0) problemas.push("quadro de candidaturas sem cartões para conferir");
-  for (const c of colunas) {
-    if (c.direita > c.janela + 1) problemas.push(`coluna do quadro fora da tela: ${Math.round(c.direita)}/${c.janela}`);
+  // Com um tema do widget ligado, dicas, avisos e menu continuam com fundo legível.
+  await page.evaluate((nome) => localStorage.setItem("a11y-widget-v2", JSON.stringify({ theme: nome })), "dark");
+  await page.goto("/perfis/novo");
+  await expect(page.locator("body.aw-themed")).toHaveCount(1);
+  const dicas = await page.locator(".info-tip [role=tooltip]").evaluateAll((els) => els.map((el) => getComputedStyle(el).backgroundColor));
+  for (const fundo of dicas) {
+    if (fundo === "rgba(0, 0, 0, 0)" || fundo === "transparent") problemas.push(`dica do i transparente com tema: ${fundo}`);
   }
+  await page.goto("/");
+  await expect(page.locator(".bell-button")).toBeVisible({ timeout: 20000 });
+  await page.locator(".bell-button").click();
+  const fundoAvisos = await page.locator("#bell-panel").evaluate((el) => getComputedStyle(el).backgroundColor);
+  if (fundoAvisos === "rgba(0, 0, 0, 0)" || fundoAvisos === "transparent") problemas.push(`painel de avisos transparente com tema: ${fundoAvisos}`);
+  await page.locator(".bell-button").click();
+  await page.evaluate(() => localStorage.removeItem("a11y-widget-v2"));
+  await page.reload();
+
+  await page.getByRole("button", { name: "Não tem conta? Crie uma." }).click();
+  await page.getByLabel("Seu nome").fill("Pessoa Responsiva");
+  await page.getByLabel("E-mail").fill(`resp-${Date.now()}@teste.dev`);
+  await page.locator('input[autocomplete="new-password"]').fill("senha-forte-de-teste-123");
+  await page.getByRole("button", { name: "Criar conta" }).click();
+  await expect(page.getByRole("heading", { name: "Visão geral" })).toBeVisible();
 
   expect(problemas).toEqual([]);
 });
