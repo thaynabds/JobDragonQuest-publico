@@ -6,6 +6,8 @@ repositório principal; a lista completa está em [docs/historico-issues-prs.md]
 
 ## [Não lançado]
 
+## [0.8.0] - 2026-11-10
+
 ### Adicionado
 - A visão geral mostra "O que você pode fazer aqui", com atalho para cada função do painel: vagas, candidaturas, fontes, perfil e currículo, preparar candidatura, chat com a IA, mercado, triagem, concursos e revisão (#223).
 - Atalho **JobDragonQuest** no menu de aplicativos (Linux) ou em Aplicativos (macOS), criado por `scripts/instalar-atalho.sh`: liga o que estiver desligado e abre o painel no navegador, sem terminal (#222).
