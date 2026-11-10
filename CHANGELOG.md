@@ -6,6 +6,9 @@ repositório principal; a lista completa está em [docs/historico-issues-prs.md]
 
 ## [Não lançado]
 
+### Adicionado
+- A visão geral mostra "O que você pode fazer aqui", com atalho para cada função do painel: vagas, candidaturas, fontes, perfil e currículo, preparar candidatura, chat com a IA, mercado, triagem, concursos e revisão (#223).
+
 ## [0.7.3] - 2026-11-10
 
 ### Adicionado
