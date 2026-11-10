@@ -38,7 +38,8 @@ test("todas as telas cabem em todas as larguras", async ({ page }) => {
 
   // Quadro de candidaturas no desktop: nenhuma coluna com cartões fica fora da tela.
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto("/candidaturas");
+  await page.getByRole("button", { name: /Menu/ }).click();
+  await page.getByRole("link", { name: "Candidaturas" }).click();
   await expect(page.locator(".board")).toBeVisible();
   await page.waitForTimeout(1500);
   const colunas = await page.locator(".column").evaluateAll((els) => els.filter((el) => el.querySelector(".kanban-card")).map((el) => ({ direita: el.getBoundingClientRect().right, janela: document.documentElement.clientWidth })));
