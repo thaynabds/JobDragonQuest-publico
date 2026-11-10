@@ -6,6 +6,12 @@ repositório principal; a lista completa está em [docs/historico-issues-prs.md]
 
 ## [Não lançado]
 
+### Corrigido
+- Com um tema do widget de acessibilidade ligado, cartões, tabelas, barra superior e campos voltam a usar a cor de superfície do tema, e o texto continua legível (#220).
+
+### Corrigido
+- Dicas do i, alertas e avisos mantêm fundo sólido com um tema do widget de acessibilidade (#216).
+
 ### Alterado
 - O assistente de e-mail pelo MCP extrai empresa, cargo, link, plataforma, etapa, próxima ação e prazo de cada e-mail, lê o link da vaga para confirmar os dados e registra no JobDragonQuest (#221).
 
