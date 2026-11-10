@@ -9,17 +9,24 @@ repositório principal; a lista completa está em [docs/historico-issues-prs.md]
 ### Adicionado
 - Chat com a IA dentro do painel, em Assistentes: a pessoa escolhe Ollama no próprio computador (gratuito), Anthropic ou OpenAI com a chave dela, e a IA usa as mesmas ferramentas do servidor MCP. Toda alteração pede permissão antes; a chave vai direto do navegador ao provedor e o JobDragonQuest não a recebe (#221).
 
+## [0.7.3] - 2026-11-10
+
 ### Corrigido
 - Com um tema do widget de acessibilidade ligado, cartões, tabelas, barra superior e campos voltam a usar a cor de superfície do tema, e o texto continua legível (#220).
 
-### Corrigido
-- Dicas do i, alertas e avisos mantêm fundo sólido com um tema do widget de acessibilidade (#216).
+### Adicionado
+- Cartões da visão geral clicáveis, levando à tela certa, com explicação em português, inglês e espanhol (#221).
+- Avisos com endereço para agir e texto completo; o painel conta avaliações comportamentais pendentes como testes (#221).
 
 ### Alterado
 - O assistente de e-mail pelo MCP extrai empresa, cargo, link, plataforma, etapa, próxima ação e prazo de cada e-mail, lê o link da vaga para confirmar os dados e registra no JobDragonQuest (#221).
 
 ### Corrigido
-- Colunas do quadro de candidaturas dividem a largura da tela; a coluna Reprovada não fica mais cortada (#211).
+- Colunas do quadro de candidaturas dividem a largura da tela; a coluna Reprovada não fica mais cortada (#214).
+- Com um tema do widget de acessibilidade ligado, cartões, tabelas, barra superior e campos voltam a usar a cor de superfície do tema, e o texto continua legível (#220).
+- Dicas do i, alertas e avisos mantêm fundo sólido com um tema do widget de acessibilidade (#216).
+
+## [0.7.2] - 2026-11-10
 
 ### Alterado
 - Painel de avisos com a mesma transparência do menu lateral (#210).
