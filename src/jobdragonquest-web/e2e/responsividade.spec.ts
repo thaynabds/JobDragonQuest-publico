@@ -61,6 +61,7 @@ test("todas as telas cabem em todas as larguras", async ({ page }) => {
     if (fundo === "rgba(0, 0, 0, 0)" || fundo === "transparent") problemas.push(`dica do i transparente com tema: ${fundo}`);
   }
   await page.goto("/");
+  await expect(page.locator(".bell-button")).toBeVisible({ timeout: 20000 });
   await page.locator(".bell-button").click();
   const fundoAvisos = await page.locator("#bell-panel").evaluate((el) => getComputedStyle(el).backgroundColor);
   if (fundoAvisos === "rgba(0, 0, 0, 0)" || fundoAvisos === "transparent") problemas.push(`painel de avisos transparente com tema: ${fundoAvisos}`);
