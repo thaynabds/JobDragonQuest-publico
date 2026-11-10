@@ -54,6 +54,20 @@ test("todas as telas cabem em todas as larguras", async ({ page }) => {
   }
   await page.evaluate(() => localStorage.removeItem("a11y-widget-v2"));
   await page.reload();
+  // Menu aberto no celular.
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto("/");
+  await page.getByRole("button", { name: /Menu/ }).click();
+  await expect(page.getByRole("link", { name: "Candidaturas", exact: true })).toBeVisible();
+  const menu = await estouros(page);
+  if (menu.pagina > menu.largura + 1) problemas.push(`menu aberto: ${menu.pagina}/${menu.largura}`);
+  const fundo = await page.locator(".sidebar").evaluate((el) => getComputedStyle(el).backgroundColor);
+  const casou = /(?:\/|,)\s*([0-9.]+)\s*\)$/.exec(fundo);
+  const alfa = Number(casou?.[1] ?? "1");
+  if (!(alfa >= 0.85 && alfa < 1)) problemas.push(`menu lateral com opacidade ${alfa}`);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("link", { name: "Candidaturas", exact: true })).toBeHidden();
+
   // Dados para as tabelas, o quadro e o currículo não ficarem vazios, com textos longos de propósito.
   const longo = "Texto-bem-comprido-sem-espacos-".repeat(6);
   const dados = await page.evaluate(async (texto) => {
@@ -76,20 +90,6 @@ test("todas as telas cabem em todas as larguras", async ({ page }) => {
     await page.waitForTimeout(1200);
     await conferir(rota);
   }
-
-  // Menu aberto no celular.
-  await page.setViewportSize({ width: 320, height: 700 });
-  await page.goto("/");
-  await page.getByRole("button", { name: /Menu/ }).click();
-  await expect(page.getByRole("link", { name: "Candidaturas", exact: true })).toBeVisible();
-  const menu = await estouros(page);
-  if (menu.pagina > menu.largura + 1) problemas.push(`menu aberto: ${menu.pagina}/${menu.largura}`);
-  const fundo = await page.locator(".sidebar").evaluate((el) => getComputedStyle(el).backgroundColor);
-  const casou = /(?:\/|,)\s*([0-9.]+)\s*\)$/.exec(fundo);
-  const alfa = Number(casou?.[1] ?? "1");
-  if (!(alfa >= 0.85 && alfa < 1)) problemas.push(`menu lateral com opacidade ${alfa}`);
-  await page.keyboard.press("Escape");
-  await expect(page.getByRole("link", { name: "Candidaturas", exact: true })).toBeHidden();
 
   // O widget oficial de acessibilidade precisa estar na página.
   await page.goto("/");
