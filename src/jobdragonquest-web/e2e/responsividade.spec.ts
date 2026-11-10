@@ -52,6 +52,19 @@ test("todas as telas cabem em todas as larguras", async ({ page }) => {
       if (estilo.fundo !== "rgba(0, 0, 0, 0)" || estilo.borda !== "0px") problemas.push(`link com cara de botão (tema ${tema}): ${JSON.stringify(estilo)}`);
     }
   }
+  // Com um tema do widget ligado, dicas, avisos e menu continuam com fundo legível.
+  await page.evaluate((nome) => localStorage.setItem("a11y-widget-v2", JSON.stringify({ theme: nome })), "dark");
+  await page.goto("/perfis/novo");
+  await expect(page.locator("body.aw-themed")).toHaveCount(1);
+  const dicas = await page.locator(".info-tip [role=tooltip]").evaluateAll((els) => els.map((el) => getComputedStyle(el).backgroundColor));
+  for (const fundo of dicas) {
+    if (fundo === "rgba(0, 0, 0, 0)" || fundo === "transparent") problemas.push(`dica do i transparente com tema: ${fundo}`);
+  }
+  await page.goto("/");
+  await page.locator(".bell-button").click();
+  const fundoAvisos = await page.locator("#bell-panel").evaluate((el) => getComputedStyle(el).backgroundColor);
+  if (fundoAvisos === "rgba(0, 0, 0, 0)" || fundoAvisos === "transparent") problemas.push(`painel de avisos transparente com tema: ${fundoAvisos}`);
+  await page.locator(".bell-button").click();
   await page.evaluate(() => localStorage.removeItem("a11y-widget-v2"));
   await page.reload();
 

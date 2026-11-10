@@ -1205,3 +1205,16 @@ label.btn, .filters label { position: relative; overflow: hidden; }
 .stat-link { display: flex; flex-direction: column; text-decoration: none; color: inherit; cursor: pointer; }
 .stat-link:hover { border-color: var(--primary); }
 .stat-wrap .info-tip { top: 0.4rem; right: 0.4rem; }
+/* Temas do widget de acessibilidade zeram o fundo de todo elemento (transparent !important). Estas superfícies
+   sobrepostas precisam de fundo sólido para o texto ficar legível em qualquer tema. */
+body.aw-themed .info-tip [role="tooltip"],
+body.aw-themed .toast,
+body.aw-themed .notice,
+body.aw-themed .resume-builder {
+  background-color: var(--surface) !important;
+}
+body.aw-themed .sidebar,
+body.aw-themed .bell-panel {
+  background-color: color-mix(in srgb, var(--surface) 90%, transparent) !important;
+}
+
