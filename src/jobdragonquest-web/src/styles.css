@@ -399,6 +399,19 @@ a:focus-visible {
   font: inherit;
   padding: 0;
   text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Os temas do widget de acessibilidade pintam todo botão com !important; aqui o link continua parecendo link. */
+body .link-button,
+body.aw-themed .link-button {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+  width: auto !important;
 }
 
 .badge {
