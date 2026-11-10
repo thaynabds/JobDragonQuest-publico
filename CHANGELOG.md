@@ -6,6 +6,9 @@ repositório principal; a lista completa está em [docs/historico-issues-prs.md]
 
 ## [Não lançado]
 
+### Adicionado
+- Atalho **JobDragonQuest** no menu de aplicativos (Linux) ou em Aplicativos (macOS), criado por `scripts/instalar-atalho.sh`: liga o que estiver desligado e abre o painel no navegador, sem terminal (#222).
+
 ## [0.7.3] - 2026-11-10
 
 ### Adicionado

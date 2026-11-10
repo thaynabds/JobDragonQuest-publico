@@ -36,6 +36,8 @@ O instalador confere os pré-requisitos (e mostra o comando para instalar o que 
 
 Abra **http://127.0.0.1:5173**, crie sua conta e comece pelos perfis e pelas fontes vigiadas. Para parar: `scripts/iniciar.sh parar`. Para subir de novo: `scripts/iniciar.sh`.
 
+Para abrir depois sem terminal, crie o atalho no menu de aplicativos (Linux) ou em Aplicativos (macOS) uma vez: `scripts/instalar-atalho.sh`. O atalho **JobDragonQuest** liga o que estiver desligado e abre o painel no navegador.
+
 Ligar a sua IA ao JobDragonQuest (MCP) e o Discord (Congo Grey Parrot):
 
 ```bash

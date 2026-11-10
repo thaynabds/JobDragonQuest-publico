@@ -36,6 +36,8 @@ The installer checks the requirements (and shows the command to install anything
 
 Open **http://127.0.0.1:5173**, create your account and start with profiles and watched sources. To stop: `scripts/iniciar.sh parar`. To start again: `scripts/iniciar.sh`.
 
+To open it later without a terminal, create the shortcut in the app menu (Linux) or Applications (macOS) once: `scripts/instalar-atalho.sh`. The **JobDragonQuest** shortcut starts whatever is stopped and opens the panel in the browser.
+
 Connect your AI to JobDragonQuest (MCP) and Discord (Congo Grey Parrot):
 
 ```bash
