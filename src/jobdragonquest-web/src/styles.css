@@ -642,7 +642,9 @@ body.aw-themed .link-button {
 }
 
 .column {
-  flex: 0 0 260px;
+  /* Divide a largura do quadro; só rola quando a tela não comporta as colunas com o mínimo. */
+  flex: 1 1 0;
+  min-width: 210px;
   background: var(--surface-2);
   border-radius: var(--radius);
   padding: 0.6rem;

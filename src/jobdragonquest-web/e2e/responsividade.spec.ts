@@ -119,5 +119,17 @@ test("todas as telas cabem em todas as larguras", async ({ page }) => {
     await expect(page.locator("#bell-panel")).toBeHidden();
   }
 
+  // Quadro de candidaturas no desktop: nenhuma coluna com cartões fica fora da tela.
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.getByRole("button", { name: /Menu/ }).click();
+  await page.getByRole("link", { name: "Candidaturas" }).click();
+  await expect(page.locator(".board")).toBeVisible();
+  await page.waitForTimeout(1500);
+  const colunas = await page.locator(".column").evaluateAll((els) => els.filter((el) => el.querySelector(".kanban-card")).map((el) => ({ direita: el.getBoundingClientRect().right, janela: document.documentElement.clientWidth })));
+  if (colunas.length === 0) problemas.push("quadro de candidaturas sem cartões para conferir");
+  for (const c of colunas) {
+    if (c.direita > c.janela + 1) problemas.push(`coluna do quadro fora da tela: ${Math.round(c.direita)}/${c.janela}`);
+  }
+
   expect(problemas).toEqual([]);
 });
