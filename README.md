@@ -66,6 +66,7 @@ Salva a vaga da página aberta no seu JobDragonQuest, sem loja e sem servidor de
 1. Chrome ou Edge: abra `chrome://extensions`, ligue o **Modo do desenvolvedor**, clique em **Carregar sem compactação** e escolha a pasta `extensao-navegador`. Firefox: `about:debugging` → **Este Firefox** → **Carregar extensão temporária** → `extensao-navegador/manifest.json`.
 2. Nas opções da extensão, informe `http://127.0.0.1:8080` e um token criado em **Configurações → Integrações e tokens de acesso**.
 3. Na página de uma vaga, clique no ícone do dragão: confira os dados e cadastre.
+4. Com a vaga já salva, clique em **Preencher formulário desta página**: a extensão preenche só campos de texto vazios com o perfil recomendado para a vaga (nome, e-mail, telefone, links e respostas). Ela nunca envia o formulário e nunca preenche CPF, deficiência, raça, gênero, orientação ou consentimentos. Revise e envie você mesmo.
 
 ## O problema
 
