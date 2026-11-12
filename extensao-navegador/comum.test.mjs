@@ -7,7 +7,7 @@ import { campoDoPerfil, apiValida, chamar, decidirPreenchimento, ehSensivel, pag
 const previaDeExemplo = {
   name: "Ana Maria Souza",
   email: "ana@exemplo.test",
-  phone: "81999990000",
+  phone: "555-0100",
   answers: [
     { category: "linkedin", question: "Link do seu LinkedIn", answer: "https://linkedin.com/in/ana", missing: null },
     { category: "salary", question: "Qual a sua pretensão salarial?", answer: "5000 BRL (monthly)", missing: null },
@@ -92,7 +92,7 @@ test("preenche nome, sobrenome, e-mail, telefone, links e respostas do perfil, s
     { indice: 0, valor: "Ana" },
     { indice: 1, valor: "Maria Souza" },
     { indice: 2, valor: "ana@exemplo.test" },
-    { indice: 3, valor: "81999990000" },
+    { indice: 3, valor: "555-0100" },
     { indice: 4, valor: "https://linkedin.com/in/ana" },
     { indice: 5, valor: "5000 BRL (monthly)" },
     { indice: 6, valor: "1 ano, 6 meses" },
