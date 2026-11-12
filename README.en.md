@@ -66,6 +66,7 @@ Saves the job on the open page to your JobDragonQuest, with no store and no thir
 1. Chrome or Edge: open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and pick the `extensao-navegador` folder. Firefox: `about:debugging` → **This Firefox** → **Load Temporary Add-on** → `extensao-navegador/manifest.json`.
 2. In the extension options, enter `http://127.0.0.1:8080` and a token created in **Settings → Integrations and access tokens**.
 3. On a job page, click the dragon icon: check the data and save.
+4. With the job already saved, click **Fill in this page's form**: the extension fills only empty text fields with the profile recommended for the job (name, email, phone, links and answers). It never submits the form and never fills in tax ID, disability, race, gender, sexual orientation or consent fields. Review it and submit yourself.
 
 ## The problem
 

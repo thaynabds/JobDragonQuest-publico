@@ -66,6 +66,7 @@ Guarda la vacante de la página abierta en tu JobDragonQuest, sin tienda y sin s
 1. Chrome o Edge: abre `chrome://extensions`, activa el **Modo de desarrollador**, haz clic en **Cargar descomprimida** y elige la carpeta `extensao-navegador`. Firefox: `about:debugging` → **Este Firefox** → **Cargar complemento temporal** → `extensao-navegador/manifest.json`.
 2. En las opciones de la extensión, pon `http://127.0.0.1:8080` y un token creado en **Configuración → Integraciones y tokens de acceso**.
 3. En la página de una vacante, haz clic en el ícono del dragón: revisa los datos y guarda.
+4. Con la vacante ya guardada, haz clic en **Rellenar el formulario de esta página**: la extensión rellena solo los campos de texto vacíos con el perfil recomendado para la vacante (nombre, correo, teléfono, enlaces y respuestas). Nunca envía el formulario y nunca rellena CPF, discapacidad, raza, género, orientación sexual ni consentimientos. Revísalo y envíalo tú mismo.
 
 ## El problema
 
