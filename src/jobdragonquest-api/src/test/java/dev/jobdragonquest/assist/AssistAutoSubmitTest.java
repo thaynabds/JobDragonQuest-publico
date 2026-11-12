@@ -17,14 +17,19 @@ class AssistAutoSubmitTest extends ApiTestSupport {
     private static final String LIGA = "/api/v1/assist/envio-automatico";
     private static final String ENVIO = "/api/v1/assist/submitted";
 
-    /** Vaga salva e candidatura preparada para ela. Devolve o id da candidatura. */
+    /**
+     * Vaga salva e candidatura preparada para ela. Devolve o id da candidatura. Empresa e cargo saem da URL: a API
+     * trata mesma empresa e cargo como candidatura repetida (200), então cada vaga do teste precisa ser distinta.
+     */
     private String preparada(String token, String url) throws Exception {
+        String empresa = "Auto " + url;
+        String cargo = "Dev " + url;
         String jobId = read(postJson(token, "/api/v1/jobs", """
-                {"source":"MANUAL","url":"%s","company":"Auto SA","title":"Dev Java","workMode":"REMOTE"}"""
-                .formatted(url)).andExpect(status().isCreated()), "$.id");
+                {"source":"MANUAL","url":"%s","company":"%s","title":"%s","workMode":"REMOTE"}"""
+                .formatted(url, empresa, cargo)).andExpect(status().isCreated()), "$.id");
         return read(postJson(token, "/api/v1/applications", """
-                {"origin":"AUTOMATION","jobId":"%s","state":"PREPARED","company":"Auto SA","title":"Dev Java",
-                 "url":"%s"}""".formatted(jobId, url)).andExpect(status().isCreated()), "$.id");
+                {"origin":"AUTOMATION","jobId":"%s","state":"PREPARED","company":"%s","title":"%s",
+                 "url":"%s"}""".formatted(jobId, empresa, cargo, url)).andExpect(status().isCreated()), "$.id");
     }
 
     /** Envio com um clique confirmado pela pessoa. */
