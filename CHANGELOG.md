@@ -6,6 +6,11 @@ repositório principal; a lista completa está em [docs/historico-issues-prs.md]
 
 ## [Não lançado]
 
+## [0.8.3] - 2026-11-12
+
+### Corrigido
+- Os testes da extensão usavam um número de telefone no formato brasileiro, que reprovava a auditoria de vazamento do espelho público; agora usam um número fictício (#238).
+
 ## [0.8.2] - 2026-11-11
 
 ### Adicionado
