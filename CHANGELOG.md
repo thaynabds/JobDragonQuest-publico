@@ -6,6 +6,8 @@ repositório principal; a lista completa está em [docs/historico-issues-prs.md]
 
 ## [Não lançado]
 
+## [0.8.2] - 2026-11-11
+
 ### Adicionado
 - Preenchimento da candidatura pela extensão a partir da vaga salva: a API devolve as respostas do perfil que mais combina com a vaga (`POST /api/v1/assist/prefill`), e a extensão preenche só campos de texto vazios. Nunca envia o formulário e nunca preenche CPF, deficiência, raça, gênero, orientação ou consentimentos (#234).
 
