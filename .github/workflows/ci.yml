@@ -142,7 +142,9 @@ jobs:
       - name: Lint do Python (Ruff)
         run: pip install --no-cache-dir ruff==0.17.1 && ruff check .
       - name: Testes dos scripts e da extensão
-        run: node --test scripts/verificar/commits.test.mjs scripts/notas-da-release.test.mjs extensao-navegador/comum.test.mjs
+        run: node --test scripts/verificar/commits.test.mjs scripts/notas-da-release.test.mjs scripts/espelho-comercial.test.mjs extensao-navegador/comum.test.mjs
+      - name: Núcleo sem dependência do código comercial (o espelho público compila sem ele)
+        run: node scripts/espelho-comercial.mjs verificar
       - name: Teste do atalho para abrir sem terminal
         run: bash scripts/verificar/atalho.test.sh
       - name: Testes do plugin sem rede
