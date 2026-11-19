@@ -29,6 +29,7 @@ export function AdminContaPage() {
   const [plano, setPlano] = useState<PlanoId>("PRO");
   const [motivoCortesia, setMotivoCortesia] = useState("");
   const [fimCortesia, setFimCortesia] = useState("");
+  const [cotaMb, setCotaMb] = useState("");
   const meu = nivel(user?.role);
 
   const agir = async (acao: () => Promise<unknown>, mensagem: string) => {
@@ -178,6 +179,23 @@ export function AdminContaPage() {
           </Card>
         )}
       </div>
+
+      {meu >= 2 && (
+        <Card title="Cota de arquivos">
+          <p className="small">
+            {conta.cotaPropriaBytes ? `Cota própria: ${Math.round(conta.cotaPropriaBytes / (1024 * 1024))} MB` : "Usa a cota padrão do servidor (25 MB)"}
+          </p>
+          <form className="cm-filtros" onSubmit={enviar(() => void agir(() => adminApi.cota(conta.id, cotaMb ? Number(cotaMb) : null), "Cota alterada."))}>
+            <label>
+              Nova cota em MB (vazio = padrão)
+              <input type="number" min={1} max={200} value={cotaMb} onChange={(e) => setCotaMb(e.target.value)} />
+            </label>
+            <Button type="submit" variant="primary">
+              Salvar cota
+            </Button>
+          </form>
+        </Card>
+      )}
 
       <Card title="Histórico de ações da equipe">
         {historico.length === 0 ? (

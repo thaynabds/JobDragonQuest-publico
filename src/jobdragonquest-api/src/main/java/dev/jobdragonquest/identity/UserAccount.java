@@ -59,6 +59,14 @@ public class UserAccount extends AssignedIdEntity {
     @Column(name = "suspension_reason", length = 300)
     private String suspensionReason;
 
+    /** Pedido de exclusão (#265): a conta para na hora e é apagada de vez depois do prazo, se a pessoa não voltar. */
+    @Column(name = "deletion_requested_at")
+    private Instant deletionRequestedAt;
+
+    /** Cota de arquivos própria da conta, em bytes; vazio usa a padrão do servidor. */
+    @Column(name = "storage_quota_bytes")
+    private Long storageQuotaBytes;
+
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 
@@ -115,6 +123,36 @@ public class UserAccount extends AssignedIdEntity {
 
     public void changeRole(Role newRole, Instant now) {
         this.role = java.util.Objects.requireNonNull(newRole);
+        this.updatedAt = now;
+    }
+
+    void requestDeletion(Instant now) {
+        this.deletionRequestedAt = now;
+        this.updatedAt = now;
+    }
+
+    void cancelDeletion(Instant now) {
+        this.deletionRequestedAt = null;
+        this.updatedAt = now;
+    }
+
+    public Instant getDeletionRequestedAt() {
+        return deletionRequestedAt;
+    }
+
+    public Long getStorageQuotaBytes() {
+        return storageQuotaBytes;
+    }
+
+    /**
+     * Cota própria em bytes (entre 1 MB e 200 MB); {@code null} volta para a padrão do servidor. O teto protege o servidor:
+     * o "baixar todos os meus dados" monta o ZIP em memória.
+     */
+    public void changeStorageQuota(Long bytes, Instant now) {
+        if (bytes != null && (bytes < 1024L * 1024 || bytes > 200L * 1024 * 1024)) {
+            throw new IllegalArgumentException("A cota precisa ficar entre 1 MB e 200 MB");
+        }
+        this.storageQuotaBytes = bytes;
         this.updatedAt = now;
     }
 

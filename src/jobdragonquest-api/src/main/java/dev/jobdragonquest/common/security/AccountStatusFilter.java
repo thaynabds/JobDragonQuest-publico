@@ -54,6 +54,12 @@ public class AccountStatusFilter extends OncePerRequestFilter {
             ProblemResponses.write(request, response, HttpStatus.UNAUTHORIZED, "unauthorized", "Autenticação necessária");
             return;
         }
+        if (user.get().getDeletionRequestedAt() != null) {
+            // Exclusão pedida (#265): a conta parou. Para desistir, a pessoa entra de novo com a senha.
+            SecurityContextHolder.clearContext();
+            ProblemResponses.write(request, response, HttpStatus.UNAUTHORIZED, "unauthorized", "Autenticação necessária");
+            return;
+        }
         AccountStatus status = user.get().effectiveStatus(clock.instant());
         if (status == AccountStatus.ACTIVE) {
             chain.doFilter(request, response);
@@ -78,7 +84,8 @@ public class AccountStatusFilter extends OncePerRequestFilter {
         boolean get = HttpMethod.GET.matches(request.getMethod());
         return path.equals("/api/v1/notifications")
                 || (get && (path.equals("/api/v1/me") || path.equals("/api/v1/system/version")))
-                || (HttpMethod.POST.matches(request.getMethod()) && path.equals("/api/v1/me/delete"));
+                || (get && path.equals("/api/v1/me/armazenamento"))
+                || (HttpMethod.POST.matches(request.getMethod()) && (path.equals("/api/v1/me/delete") || path.equals("/api/v1/me/exportar")));
     }
 
     private static UUID userId(Authentication authentication) {

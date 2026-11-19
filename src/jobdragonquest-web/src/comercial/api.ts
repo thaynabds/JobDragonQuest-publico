@@ -25,6 +25,16 @@ export interface ContaResumo {
   origemPlano: string | null;
   fimPlano: string | null;
   criadaEm: string;
+  cotaPropriaBytes: number | null;
+}
+
+export interface VerificacaoAuditoria {
+  ok: boolean;
+  checked: number;
+  brokenAtSeq: number | null;
+  problem: string | null;
+  headSeq: number;
+  headHash: string;
 }
 
 export interface Acao {
@@ -91,6 +101,9 @@ export const adminApi = {
   darCortesia: (contaId: string, plano: PlanoId, motivo: string, fim: string | null) =>
     data(request<ContaResumo>(`/api/v1/admin/contas/${id(contaId)}/cortesia`, { method: "POST", body: { plano, motivo, fim } })),
   tirarCortesia: (contaId: string) => data(request<ContaResumo>(`/api/v1/admin/contas/${id(contaId)}/cortesia`, { method: "DELETE" })),
+  cota: (contaId: string, megabytes: number | null) =>
+    data(request<ContaResumo>(`/api/v1/admin/contas/${id(contaId)}/cota`, { method: "PUT", body: { megabytes } })),
+  verificarAuditoria: () => data(request<VerificacaoAuditoria>("/api/v1/admin/auditoria/verificar")),
   auditoria: (pagina: number) => data(request<Pagina<Acao>>(`/api/v1/admin/auditoria${q({ pagina })}`)),
   chamados: (situacao: Situacao | "", pagina: number) => data(request<Pagina<ChamadoResumo>>(`/api/v1/admin/chamados${q({ situacao, pagina })}`)),
   chamado: (chamadoId: string) => data(request<ChamadoDetalhe>(`/api/v1/admin/chamados/${id(chamadoId)}`)),

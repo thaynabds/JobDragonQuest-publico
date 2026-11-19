@@ -1,5 +1,6 @@
 import { useI18n } from "../i18n/I18nContext";
 import { AccountSection } from "./AccountSection";
+import { PrivacySection } from "./PrivacySection";
 import { EnvioAutomaticoSection } from "./EnvioAutomaticoSection";
 import { NotificationSettingsSection } from "./NotificationSettingsSection";
 import { TokensSection } from "./TokensSection";
@@ -12,6 +13,7 @@ export function SettingsPage() {
         <h1>{t("settings.title")}</h1>
       </div>
       <AccountSection />
+      <PrivacySection />
       <EnvioAutomaticoSection />
       <NotificationSettingsSection />
       <TokensSection />

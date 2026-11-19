@@ -29,6 +29,10 @@ Modelo de ameaça resumido. Quem pode atacar:
 | Exposição na rede | API, painel e banco escutam só em 127.0.0.1 por padrão | `scripts/verificar/web-no-ar.mjs` |
 | Agente de código lendo segredos | OpenCode sem editar arquivos, sem rodar comandos e sem ler `.env`, `data/` nem a auditoria pessoal, testado com arquivo-isca | `scripts/verificar/opencode.mjs` |
 | Segredo no Git | `.env` ignorado, `.env.example` sem valores, script gera segredos locais com permissão 600 e não mostra nada na tela | `.gitignore` |
+| Conta suspensa, banida ou apagada continuando a usar um token antigo | A cada requisição autenticada, a situação da conta é lida no banco: suspensa ou banida fica em modo restrito e tokens pessoais param; conta com exclusão pedida recebe 401 | `ContaSuspensaTest`, `ApagarContaTest` |
+| Alteração ou apagamento da auditoria | Cada registro guarda o hash do anterior (cadeia travada na mesma transação); verificador aponta o primeiro registro alterado ou sumido; no PostgreSQL, gatilho recusa UPDATE, DELETE e TRUNCATE | `AuditoriaEncadeadaTest`, `scripts/comercial/testar-auditoria-imutavel.sh` (repositório principal) |
+| Vazamento no "baixar meus dados" | Exige a senha e sessão do painel, uma vez por dia; consultas sempre filtradas pela conta; hash de senha, sessões, códigos de recuperação, hash de tokens e binários nunca entram no JSON; nomes de arquivo sem pasta; `Cache-Control: no-store` | `ExportarDadosTest` (repositório principal) |
+| Disco cheio por uma conta | Cota de arquivos por conta (25 MB por padrão, no máximo 200 MB por conta) | `CotaArmazenamentoTest` (repositório principal) |
 
 ## Regras para os próximos incrementos
 

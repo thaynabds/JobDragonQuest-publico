@@ -30,7 +30,6 @@ import dev.jobdragonquest.sources.collect.SkillCatalog;
 public class DocumentService {
 
     static final int MAX_BYTES = 5 * 1024 * 1024;
-    static final long MAX_ACCOUNT_BYTES = 200L * 1024 * 1024;
     static final int MAX_PER_PROFILE = 50;
     static final int MAX_PER_APPLICATION = 10;
 
@@ -49,9 +48,11 @@ public class DocumentService {
     private final SkillCatalog skills;
     private final AuditService audit;
     private final Clock clock;
+    private final dev.jobdragonquest.privacy.StorageQuotaService quota;
 
     DocumentService(StoredDocumentRepository documents, ProfileService profiles, ApplicationService applications, SafeWebFetcher fetcher,
-            SkillCatalog skills, AuditService audit, Clock clock) {
+            SkillCatalog skills, AuditService audit, Clock clock, dev.jobdragonquest.privacy.StorageQuotaService quota) {
+        this.quota = quota;
         this.documents = documents;
         this.profiles = profiles;
         this.applications = applications;
@@ -157,9 +158,7 @@ public class DocumentService {
     private DocumentView save(UUID userId, UUID profileId, UUID applicationId, StoredDocument.Kind kind, String fileName, byte[] data,
             int version) {
         checkSize(data);
-        if (documents.totalBytes(userId) + data.length > MAX_ACCOUNT_BYTES) {
-            throw DomainException.conflict("document_quota", "Os documentos da conta passariam de 200 MB. Apague alguns antes.");
-        }
+        quota.requireRoom(userId, data.length);
         DocumentText.Type type = DocumentText.detect(data, fileName);
         String text = kind == StoredDocument.Kind.MEDICAL_REPORT ? "" : DocumentText.extract(type, data);
         StoredDocument document = documents.save(new StoredDocument(userId, profileId, applicationId, kind, safeName(fileName, type),

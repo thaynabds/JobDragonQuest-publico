@@ -35,17 +35,30 @@ public class AuditEntry extends AssignedIdEntity {
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 
+    /** Posição na cadeia de hash (#265). Registros anteriores à cadeia ficam sem. */
+    private Long seq;
+
+    @Column(name = "prev_hash", length = 64)
+    private String prevHash;
+
+    @Column(length = 64)
+    private String hash;
+
     protected AuditEntry() {
     }
 
-    AuditEntry(UUID userId, String action, String entityType, UUID entityId, String details, Instant createdAt) {
-        this.id = UUID.randomUUID();
+    AuditEntry(UUID id, UUID userId, String action, String entityType, UUID entityId, String details, Instant createdAt, long seq,
+            String prevHash, String hash) {
+        this.id = id;
         this.userId = userId;
         this.action = action;
         this.entityType = entityType;
         this.entityId = entityId;
         this.details = details;
         this.createdAt = createdAt;
+        this.seq = seq;
+        this.prevHash = prevHash;
+        this.hash = hash;
     }
 
     @Override
@@ -75,5 +88,17 @@ public class AuditEntry extends AssignedIdEntity {
 
     public Instant getCreatedAt() {
         return createdAt;
+    }
+
+    public Long getSeq() {
+        return seq;
+    }
+
+    public String getPrevHash() {
+        return prevHash;
+    }
+
+    public String getHash() {
+        return hash;
     }
 }

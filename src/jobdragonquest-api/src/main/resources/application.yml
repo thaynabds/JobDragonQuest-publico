@@ -15,7 +15,8 @@ spring:
   flyway:
     enabled: true
     # db/migration-comercial só existe no repositório principal (#258); no espelho público o Flyway ignora o local.
-    locations: classpath:db/migration,classpath:db/migration-comercial
+    # db/vendor/{vendor}: só o que é específico do banco (ex.: gatilho que deixa a auditoria só de inclusão no PostgreSQL).
+    locations: classpath:db/migration,classpath:db/migration-comercial,classpath:db/vendor/{vendor}
   threads:
     virtual:
       enabled: true
@@ -72,6 +73,12 @@ jobdragonquest:
     duplicate-window-days: 60
     # Abaixo desta confiança, uma mudança vinda de agente ou e-mail vira sugestão (RN-03).
     min-automatic-confidence: 0.70
+  # Cota de arquivos por conta (#265). O Admin pode aumentar a de uma conta específica no painel.
+  storage:
+    quota: ${JOBDRAGONQUEST_STORAGE_QUOTA:25MB}
+  # Dias para a pessoa desistir de apagar a conta antes de tudo ser apagado de vez (#265).
+  privacy:
+    deletion-grace: ${JOBDRAGONQUEST_DELETION_GRACE:P7D}
   registration:
     # Num servidor público, só estes e-mails podem criar conta (separados por vírgula). Vazio: qualquer um (uso local).
     allowed-emails: ${JOBDRAGONQUEST_ALLOWED_EMAILS:}

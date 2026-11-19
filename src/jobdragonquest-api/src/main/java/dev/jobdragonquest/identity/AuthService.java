@@ -50,12 +50,19 @@ public class AuthService {
 
     private final RegistrationProperties registration;
     private final RecoveryCodeRepository recoveryCodes;
+    private final PersonalTokenRepository personalTokens;
+    private final dev.jobdragonquest.privacy.PrivacyProperties privacy;
+    private final org.springframework.context.ApplicationEventPublisher events;
     private final SecureRandom random = new SecureRandom();
     private final java.util.Map<String, UnknownAttempts> unknownAttempts = new java.util.concurrent.ConcurrentHashMap<>();
 
     AuthService(UserAccountRepository users, RefreshTokenRepository refreshTokens, TokenService tokens,
             PasswordEncoder passwordEncoder, AuditService audit, SecurityProperties properties, Clock clock,
-            RegistrationProperties registration, RecoveryCodeRepository recoveryCodes) {
+            RegistrationProperties registration, RecoveryCodeRepository recoveryCodes, PersonalTokenRepository personalTokens,
+            dev.jobdragonquest.privacy.PrivacyProperties privacy, org.springframework.context.ApplicationEventPublisher events) {
+        this.personalTokens = personalTokens;
+        this.privacy = privacy;
+        this.events = events;
         this.registration = registration;
         this.recoveryCodes = recoveryCodes;
         this.users = users;
@@ -108,6 +115,18 @@ public class AuthService {
             }
             throw wrongPassword(limit - user.getFailedLogins());
         }
+        if (user.getDeletionRequestedAt() != null) {
+            if (user.getDeletionRequestedAt().plus(privacy.privacy().deletionGrace()).isAfter(now)) {
+                // Voltou dentro do prazo: a exclusão é cancelada e a pessoa é avisada (#265).
+                user.cancelDeletion(now);
+                audit.record(user.getId(), "privacy.deletion_cancelled", "user", user.getId(), null);
+                events.publishEvent(new AccountDeletionCancelled(user.getId()));
+            } else {
+                // Prazo vencido e a limpeza ainda não passou: apaga agora e responde como se a conta não existisse.
+                purge(user, now);
+                throw unknownEmailFailure(normalizeEmail(request.email()), now, limit);
+            }
+        }
         user.registerSuccessfulLogin(now);
         audit.record(user.getId(), "auth.login", "user", user.getId(), null);
         return openSession(user, UUID.randomUUID(), now);
@@ -151,7 +170,11 @@ public class AuthService {
         return user;
     }
 
-    /** Exclui a conta e, em cascata no banco, tudo o que pertence a ela. Exige a senha atual. */
+    /**
+     * Pede a exclusão da conta (#265). Exige a senha atual. A conta para na hora: sessões e tokens pessoais são revogados e
+     * nenhuma requisição passa. Se a pessoa entrar de novo dentro do prazo, a exclusão é cancelada; depois dele, tudo é
+     * apagado de vez, em cascata no banco ({@link #purgeExpired()}).
+     */
     @Transactional
     public void deleteAccount(UUID userId, String currentPassword) {
         UserAccount user = get(userId);
@@ -159,7 +182,35 @@ public class AuthService {
         if (user.getRole() == Role.OWNER && users.countByRole(Role.OWNER) <= 1) {
             throw DomainException.conflict("last_owner", "Passe o Acesso Total para outra conta antes de apagar esta");
         }
+        if (user.getDeletionRequestedAt() != null) {
+            return;
+        }
+        Instant now = clock.instant();
+        user.requestDeletion(now);
+        refreshTokens.revokeAllOfUser(userId, now);
+        personalTokens.revokeAllOfUser(userId, now);
+        audit.record(userId, "privacy.deletion_requested", "user", userId, null);
+    }
+
+    /** Apaga de vez as contas cujo prazo para desistir já passou. Devolve quantas apagou. */
+    @Transactional
+    public int purgeExpired() {
+        Instant now = clock.instant();
+        List<UserAccount> expired = users.findByDeletionRequestedAtBefore(now.minus(privacy.privacy().deletionGrace()));
+        expired.forEach(user -> purge(user, now));
+        return expired.size();
+    }
+
+    private void purge(UserAccount user, Instant now) {
+        UUID id = user.getId();
         users.delete(user);
+        users.flush();
+        // A auditoria não guarda nome nem e-mail: fica só o código da conta, que não identifica mais ninguém.
+        audit.record(id, "privacy.account_purged", "user", id, null);
+    }
+
+    /** Publicado quando a pessoa volta dentro do prazo e a exclusão é cancelada. */
+    public record AccountDeletionCancelled(UUID userId) {
     }
 
     /** Confere a senha de quem pede uma ação sensível (ex.: dar Acesso Total). Errada: 400, sem revelar mais nada. */

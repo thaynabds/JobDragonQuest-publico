@@ -19,6 +19,8 @@ public interface UserAccountRepository extends JpaRepository<UserAccount, UUID> 
 
     long countByRole(Role role);
 
+    List<UserAccount> findByDeletionRequestedAtBefore(java.time.Instant limit);
+
     List<UserAccount> findByRoleIn(Collection<Role> roles);
 
     /** Busca por parte do e-mail ou do nome, sem diferenciar maiúsculas. O termo é parâmetro, nunca concatenado. */

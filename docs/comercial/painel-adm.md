@@ -45,6 +45,12 @@ A cada 10 minutos, só com contagens e horários: 5 ou mais senhas erradas na me
 
 Toda ação da equipe fica em `audit_log` com ação `admin.*`, autor, conta e motivo. O painel só lê.
 
+Desde a #265, a auditoria é encadeada por hash (cada registro guarda o hash do anterior) e, no PostgreSQL, um gatilho recusa UPDATE, DELETE e TRUNCATE. Em **Administração > Auditoria**, o Acesso Total clica em **Verificar a cadeia**: o painel diz se está íntegra e mostra o hash mais recente. Guarde esse hash fora do servidor de vez em quando (no seu computador ou junto do backup): se alguém com acesso total ao servidor reescrever a auditoria, o hash guardado não vai bater.
+
+## Cota de arquivos
+
+Padrão de 25 MB por conta (`JOBDRAGONQUEST_STORAGE_QUOTA`). Admin ou Acesso Total muda a cota de uma conta na tela dela (1 a 200 MB; vazio volta para o padrão). O teto de 200 MB protege o servidor, porque o "baixar todos os meus dados" monta o ZIP em memória.
+
 ## Fica para a fase 2
 
 - verificação em duas etapas obrigatória para Suporte, Admin e Acesso Total;

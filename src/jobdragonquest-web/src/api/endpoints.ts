@@ -1,5 +1,5 @@
 import type { A11yPrefs } from "../a11y/prefs";
-import { fetchBlob, request, sendFile } from "./client";
+import { postForBlob, fetchBlob, request, sendFile } from "./client";
 import type {
   Application,
   ApplicationDetail,
@@ -230,6 +230,8 @@ export const api = {
   recoverAccount: (body: { email: string; code: string; newPassword: string }) =>
     request<void>("/api/v1/auth/recover", { method: "POST", body, anonymous: true }),
   deleteAccount: (currentPassword: string) => request<void>("/api/v1/me/delete", { method: "POST", body: { currentPassword } }),
+  storage: () => request<{ usedBytes: number; limitBytes: number }>("/api/v1/me/armazenamento"),
+  exportData: (currentPassword: string) => postForBlob("/api/v1/me/exportar", { currentPassword }),
   contests: () => request<Contest[]>("/api/v1/contests"),
   createContest: (body: ContestInput) => request<Contest>("/api/v1/contests", { method: "POST", body }),
   updateContest: (contestId: string, body: ContestInput) => request<Contest>(`/api/v1/contests/${id(contestId)}`, { method: "PUT", body }),

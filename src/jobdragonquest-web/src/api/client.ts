@@ -145,6 +145,28 @@ export async function fetchBlob(path: string): Promise<Blob> {
   return response.blob();
 }
 
+/** Envia JSON por POST e recebe um arquivo (ex.: o ZIP de "baixar todos os meus dados"). */
+export async function postForBlob(path: string, body: unknown): Promise<Blob> {
+  if (!path.startsWith("/api/")) {
+    throw new Error("Caminho de API inválido");
+  }
+  const send = () =>
+    fetch(path, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}) },
+      body: JSON.stringify(body),
+      credentials: "same-origin",
+    });
+  let response = await send();
+  if (response.status === 401 && (await refreshSession())) {
+    response = await send();
+  }
+  if (!response.ok) {
+    await parse(response);
+  }
+  return response.blob();
+}
+
 async function parse<T>(response: Response): Promise<ApiResponse<T>> {
   const text = await response.text();
   let body: unknown = null;

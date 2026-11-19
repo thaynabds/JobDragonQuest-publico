@@ -11,6 +11,11 @@ import org.springframework.data.repository.query.Param;
 
 interface PersonalTokenRepository extends JpaRepository<PersonalToken, UUID> {
 
+    @org.springframework.data.jpa.repository.Modifying
+    @Query("update PersonalToken t set t.revokedAt = :now where t.userId = :userId and t.revokedAt is null")
+    int revokeAllOfUser(@org.springframework.data.repository.query.Param("userId") UUID userId,
+            @org.springframework.data.repository.query.Param("now") java.time.Instant now);
+
     Optional<PersonalToken> findByTokenHash(String tokenHash);
 
     Optional<PersonalToken> findByIdAndUserId(UUID id, UUID userId);
