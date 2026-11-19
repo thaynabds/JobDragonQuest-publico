@@ -6,6 +6,9 @@ repositório principal; a lista completa está em [docs/historico-issues-prs.md]
 
 ## [Não lançado]
 
+### Alterado
+- Espelho público: o código comercial da versão hospedada (pastas listadas em `scripts/espelho-comercial.mjs`) fica só no repositório principal. O espelho recebe e audita a árvore sem ele, e o CI garante que o núcleo não depende desse código (#258).
+
 ## [0.9.1] - 2026-11-14
 
 ### Adicionado

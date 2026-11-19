@@ -4,6 +4,7 @@
 # O repositório principal é privado. O espelho recebe um commit novo com o conteúdo de main e develop, sem o histórico do
 # principal, e só depois de a auditoria de vazamento passar no conteúdo de cada uma. A tag mais recente vai junto.
 # Stashes, branches de trabalho e arquivos ignorados nunca vão. Não usa --force.
+# O código comercial (pastas listadas em scripts/espelho-comercial.mjs) nunca vai: o espelho recebe a árvore sem ele (#258).
 #
 # Uso: scripts/publicar-espelho.sh [--verificar]   (--verificar faz as checagens e não envia nada)
 set -euo pipefail
@@ -28,10 +29,17 @@ name="$(git config user.name)"
 [[ "$email" =~ $allowed ]] || { echo "O git deste clone não usa o e-mail privado do GitHub: nada foi enviado." >&2; exit 1; }
 export GIT_AUTHOR_NAME="$name" GIT_AUTHOR_EMAIL="$email" GIT_COMMITTER_NAME="$name" GIT_COMMITTER_EMAIL="$email"
 
+# Árvore de um ref sem o código comercial.
+public_tree() {
+  node scripts/espelho-comercial.mjs arvore "$1"
+}
+
+# Audita exatamente a árvore que será publicada (recebe o hash da árvore).
 audit() {
-  local dir
+  local dir commit
   dir="$(mktemp -d)"
-  git worktree add -q --detach "$dir/copia" "$1"
+  commit="$(git commit-tree "$1" -m "auditoria do espelho")"
+  git worktree add -q --detach "$dir/copia" "$commit"
   local status=0
   (cd "$dir/copia" && node scripts/verificar/vazamento.mjs >/dev/null) || status=$?
   git worktree remove --force "$dir/copia"
@@ -44,14 +52,14 @@ message="chore(release): versão ${latest#v}"
 pushes=()
 main_commit=""
 for branch in main develop; do
-  source_tree="$(git rev-parse "origin/$branch^{tree}")"
+  source_tree="$(public_tree "origin/$branch")"
   mirror_tree="$(git rev-parse "$remote/$branch^{tree}")"
   if [[ "$source_tree" == "$mirror_tree" ]]; then
     [[ "$branch" == main ]] && main_commit="$(git rev-parse "$remote/main")"
     continue
   fi
   echo "Auditoria de vazamento de $branch..."
-  audit "origin/$branch" || { echo "A auditoria de $branch falhou: nada foi enviado." >&2; exit 1; }
+  audit "$source_tree" || { echo "A auditoria de $branch falhou: nada foi enviado." >&2; exit 1; }
   [[ "$mode" == "--verificar" ]] && continue
   commit="$(git commit-tree "$source_tree" -p "$remote/$branch" -m "$message")"
   pushes+=("$commit:refs/heads/$branch")
