@@ -6,7 +6,11 @@ repositório principal; a lista completa está em [docs/historico-issues-prs.md]
 
 ## [Não lançado]
 
+### Adicionado
+- Painel web: a tela de entrada ganhou o endereço próprio `/entrar` (com `?modo=cadastro` para abrir direto no cadastro). A versão hospedada mostra uma página de apresentação para quem ainda não entrou; a versão pública continua abrindo direto na tela de entrada (#260).
+
 ### Alterado
+- Licença: proibições explícitas (cópia, modificação, instalação, execução, hospedagem como serviço, uso comercial e treino de IA), sem exceção. Os READMEs passam a ser só leitura e apontam para a versão hospedada oficial; as instruções de instalação, o prompt para IA e o guia de deploy ficam só no repositório principal, em `docs/comercial/` (#261).
 - Espelho público: o código comercial da versão hospedada (pastas listadas em `scripts/espelho-comercial.mjs`) fica só no repositório principal. O espelho recebe e audita a árvore sem ele, e o CI garante que o núcleo não depende desse código (#258).
 
 ## [0.9.1] - 2026-11-14

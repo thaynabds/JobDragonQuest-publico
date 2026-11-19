@@ -2,7 +2,8 @@ import { AssistantsPage } from "./pages/AssistantsPage";
 import { ContestsPage } from "./pages/ContestsPage";
 import { HelpPage } from "./pages/HelpPage";
 import { ScreeningPage } from "./pages/ScreeningPage";
-import { BrowserRouter, Route, Routes } from "react-router";
+import type { ComponentType } from "react";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router";
 
 import { AccessAbilityWidget } from "@thaynabds/accessability-widget/react";
 import { AuthProvider, useAuth } from "./auth/AuthContext";
@@ -24,18 +25,29 @@ import { ReviewQueuePage } from "./pages/ReviewQueuePage";
 import { CareerPage } from "./pages/CareerPage";
 import { ResumePage } from "./pages/ResumePage";
 
+// Página de apresentação da versão hospedada. Fica em ./comercial, que não vai para o espelho público (#258): sem a pasta,
+// o glob volta vazio e quem não entrou vê direto a tela de entrada, como antes.
+const apresentacoes = import.meta.glob<{ Apresentacao: ComponentType }>("./comercial/apresentacao/index.tsx", { eager: true });
+const Apresentacao = Object.values(apresentacoes)[0]?.Apresentacao;
+
 function Routed() {
   const { user, ready } = useAuth();
   if (!ready) {
     return <Loading />;
   }
   if (!user) {
-    return <LoginPage />;
+    return (
+      <Routes>
+        <Route path="entrar" element={<LoginPage />} />
+        <Route path="*" element={Apresentacao ? <Apresentacao /> : <LoginPage />} />
+      </Routes>
+    );
   }
   return (
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<DashboardPage />} />
+        <Route path="entrar" element={<Navigate to="/" replace />} />
         <Route path="candidaturas" element={<BoardPage />} />
         <Route path="revisao" element={<ReviewQueuePage />} />
         <Route path="candidaturas/:id" element={<ApplicationDetailPage />} />

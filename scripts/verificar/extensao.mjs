@@ -23,6 +23,6 @@ check("CORS de extensão sem cookies", /config\.setAllowCredentials\(false\)/.te
 const corsTests = run("./mvnw", ["-q", "-B", "-Djacoco.skip=true", "-Dtest=ExtensionCorsTest", "-Dsurefire.failIfNoSpecifiedTests=true", "test"],
   { cwd: join(ROOT, "src/jobdragonquest-api"), timeout: 1_200_000 });
 check("testes do CORS da extensão passam", corsTests.status === 0, (corsTests.stdout + corsTests.stderr).slice(-300));
-const readme = readFileSync(join(ROOT, "README.md"), "utf8");
-check("README explica a instalação da extensão", readme.includes("extensao-navegador"));
+const guia = readFileSync(join(ROOT, "docs", "comercial", "instalacao.md"), "utf8");
+check("guia privado explica a instalação da extensão", guia.includes("extensao-navegador"));
 finish("EXTENSAO_OK");

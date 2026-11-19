@@ -19,7 +19,7 @@ const audit = run("bash", ["scripts/publicar-espelho.sh", "--verificar"], { time
 check("auditoria do espelho (e-mails privados, sem notas, sem vazamento)", audit.status === 0 && audit.stdout.includes("ESPELHO_VERIFICADO_OK"), (audit.stdout + audit.stderr).slice(-300));
 const readme = run("gh", ["api", "repos/thaynabds/JobDragonQuest-publico/contents/README.md?ref=main", "-q", ".content"]);
 const text = Buffer.from(readme.stdout.replace(/\s/g, ""), "base64").toString("utf8");
-check("README público na versão nova", text.includes(VERSION.slice(1)) && text.includes("## Instalação rápida"));
+check("README público na versão nova", text.includes(VERSION.slice(1)) && text.includes("## Ver funcionando") && !text.includes("scripts/instalar.sh"));
 // CI verde na main dos dois repositórios, na execução do commit publicado, e página de Release da versão.
 for (const repo of ["thaynabds/JobDragonQuest", "thaynabds/JobDragonQuest-publico"]) {
   const runs = run("gh", ["run", "list", "-R", repo, "-b", "main", "-w", "ci.yml", "-L", "1", "--json", "headSha,status,conclusion"]);

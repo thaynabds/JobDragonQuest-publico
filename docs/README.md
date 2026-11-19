@@ -15,7 +15,6 @@
 | [api.md](api.md) | API REST v1: rotas, formatos e o formato padrão de erro |
 | [integracoes.md](integracoes.md) | Integrações possíveis e o que os termos de uso permitem |
 | [seguranca.md](seguranca.md) | Modelo de ameaças e defesas |
-| [deploy.md](deploy.md) | Deploy opcional |
 | [runbook.md](runbook.md) | Operação e problemas comuns |
 | [acessibilidade.md](acessibilidade.md) | Checklist de acessibilidade (WCAG 2.2 AA) |
 | [roadmap.md](roadmap.md) | Situação de cada critério e próximas entregas |
