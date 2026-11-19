@@ -7,6 +7,7 @@ repositório principal; a lista completa está em [docs/historico-issues-prs.md]
 ## [Não lançado]
 
 ### Adicionado
+- Contas: papéis Usuário, Suporte, Admin e Acesso Total, e suspensão ou banimento com motivo que vale na hora. A conta suspensa fica em modo restrito (vê a própria conta, os avisos, pode apagar a conta e falar com a equipe) e os tokens pessoais param. A última conta de Acesso Total não pode ser apagada (#263).
 - Painel web: a tela de entrada ganhou o endereço próprio `/entrar` (com `?modo=cadastro` para abrir direto no cadastro). A versão hospedada mostra uma página de apresentação para quem ainda não entrou; a versão pública continua abrindo direto na tela de entrada (#260).
 
 ### Alterado

@@ -82,6 +82,10 @@ export interface Me {
   role: string;
   locale: string;
   timeZone: string;
+  /** ACTIVE, SUSPENDED ou BANNED (#263). Fora de ACTIVE, a conta fica em modo restrito. */
+  status?: string;
+  suspensionReason?: string | null;
+  suspendedUntil?: string | null;
 }
 
 export interface Skill {

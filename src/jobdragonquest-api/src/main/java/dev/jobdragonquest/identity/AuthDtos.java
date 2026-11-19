@@ -58,11 +58,16 @@ public final class AuthDtos {
     public record TokenResponse(String accessToken, String tokenType, long expiresIn) {
     }
 
-    public record MeResponse(UUID id, String email, String displayName, String role, String locale, String timeZone) {
+    /** {@code status} já considera a suspensão vencida; motivo e prazo aparecem só para a própria pessoa (#263). */
+    public record MeResponse(UUID id, String email, String displayName, String role, String locale, String timeZone,
+            String status, String suspensionReason, java.time.Instant suspendedUntil) {
 
         static MeResponse of(UserAccount user) {
+            AccountStatus status = user.effectiveStatus(java.time.Instant.now());
+            boolean restricted = status != AccountStatus.ACTIVE;
             return new MeResponse(user.getId(), user.getEmail(), user.getDisplayName(), user.getRole().name(),
-                    user.getLocale(), user.getTimeZone());
+                    user.getLocale(), user.getTimeZone(), status.name(), restricted ? user.getSuspensionReason() : null,
+                    restricted ? user.getSuspendedUntil() : null);
         }
     }
 

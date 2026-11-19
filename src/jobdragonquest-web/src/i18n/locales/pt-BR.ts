@@ -9,6 +9,10 @@ export const ptBR = {
   "nav.sources": "Fontes vigiadas",
   "nav.profiles": "Perfis",
   "nav.logout": "Sair",
+  "account.suspended": "Conta suspensa.",
+  "account.banned": "Conta banida.",
+  "account.until": "até",
+  "account.talkToTeam": "Fale com a equipe para contestar.",
   "lang.label": "Idioma",
 
   "common.save": "Salvar",
