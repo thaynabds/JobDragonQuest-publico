@@ -230,4 +230,4 @@ As issues e os PRs ficam no repositório principal, que é privado; o espelho p�
 
 ## Licença
 
-Todos os direitos reservados. O código é público para consulta, mas não há licença de uso, cópia ou redistribuição sem autorização da autora. Texto completo em [LICENSE](LICENSE).
+Todos os direitos reservados. O código é público só para consulta e avaliação: rodar no seu computador para avaliar o trabalho da autora é permitido, mas copiar, modificar, usar comercialmente, hospedar para terceiros ou usar para treinar IA não é, sem autorização por escrito. Texto completo em [LICENSE](LICENSE).

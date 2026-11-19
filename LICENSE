@@ -2,14 +2,108 @@ Copyright (c) 2026 Thayná Batista da Silva
 
 Todos os direitos reservados. / All rights reserved.
 
-Este repositório é público apenas para consulta e avaliação. Nenhuma licença é
-concedida para usar, copiar, modificar, mesclar, publicar, distribuir,
-sublicenciar ou vender o software ou qualquer parte dele sem autorização
-prévia e por escrito da autora.
+================================================================================
+PORTUGUÊS
+================================================================================
 
-This repository is public for reading and evaluation only. No license is
-granted to use, copy, modify, merge, publish, distribute, sublicense or sell
-the software or any part of it without the author's prior written permission.
+1. Titularidade. Todo o código-fonte, a documentação, as imagens, a logo, os
+   textos e os demais arquivos deste repositório (o "Software") são obra de
+   Thayná Batista da Silva, que detém com exclusividade todos os direitos
+   autorais e patrimoniais sobre eles, nos termos da Lei 9.610/1998 (direitos
+   autorais) e da Lei 9.609/1998 (programas de computador).
 
-O SOFTWARE É FORNECIDO "NO ESTADO EM QUE SE ENCONTRA", SEM GARANTIA DE
-QUALQUER TIPO. / THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+2. Nenhuma licença. Este repositório é público apenas para consulta e
+   avaliação. Nenhuma licença ou direito é concedido, de forma expressa ou
+   implícita. Sem autorização prévia e por escrito da autora, é proibido, no
+   todo ou em parte:
+   a) copiar, reproduzir, baixar para uso, modificar, traduzir, adaptar ou
+      criar obras derivadas;
+   b) compilar, instalar, executar ou hospedar o Software, inclusive como
+      serviço oferecido a terceiros (SaaS), com ou sem cobrança;
+   c) usar o Software ou qualquer parte dele em produto, serviço ou atividade
+      comercial;
+   d) publicar, distribuir, sublicenciar, vender, alugar ou ceder;
+   e) usar o Software para treinar, ajustar ou avaliar modelos de inteligência
+      artificial ou de aprendizado de máquina, ou incluí-lo em conjuntos de
+      dados;
+   f) remover ou alterar este aviso de direitos.
+
+   Exceção para avaliação: é permitido baixar e executar o Software no próprio
+   computador apenas para avaliar o trabalho da autora (por exemplo, em processo
+   seletivo ou avaliação técnica), por tempo limitado, sem uso em produção, sem
+   oferecê-lo a terceiros e apagando a cópia ao final da avaliação.
+
+3. Marca. O nome JobDragonQuest, a logo e a identidade visual não são
+   licenciados e não podem ser usados para identificar outro produto ou serviço.
+
+4. Plataforma GitHub. Os Termos de Serviço do GitHub permitem que usuários do
+   GitHub vejam este repositório e criem uma cópia (fork) dentro do próprio
+   GitHub. Isso não concede nenhum dos direitos do item 2: um fork não pode ser
+   usado, executado, modificado nem distribuído fora do que esses Termos
+   exigem.
+
+5. Componentes de terceiros. As bibliotecas de terceiros usadas pelo Software
+   continuam regidas pelas próprias licenças. Este aviso vale para o que é obra
+   da autora.
+
+6. Sem garantia. O SOFTWARE É FORNECIDO "NO ESTADO EM QUE SE ENCONTRA", SEM
+   GARANTIA DE QUALQUER TIPO. A autora não responde por danos decorrentes do uso,
+   autorizado ou não.
+
+7. Violações. O uso não autorizado sujeita o responsável às medidas civis e
+   criminais previstas na legislação, inclusive indenização e retirada do
+   conteúdo. Pedidos de autorização: abra um contato pelo perfil da autora no
+   GitHub (github.com/thaynabds).
+
+8. Foro. Este aviso é regido pelas leis da República Federativa do Brasil.
+
+================================================================================
+ENGLISH
+================================================================================
+
+1. Ownership. All source code, documentation, images, logo, texts and other
+   files in this repository (the "Software") are the work of Thayná Batista da
+   Silva, who exclusively holds all copyright and economic rights to them.
+
+2. No license. This repository is public for reading and evaluation only. No
+   license or right is granted, expressly or by implication. Without the
+   author's prior written permission, it is forbidden, in whole or in part, to:
+   a) copy, reproduce, download for use, modify, translate, adapt or create
+      derivative works;
+   b) compile, install, run or host the Software, including as a service
+      offered to third parties (SaaS), whether paid or free;
+   c) use the Software or any part of it in a commercial product, service or
+      activity;
+   d) publish, distribute, sublicense, sell, rent or transfer it;
+   e) use the Software to train, fine-tune or evaluate artificial intelligence
+      or machine learning models, or include it in datasets;
+   f) remove or alter this rights notice.
+
+   Evaluation exception: you may download and run the Software on your own
+   computer solely to evaluate the author's work (for example, in a hiring
+   process or technical assessment), for a limited time, without production use,
+   without offering it to third parties, and deleting the copy when the
+   evaluation ends.
+
+3. Trademark. The JobDragonQuest name, logo and visual identity are not licensed
+   and may not be used to identify any other product or service.
+
+4. GitHub platform. GitHub's Terms of Service allow GitHub users to view this
+   repository and fork it within GitHub. This grants none of the rights in
+   item 2: a fork may not be used, run, modified or distributed beyond what
+   those Terms require.
+
+5. Third-party components. Third-party libraries used by the Software remain
+   under their own licenses. This notice covers the author's own work.
+
+6. No warranty. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+   The author is not liable for any damage arising from its use, authorized or
+   not.
+
+7. Violations. Unauthorized use subjects the infringer to the civil and criminal
+   remedies provided by law, including damages and takedown. Permission
+   requests: contact the author through her GitHub profile
+   (github.com/thaynabds).
+
+8. Governing law. This notice is governed by the laws of the Federative
+   Republic of Brazil.
