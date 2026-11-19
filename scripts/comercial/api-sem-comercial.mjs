@@ -18,7 +18,7 @@ try {
     rmSync(join(copia, pasta), { recursive: true, force: true });
     if (existsSync(join(copia, pasta))) throw new Error(`não consegui apagar ${pasta}`);
   }
-  const testes = "ContaSuspensaTest,AuthIntegrationTest,PersonalTokenIntegrationTest,AccountSettingsTest";
+  const testes = "ContaSuspensaTest,ApagarContaTest,AuthIntegrationTest,PersonalTokenIntegrationTest,AccountSettingsTest";
   const r = spawnSync("./mvnw", ["-q", "-B", "-ntp", "-o", "-Dcheckstyle.skip", "-Djacoco.skip=true", `-Dtest=${testes}`, "test"], {
     cwd: copia,
     encoding: "utf8",

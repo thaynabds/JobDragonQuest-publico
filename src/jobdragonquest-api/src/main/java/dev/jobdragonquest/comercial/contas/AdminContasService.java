@@ -52,9 +52,11 @@ public class AdminContasService {
     private final AuditoriaAdmRepository auditoria;
     private final AuthService auth;
     private final Clock clock;
+    private final dev.jobdragonquest.audit.AuditChainVerifier verifier;
 
     public AdminContasService(Equipe equipe, UserAccountRepository users, PlanosService planos, AuditService audit,
-            AuditoriaAdmRepository auditoria, AuthService auth, Clock clock) {
+            AuditoriaAdmRepository auditoria, AuthService auth, Clock clock, dev.jobdragonquest.audit.AuditChainVerifier verifier) {
+        this.verifier = verifier;
         this.equipe = equipe;
         this.users = users;
         this.planos = planos;
@@ -65,7 +67,7 @@ public class AdminContasService {
     }
 
     public record ContaResumo(UUID id, String email, String nome, String papel, String situacao, String motivo, Instant ate,
-            String plano, String origemPlano, Instant fimPlano, Instant criadaEm) {
+            String plano, String origemPlano, Instant fimPlano, Instant criadaEm, Long cotaPropriaBytes) {
     }
 
     public record Acao(String acao, UUID autor, String detalhe, Instant em) {
@@ -190,6 +192,27 @@ public class AdminContasService {
         return resumo(conta, null, clock.instant());
     }
 
+    /** Cota de arquivos própria da conta, em MB (1 a 200); vazio volta para a padrão do servidor (#265). */
+    @Transactional
+    public ContaResumo mudarCota(UUID id, Integer megabytes) {
+        UserAccount autor = equipe.exigir(Role.ADMIN);
+        UserAccount conta = conta(id);
+        if (megabytes != null && (megabytes < 1 || megabytes > 200)) {
+            throw DomainException.badRequest("invalid_quota", "A cota precisa ficar entre 1 e 200 MB");
+        }
+        Instant agora = clock.instant();
+        conta.changeStorageQuota(megabytes == null ? null : megabytes * 1024L * 1024L, agora);
+        audit.record(autor.getId(), "admin.cota_alterada", "user", id, megabytes == null ? "padrão do servidor" : megabytes + " MB");
+        return resumo(conta, planos.atual(id).orElse(null), agora);
+    }
+
+    /** Confere a cadeia de hash da auditoria inteira (#265). Só o Acesso Total. */
+    @Transactional(readOnly = true)
+    public dev.jobdragonquest.audit.AuditChainVerifier.Verification verificarAuditoria() {
+        equipe.exigir(Role.OWNER);
+        return verifier.verify();
+    }
+
     @Transactional(readOnly = true)
     public Pagina<Acao> auditoria(int pagina, int tamanho) {
         equipe.exigir(Role.ADMIN);
@@ -224,6 +247,6 @@ public class AdminContasService {
         return new ContaResumo(u.getId(), u.getEmail(), u.getDisplayName(), u.getRole().name(), situacao.name(),
                 restrita ? u.getSuspensionReason() : null, restrita ? u.getSuspendedUntil() : null,
                 plano == null ? null : plano.plano().name(), plano == null ? null : plano.origem().name(),
-                plano == null ? null : plano.fim(), u.getCreatedAt());
+                plano == null ? null : plano.fim(), u.getCreatedAt(), u.getStorageQuotaBytes());
     }
 }

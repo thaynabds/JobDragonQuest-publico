@@ -43,6 +43,9 @@ class AdminContasController {
     record CortesiaRequest(Plano plano, String motivo, Instant fim) {
     }
 
+    record CotaRequest(Integer megabytes) {
+    }
+
     @GetMapping("/contas")
     Pagina<ContaResumo> listar(@RequestParam(required = false) String busca, @RequestParam(defaultValue = "0") int pagina,
             @RequestParam(defaultValue = "25") int tamanho) {
@@ -82,6 +85,16 @@ class AdminContasController {
     @DeleteMapping("/contas/{id}/cortesia")
     ContaResumo tirarCortesia(@PathVariable UUID id) {
         return service.tirarCortesia(id);
+    }
+
+    @PutMapping("/contas/{id}/cota")
+    ContaResumo cota(@PathVariable UUID id, @RequestBody CotaRequest body) {
+        return service.mudarCota(id, body.megabytes());
+    }
+
+    @GetMapping("/auditoria/verificar")
+    dev.jobdragonquest.audit.AuditChainVerifier.Verification verificar() {
+        return service.verificarAuditoria();
     }
 
     @GetMapping("/auditoria")

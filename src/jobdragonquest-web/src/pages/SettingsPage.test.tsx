@@ -10,6 +10,8 @@ import { SettingsPage } from "./SettingsPage";
 
 const mocks = vi.hoisted(() => ({
   recoveryStatus: vi.fn(() => Promise.resolve({ data: { remaining: 0 } })),
+  storage: vi.fn(() => Promise.resolve({ data: { usedBytes: 0, limitBytes: 26214400 } })),
+  exportData: vi.fn(() => Promise.resolve(new Blob())),
   notificationsDue: vi.fn(),
   notifications: vi.fn(),
   notificationPreferences: vi.fn(),
