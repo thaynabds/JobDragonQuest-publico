@@ -66,7 +66,7 @@ Medição da v0.2.0:
 | 16 | Ferramentas de IA com permissão controlada | ✅ servidor MCP próprio (30 ferramentas sem exclusão, token pessoal revogável) e OpenCode com permissões restritas |
 | 17 | Recuperação de falhas de integração | ✅ recuo exponencial, reserva vencida liberada, falha nas pendências |
 | 18 | Testes automatizados | ✅ |
-| 19 | Instalar e executar pela documentação | ✅ `scripts/instalar.sh` em um comando, ou pelo prompt pronto para IA do README |
+| 19 | Instalar e executar pela documentação | ✅ `scripts/instalar.sh` em um comando, ou pelo prompt pronto para IA, no guia do repositório principal (`docs/comercial/instalacao.md`). O espelho público é só leitura desde a #261; quem avalia usa a versão hospedada |
 
 ## Cenários adicionais (seção 29)
 

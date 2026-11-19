@@ -12,8 +12,7 @@ PORTUGUÊS
    autorais e patrimoniais sobre eles, nos termos da Lei 9.610/1998 (direitos
    autorais) e da Lei 9.609/1998 (programas de computador).
 
-2. Nenhuma licença. Este repositório é público apenas para consulta e
-   avaliação. Nenhuma licença ou direito é concedido, de forma expressa ou
+2. Nenhuma licença. Este repositório é público apenas para leitura. Nenhuma licença ou direito é concedido, de forma expressa ou
    implícita. Sem autorização prévia e por escrito da autora, é proibido, no
    todo ou em parte:
    a) copiar, reproduzir, baixar para uso, modificar, traduzir, adaptar ou
@@ -28,10 +27,6 @@ PORTUGUÊS
       dados;
    f) remover ou alterar este aviso de direitos.
 
-   Exceção para avaliação: é permitido baixar e executar o Software no próprio
-   computador apenas para avaliar o trabalho da autora (por exemplo, em processo
-   seletivo ou avaliação técnica), por tempo limitado, sem uso em produção, sem
-   oferecê-lo a terceiros e apagando a cópia ao final da avaliação.
 
 3. Marca. O nome JobDragonQuest, a logo e a identidade visual não são
    licenciados e não podem ser usados para identificar outro produto ou serviço.
@@ -55,6 +50,8 @@ PORTUGUÊS
    conteúdo. Pedidos de autorização: abra um contato pelo perfil da autora no
    GitHub (github.com/thaynabds).
 
+   Para ver o sistema funcionando, use a versão hospedada oficial da autora.
+
 8. Foro. Este aviso é regido pelas leis da República Federativa do Brasil.
 
 ================================================================================
@@ -65,7 +62,7 @@ ENGLISH
    files in this repository (the "Software") are the work of Thayná Batista da
    Silva, who exclusively holds all copyright and economic rights to them.
 
-2. No license. This repository is public for reading and evaluation only. No
+2. No license. This repository is public for reading only. No
    license or right is granted, expressly or by implication. Without the
    author's prior written permission, it is forbidden, in whole or in part, to:
    a) copy, reproduce, download for use, modify, translate, adapt or create
@@ -79,11 +76,6 @@ ENGLISH
       or machine learning models, or include it in datasets;
    f) remove or alter this rights notice.
 
-   Evaluation exception: you may download and run the Software on your own
-   computer solely to evaluate the author's work (for example, in a hiring
-   process or technical assessment), for a limited time, without production use,
-   without offering it to third parties, and deleting the copy when the
-   evaluation ends.
 
 3. Trademark. The JobDragonQuest name, logo and visual identity are not licensed
    and may not be used to identify any other product or service.
@@ -104,6 +96,8 @@ ENGLISH
    remedies provided by law, including damages and takedown. Permission
    requests: contact the author through her GitHub profile
    (github.com/thaynabds).
+
+   To see the system working, use the author's official hosted version.
 
 8. Governing law. This notice is governed by the laws of the Federative
    Republic of Brazil.
