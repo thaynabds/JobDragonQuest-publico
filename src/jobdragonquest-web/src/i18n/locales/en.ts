@@ -10,6 +10,10 @@ export const en: Messages = {
   "nav.sources": "Watched sources",
   "nav.profiles": "Profiles",
   "nav.logout": "Sign out",
+  "account.suspended": "Account suspended.",
+  "account.banned": "Account banned.",
+  "account.until": "until",
+  "account.talkToTeam": "Contact the team to appeal.",
   "lang.label": "Language",
 
   "common.save": "Save",

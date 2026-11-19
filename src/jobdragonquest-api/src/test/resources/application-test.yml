@@ -16,3 +16,5 @@ jobdragonquest:
       enabled: false
   notifications:
     refresh-interval: PT0S
+  alertas:
+    enabled: false

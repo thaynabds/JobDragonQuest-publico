@@ -2,7 +2,7 @@ import { AssistantsPage } from "./pages/AssistantsPage";
 import { ContestsPage } from "./pages/ContestsPage";
 import { HelpPage } from "./pages/HelpPage";
 import { ScreeningPage } from "./pages/ScreeningPage";
-import type { ComponentType } from "react";
+import type { ComponentType, ReactElement } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router";
 
 import { AccessAbilityWidget } from "@thaynabds/accessability-widget/react";
@@ -29,6 +29,9 @@ import { ResumePage } from "./pages/ResumePage";
 // o glob volta vazio e quem não entrou vê direto a tela de entrada, como antes.
 const apresentacoes = import.meta.glob<{ Apresentacao: ComponentType }>("./comercial/apresentacao/index.tsx", { eager: true });
 const Apresentacao = Object.values(apresentacoes)[0]?.Apresentacao;
+// Telas da versão hospedada que exigem login (painel de ADM, Falar com a equipe), também fora do espelho público.
+const extras = import.meta.glob<{ rotasComerciais: { path: string; element: ReactElement }[] }>("./comercial/rotas.tsx", { eager: true });
+const rotasComerciais = Object.values(extras)[0]?.rotasComerciais ?? [];
 
 function Routed() {
   const { user, ready } = useAuth();
@@ -63,6 +66,9 @@ function Routed() {
         <Route path="concursos" element={<ContestsPage />} />
         <Route path="ajuda" element={<HelpPage />} />
         <Route path="configuracoes" element={<SettingsPage />} />
+        {rotasComerciais.map((rota) => (
+          <Route key={rota.path} path={rota.path} element={rota.element} />
+        ))}
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

@@ -9,6 +9,12 @@ import { NotificationsProvider } from "../notifications/NotificationsContext";
 import { Toasts } from "../notifications/Toasts";
 import { LanguageSelect } from "./LanguageSelect";
 
+// Itens extras do menu da versão hospedada (Falar com a equipe, Administração). Ficam em ../comercial, fora do espelho
+// público (#258); sem a pasta, o glob volta vazio e o menu fica como antes.
+type ItemExtra = { to: string; rotulo: string };
+const extras = import.meta.glob<{ itensDoMenu: (papel: string) => ItemExtra[]; rotaDaEquipe: string }>("../comercial/menu.ts", { eager: true });
+const comercial = Object.values(extras)[0];
+
 const NAV = [
   { to: "/", key: "nav.dashboard" },
   { to: "/candidaturas", key: "nav.board" },
@@ -65,6 +71,11 @@ export function Layout() {
               {t(item.key)}
             </NavLink>
           ))}
+          {comercial?.itensDoMenu(user?.role ?? "USER").map((item) => (
+            <NavLink key={item.to} to={item.to} onClick={() => setMenuOpen(false)} className={({ isActive }) => `nav-link${isActive ? " active" : ""}`}>
+              {item.rotulo}
+            </NavLink>
+          ))}
         </nav>
         <div className="sidebar-footer">
           <LanguageSelect />
@@ -76,6 +87,15 @@ export function Layout() {
       </aside>
       <main className="content" id="conteudo" tabIndex={-1}>
         <UpdateNotice />
+        {user?.status && user.status !== "ACTIVE" && (
+          <div className="notice notice-error" role="alert">
+            <span>
+              <strong>{t(user.status === "BANNED" ? "account.banned" : "account.suspended")}</strong> {user.suspensionReason}
+              {user.suspendedUntil ? ` (${t("account.until")} ${new Date(user.suspendedUntil).toLocaleString()})` : ""}.{" "}
+              {comercial ? <NavLink to={comercial.rotaDaEquipe}>{t("account.talkToTeam")}</NavLink> : null}
+            </span>
+          </div>
+        )}
         <Outlet />
       </main>
     </div>

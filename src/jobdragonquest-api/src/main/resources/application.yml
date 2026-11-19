@@ -14,6 +14,8 @@ spring:
       hibernate.jdbc.time_zone: UTC
   flyway:
     enabled: true
+    # db/migration-comercial só existe no repositório principal (#258); no espelho público o Flyway ignora o local.
+    locations: classpath:db/migration,classpath:db/migration-comercial
   threads:
     virtual:
       enabled: true

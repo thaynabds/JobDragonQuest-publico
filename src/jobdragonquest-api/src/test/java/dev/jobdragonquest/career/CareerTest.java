@@ -74,7 +74,8 @@ class CareerTest extends ApiTestSupport {
         postJson(token, "/api/v1/me/delete", "{\"currentPassword\":\"senha-errada-123456\"}").andExpect(status().is4xxClientError());
         getJson(token, "/api/v1/profiles").andExpect(status().isOk());
         postJson(token, "/api/v1/me/delete", "{\"currentPassword\":\"" + PASSWORD + "\"}").andExpect(status().isNoContent());
-        getJson(token, "/api/v1/profiles").andExpect(jsonPath("$.length()").value(0));
+        // Conta apagada: o token que ainda não venceu deixa de valer na hora (#263).
+        getJson(token, "/api/v1/profiles").andExpect(status().isUnauthorized());
     }
 
     @Test

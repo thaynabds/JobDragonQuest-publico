@@ -156,7 +156,16 @@ public class AuthService {
     public void deleteAccount(UUID userId, String currentPassword) {
         UserAccount user = get(userId);
         requirePassword(user, currentPassword);
+        if (user.getRole() == Role.OWNER && users.countByRole(Role.OWNER) <= 1) {
+            throw DomainException.conflict("last_owner", "Passe o Acesso Total para outra conta antes de apagar esta");
+        }
         users.delete(user);
+    }
+
+    /** Confere a senha de quem pede uma ação sensível (ex.: dar Acesso Total). Errada: 400, sem revelar mais nada. */
+    @Transactional(readOnly = true)
+    public void confirmPassword(UUID userId, String password) {
+        requirePassword(get(userId), password == null ? "" : password);
     }
 
     /** Muda o e-mail de login. Exige a senha atual e respeita a lista de e-mails permitidos do servidor. */

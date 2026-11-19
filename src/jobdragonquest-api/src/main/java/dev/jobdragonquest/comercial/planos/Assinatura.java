@@ -1,0 +1,103 @@
+package dev.jobdragonquest.comercial.planos;
+
+import java.time.Instant;
+import java.util.UUID;
+
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
+
+import dev.jobdragonquest.common.persistence.AssignedIdEntity;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+/** Plano de uma conta (no máximo um por conta). */
+@Entity
+@Table(name = "assinatura")
+public class Assinatura extends AssignedIdEntity {
+
+    @Id
+    private UUID id;
+
+    @Column(name = "user_id", nullable = false)
+    private UUID userId;
+
+    @Enumerated(EnumType.STRING)
+    @JdbcTypeCode(SqlTypes.VARCHAR)
+    @Column(nullable = false, length = 20)
+    private Plano plano;
+
+    @Enumerated(EnumType.STRING)
+    @JdbcTypeCode(SqlTypes.VARCHAR)
+    @Column(nullable = false, length = 20)
+    private Origem origem;
+
+    @Column(nullable = false)
+    private Instant inicio;
+
+    private Instant fim;
+
+    @Column(length = 300)
+    private String motivo;
+
+    @Column(name = "concedida_por")
+    private UUID concedidaPor;
+
+    @Column(name = "criada_em", nullable = false)
+    private Instant criadaEm;
+
+    @Column(name = "atualizada_em", nullable = false)
+    private Instant atualizadaEm;
+
+    protected Assinatura() {
+    }
+
+    Assinatura(UUID userId, Instant agora) {
+        this.id = UUID.randomUUID();
+        this.userId = userId;
+        this.criadaEm = agora;
+    }
+
+    void cortesia(Plano plano, String motivo, Instant fim, UUID concedidaPor, Instant agora) {
+        this.plano = plano;
+        this.origem = Origem.CORTESIA;
+        this.inicio = agora;
+        this.fim = fim;
+        this.motivo = motivo;
+        this.concedidaPor = concedidaPor;
+        this.atualizadaEm = agora;
+    }
+
+    /** Valendo agora: sem fim, ou com fim no futuro. */
+    public boolean ativa(Instant agora) {
+        return fim == null || fim.isAfter(agora);
+    }
+
+    @Override
+    public UUID getId() {
+        return id;
+    }
+
+    public UUID getUserId() {
+        return userId;
+    }
+
+    public Plano getPlano() {
+        return plano;
+    }
+
+    public Origem getOrigem() {
+        return origem;
+    }
+
+    public Instant getFim() {
+        return fim;
+    }
+
+    public String getMotivo() {
+        return motivo;
+    }
+}

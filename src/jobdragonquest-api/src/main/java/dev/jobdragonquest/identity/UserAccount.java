@@ -48,6 +48,17 @@ public class UserAccount extends AssignedIdEntity {
     @Column(name = "locked_until")
     private Instant lockedUntil;
 
+    @Enumerated(EnumType.STRING)
+    @JdbcTypeCode(SqlTypes.VARCHAR)
+    @Column(nullable = false, length = 20)
+    private AccountStatus status = AccountStatus.ACTIVE;
+
+    @Column(name = "suspended_until")
+    private Instant suspendedUntil;
+
+    @Column(name = "suspension_reason", length = 300)
+    private String suspensionReason;
+
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 
@@ -67,6 +78,52 @@ public class UserAccount extends AssignedIdEntity {
         this.timeZone = timeZone;
         this.createdAt = now;
         this.updatedAt = now;
+    }
+
+    /** Situação valendo agora: uma suspensão com prazo vencido já conta como ativa. */
+    public AccountStatus effectiveStatus(Instant now) {
+        if (status == AccountStatus.SUSPENDED && suspendedUntil != null && !suspendedUntil.isAfter(now)) {
+            return AccountStatus.ACTIVE;
+        }
+        return status;
+    }
+
+    /** Suspende com motivo (mostrado à pessoa) e prazo opcional; sem prazo, vale até alguém reativar. */
+    public void suspend(String reason, Instant until, Instant now) {
+        if (until != null && !until.isAfter(now)) {
+            throw new IllegalArgumentException("O prazo da suspensão precisa estar no futuro");
+        }
+        this.status = AccountStatus.SUSPENDED;
+        this.suspendedUntil = until;
+        this.suspensionReason = requireReason(reason);
+        this.updatedAt = now;
+    }
+
+    public void ban(String reason, Instant now) {
+        this.status = AccountStatus.BANNED;
+        this.suspendedUntil = null;
+        this.suspensionReason = requireReason(reason);
+        this.updatedAt = now;
+    }
+
+    public void reactivate(Instant now) {
+        this.status = AccountStatus.ACTIVE;
+        this.suspendedUntil = null;
+        this.suspensionReason = null;
+        this.updatedAt = now;
+    }
+
+    public void changeRole(Role newRole, Instant now) {
+        this.role = java.util.Objects.requireNonNull(newRole);
+        this.updatedAt = now;
+    }
+
+    private static String requireReason(String reason) {
+        String clean = reason == null ? "" : reason.strip();
+        if (clean.isEmpty() || clean.length() > 300) {
+            throw new IllegalArgumentException("O motivo é obrigatório e tem até 300 caracteres");
+        }
+        return clean;
     }
 
     void rename(String newName, Instant now) {
@@ -129,6 +186,22 @@ public class UserAccount extends AssignedIdEntity {
 
     public Role getRole() {
         return role;
+    }
+
+    public AccountStatus getStatus() {
+        return status;
+    }
+
+    public Instant getSuspendedUntil() {
+        return suspendedUntil;
+    }
+
+    public String getSuspensionReason() {
+        return suspensionReason;
+    }
+
+    public Instant getCreatedAt() {
+        return createdAt;
     }
 
     public String getLocale() {
