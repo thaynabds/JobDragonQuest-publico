@@ -1,0 +1,470 @@
+/* Página de apresentação (#260). Usa os tokens de cor do painel, então funciona no tema claro e no escuro. */
+.ap {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.ap a {
+  color: inherit;
+}
+
+.ap-topo {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 12px clamp(16px, 4vw, 48px);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+
+.ap-marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-size: 1.1rem;
+}
+
+.ap-menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+
+.ap-menu a,
+.ap-link {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.ap-menu a:hover,
+.ap-link:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.ap-topo-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.ap-botao {
+  display: inline-block;
+  padding: 10px 18px;
+  border: 2px solid var(--primary);
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--primary-text) !important;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.ap-botao:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--primary) 35%, transparent);
+}
+
+.ap-botao-grande {
+  padding: 14px 28px;
+  font-size: 1.1rem;
+}
+
+.ap-botao-contorno {
+  background: transparent;
+  color: var(--primary) !important;
+}
+
+.ap-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(32px, 6vw, 80px) clamp(16px, 4vw, 48px);
+}
+
+.ap-hero h1 {
+  margin: 8px 0 16px;
+  font-size: clamp(1.8rem, 3.6vw, 2.9rem);
+  line-height: 1.15;
+}
+
+.ap-selo {
+  display: inline-block;
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.ap-lead {
+  color: var(--muted);
+  font-size: 1.1rem;
+  max-width: 62ch;
+}
+
+.ap-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  margin-top: 24px;
+}
+
+.ap-pequeno {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.ap-centro {
+  text-align: center;
+}
+
+.ap-print {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 20px 50px rgb(16 24 40 / 18%);
+}
+
+.ap-print-barra {
+  display: flex;
+  gap: 6px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.ap-print-barra span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--border);
+}
+
+.ap-print img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ap-secao {
+  /* O topo fixo não cobre o título ao clicar nos links do menu. */
+  scroll-margin-top: 72px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(40px, 6vw, 80px) clamp(16px, 4vw, 48px);
+}
+
+.ap-secao > h2,
+.ap-final h2 {
+  margin: 0 0 12px;
+  font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+  text-align: center;
+}
+
+.ap-secao > .ap-lead {
+  margin: 0 auto 32px;
+  text-align: center;
+}
+
+.ap-passos {
+  display: grid;
+  gap: clamp(40px, 6vw, 72px);
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ap-passo {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+}
+
+.ap-passo:nth-child(even) .ap-passo-texto {
+  order: 2;
+}
+
+.ap-passo h3 {
+  margin: 12px 0 8px;
+  font-size: 1.4rem;
+}
+
+.ap-passo p {
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.ap-numero {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--primary-text);
+  font-weight: 800;
+}
+
+.ap-destaque {
+  max-width: none;
+  background: var(--primary-soft);
+}
+
+.ap-colunas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  max-width: 1144px;
+  margin: 0 auto;
+}
+
+.ap-colunas h2 {
+  margin-top: 0;
+}
+
+.ap-lista {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ap-lista li,
+.ap-itens li {
+  position: relative;
+  padding-left: 28px;
+}
+
+.ap-lista li::before,
+.ap-itens li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--good);
+  font-weight: 800;
+}
+
+.ap-publico {
+  max-width: 62ch;
+  margin: -16px auto 28px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.ap-periodos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 auto 32px;
+}
+
+.ap-periodos button {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.ap-periodos button.ativo {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-text);
+  font-weight: 700;
+}
+
+.ap-planos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 20px;
+}
+
+.ap-plano {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 28px 24px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.ap-plano h3 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.ap-plano-destaque {
+  border: 2px solid var(--primary);
+  box-shadow: 0 16px 40px color-mix(in srgb, var(--primary) 25%, transparent);
+}
+
+.ap-fita {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  margin: 0;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--primary-text);
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.ap-preco {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin: 12px 0 0;
+}
+
+.ap-preco strong {
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+.ap-economia {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--good-soft);
+  color: var(--good);
+  font-weight: 700;
+}
+
+.ap-plano .ap-botao {
+  margin: 16px 0;
+}
+
+.ap-itens {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ap-duvidas {
+  display: grid;
+  gap: 12px;
+  max-width: 820px;
+  margin: 32px auto 0;
+}
+
+.ap-duvidas details {
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.ap-duvidas summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ap-duvidas p {
+  margin: 12px 0 0;
+  color: var(--muted);
+}
+
+.ap-final {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: clamp(48px, 7vw, 96px) 16px;
+  background: linear-gradient(135deg, var(--primary-soft), var(--bg));
+  text-align: center;
+}
+
+.ap-rodape {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 20px clamp(16px, 4vw, 48px);
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 960px) {
+  .ap-hero,
+  .ap-passo,
+  .ap-colunas,
+  .ap-planos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ap-passo:nth-child(even) .ap-passo-texto {
+    order: 0;
+  }
+
+  .ap-menu {
+    display: none;
+  }
+
+  .ap-plano-destaque {
+    order: -1;
+  }
+}
+
+@media (max-width: 600px) {
+  /* No celular o topo não fica preso nem repete o botão principal, que já aparece logo abaixo. */
+  .ap-topo {
+    position: static;
+  }
+
+  .ap-topo .ap-botao {
+    display: none;
+  }
+
+  .ap-secao {
+    scroll-margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ap-botao {
+    transition: none;
+  }
+
+  .ap-botao:hover {
+    transform: none;
+  }
+}

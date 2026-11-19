@@ -45,6 +45,9 @@ test("todas as telas cabem em todas as larguras", async ({ page }) => {
       if (medida.pagina > medida.largura + 1 || medida.fora.length > 0) problemas.push(`${rota} @${largura}: ${medida.pagina}/${medida.largura} ${medida.fora.join(" ")}`);
     }
   };
+  // A versão hospedada abre numa página de apresentação; a versão pública abre direto na tela de entrada.
+  if ((await page.locator("[data-apresentacao]").count()) > 0) await conferir("apresentacao");
+  await page.goto("/entrar");
   await conferir("login");
 
   // Os links da tela de entrada continuam parecendo links, também com um tema do widget ligado.

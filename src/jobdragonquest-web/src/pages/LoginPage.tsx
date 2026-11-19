@@ -10,7 +10,10 @@ import { useI18n } from "../i18n/I18nContext";
 export function LoginPage() {
   const { t, locale, errorMessage } = useI18n();
   const { login, register } = useAuth();
-  const [mode, setMode] = useState<"login" | "register" | "recover">("login");
+  // /entrar?modo=cadastro abre direto no cadastro (botões "Testar grátis" da página de apresentação).
+  const [mode, setMode] = useState<"login" | "register" | "recover">(() =>
+    new URLSearchParams(window.location.search).get("modo") === "cadastro" ? "register" : "login",
+  );
   const [displayName, setDisplayName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
