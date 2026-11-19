@@ -25,7 +25,8 @@ vão para o espelho. As pastas estão listadas num lugar só, em `scripts/espelh
 
 - API: o pacote `dev.jobdragonquest.comercial` (código e testes) e as migrações em `db/migration-comercial`;
 - painel e MCP: a pasta `src/comercial`;
-- documentação: `docs/comercial`.
+- documentação: `docs/comercial`;
+- scripts do servidor da versão hospedada: `scripts/comercial`.
 
 O espelho recebe a árvore de `main` e `develop` sem essas pastas, e a auditoria de vazamento roda nessa árvore filtrada.
 Para a versão pública continuar compilando sozinha, **o núcleo nunca depende do código comercial**: o CI roda

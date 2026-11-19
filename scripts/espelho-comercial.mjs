@@ -24,6 +24,7 @@ export const COMERCIAL = Object.freeze([
   "src/jobdragonquest-web/src/comercial/",
   "src/jobdragonquest-mcp/src/comercial/",
   "docs/comercial/",
+  "scripts/comercial/",
 ]);
 
 /**
