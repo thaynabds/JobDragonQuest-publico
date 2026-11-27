@@ -10,7 +10,7 @@ Nenhum número de cartão passa pelo Job Dragon. Chaves e segredos ficam **só**
 
 | Variável | O que é | Onde pegar |
 |---|---|---|
-| `JOBDRAGON_URL_PUBLICA` | Endereço do painel, ex.: `https://app.seudominio.com` | o seu domínio |
+| `JOBDRAGON_URL_PUBLICA` | Endereço do painel: `https://jobdragon.works` (já no `render.yaml`) | — |
 | `JOBDRAGON_MP_ACCESS_TOKEN` | Access token de produção (ou `TEST-…` para testar) | Mercado Pago Developers → sua aplicação → Credenciais |
 | `JOBDRAGON_MP_WEBHOOK_SECRET` | Assinatura secreta dos avisos | Mercado Pago Developers → Webhooks |
 | `JOBDRAGON_PADDLE_API_KEY` | Chave de API (secreta) | Paddle → Developer tools → Authentication |
@@ -26,15 +26,15 @@ Provedora sem as variáveis fica desligada: o botão mostra "Em breve" e a API r
 ## Mercado Pago
 
 1. Crie a aplicação em Mercado Pago Developers (produto: **Pagamentos on-line / Checkout Pro** e **Assinaturas**).
-2. Em **Webhooks**, cadastre `https://SEU_DOMINIO/api/v1/publico/pagamentos/mercadopago` com os eventos **Pagamentos** e **Planos e assinaturas**. Copie a assinatura secreta.
+2. Em **Webhooks**, cadastre `https://jobdragon.works/api/v1/publico/pagamentos/mercadopago` com os eventos **Pagamentos** e **Planos e assinaturas**. Copie a assinatura secreta.
 3. Teste com as credenciais de teste e as contas de teste do próprio Mercado Pago antes de trocar para produção.
 
 ## Paddle
 
 1. Crie a conta no **sandbox** (sandbox-login.paddle.com) para testar; a de produção passa por verificação do site, que precisa ter preços, Termos, Política e reembolso visíveis.
 2. **Catalog → Products**: um produto por plano (Essencial, Pro, Elite), cada um com preço mensal recorrente. Sugestão inicial: US$ 14 / 24 / 39.
-3. **Checkout → Checkout settings → Default payment link**: `https://SEU_DOMINIO/pagar`.
-4. **Developer tools → Notifications**: destino `https://SEU_DOMINIO/api/v1/publico/pagamentos/paddle` com os eventos `subscription.*`.
+3. **Checkout → Checkout settings → Default payment link**: `https://jobdragon.works/pagar`.
+4. **Developer tools → Notifications**: destino `https://jobdragon.works/api/v1/publico/pagamentos/paddle` com os eventos `subscription.*`.
 
 ## Como o sistema se protege
 
