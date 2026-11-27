@@ -47,6 +47,21 @@ class SecurityUnitTest {
         assertThat(limiter.tryAcquire("login|1.2.3.4|a@b.com")).isTrue();
     }
 
+    @Test
+    void rateLimiterDoesNotGrowWithoutLimitUnderFlood() {
+        MutableClock clock = new MutableClock(Instant.parse("2026-11-05T12:00:00Z"));
+        LoginRateLimiter limiter = new LoginRateLimiter(properties(SECRET_32), clock);
+        assertThat(limiter.tryAcquire("login|9.9.9.9|antiga@b.com")).isTrue();
+        for (int i = 0; i <= LoginRateLimiter.MAX_KEYS; i++) {
+            limiter.tryAcquire("login|1.2.3.4|flood" + i + "@b.com");
+        }
+        assertThat(limiter.tryAcquire("login|1.2.3.4|nova@b.com")).as("chave nova recusada com o mapa cheio").isFalse();
+        assertThat(limiter.tryAcquire("login|9.9.9.9|antiga@b.com")).as("chave que já existia continua").isTrue();
+
+        clock.advance(Duration.ofMinutes(6));
+        assertThat(limiter.tryAcquire("login|1.2.3.4|nova@b.com")).as("passada a janela, a limpeza libera espaço").isTrue();
+    }
+
     static final class MutableClock extends Clock {
         private Instant now;
 

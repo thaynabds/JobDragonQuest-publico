@@ -8,6 +8,10 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import java.nio.charset.StandardCharsets;
+import java.time.Clock;
+import java.time.Instant;
+import java.time.ZoneOffset;
+import java.util.concurrent.atomic.AtomicReference;
 
 import org.junit.jupiter.api.Test;
 
@@ -18,7 +22,24 @@ import dev.jobdragonquest.sources.collect.CollectionException;
 class TranslationServiceTest {
 
     private final BoundedHttpFetcher fetcher = mock(BoundedHttpFetcher.class);
-    private final TranslationService service = new TranslationService(fetcher);
+    private final AtomicReference<Instant> now = new AtomicReference<>(Instant.parse("2026-11-26T12:00:00Z"));
+    private final Clock clock = new Clock() {
+        @Override
+        public ZoneOffset getZone() {
+            return ZoneOffset.UTC;
+        }
+
+        @Override
+        public Clock withZone(java.time.ZoneId zone) {
+            return this;
+        }
+
+        @Override
+        public Instant instant() {
+            return now.get();
+        }
+    };
+    private final TranslationService service = new TranslationService(fetcher, clock);
 
     private static byte[] body(int status, String text) {
         return ("{\"responseStatus\":" + status + ",\"responseData\":{\"translatedText\":\"" + text + "\"}}").getBytes(StandardCharsets.UTF_8);
@@ -30,6 +51,26 @@ class TranslationServiceTest {
         assertThat(service.translate("Sou desenvolvedora", "en")).isEqualTo("I'm a developer");
         assertThat(service.translate("Sou desenvolvedora", "en")).isEqualTo("I'm a developer");
         verify(fetcher, times(1)).get(any());
+    }
+
+    @Test
+    void cacheHasFixedLimitNoMatterHowManyResumes() {
+        when(fetcher.get(any())).thenReturn(body(200, "ok"));
+        for (int i = 0; i < TranslationService.MAX_CACHE * 5; i++) {
+            service.translate("Resumo da pessoa " + i, "en");
+        }
+        assertThat(service.cacheSize()).isEqualTo(TranslationService.MAX_CACHE);
+    }
+
+    @Test
+    void cacheForgetsTextAfterOneHour() {
+        when(fetcher.get(any())).thenReturn(body(200, "Developer"));
+        service.translate("Desenvolvedora", "en");
+        now.set(now.get().plus(TranslationService.CACHE_TTL).plusSeconds(1));
+        service.translate("Desenvolvedora", "en");
+        verify(fetcher, times(2)).get(any());
+        service.translate("Outro texto", "en");
+        assertThat(service.cacheSize()).isEqualTo(2);
     }
 
     @Test

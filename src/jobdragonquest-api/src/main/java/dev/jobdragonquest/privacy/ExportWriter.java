@@ -1,29 +1,39 @@
 package dev.jobdragonquest.privacy;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.UncheckedIOException;
 import java.sql.Timestamp;
 import java.time.OffsetDateTime;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipOutputStream;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 
 /**
  * Junta as seções do ZIP. Toda linha passa por uma limpeza: colunas de segredo (hash de senha, de token ou de código de
  * recuperação) e binários nunca entram no JSON; valores de configuração com nome de chave ou token são mascarados.
+ * Os arquivos vão direto para o ZIP (em disco), um de cada vez: nunca ficam todos juntos na memória.
  */
 public final class ExportWriter {
 
     private static final Set<String> NUNCA = Set.of("password_hash", "token_hash", "code_hash", "data");
 
     private final JdbcTemplate jdbc;
+    private final ZipOutputStream zip;
     private final Map<String, List<Map<String, Object>>> sections = new LinkedHashMap<>();
-    private final Map<String, byte[]> files = new LinkedHashMap<>();
+    private final Set<String> names = new HashSet<>();
+    private int files;
 
-    ExportWriter(JdbcTemplate jdbc) {
+    ExportWriter(JdbcTemplate jdbc, ZipOutputStream zip) {
         this.jdbc = jdbc;
+        this.zip = zip;
     }
 
     /** Roda a consulta (sempre com parâmetros) e guarda as linhas limpas na seção. */
@@ -34,15 +44,36 @@ public final class ExportWriter {
 
     /** Arquivo original, num nome sem pasta e sem caractere estranho (o ZIP nunca escreve fora da pasta de quem abre). */
     public void file(String name, byte[] data) {
+        file(name, new java.io.ByteArrayInputStream(data));
+    }
+
+    /** Igual ao de bytes, mas copia o conteúdo aos pedaços para o ZIP, sem guardar o arquivo inteiro. */
+    public void file(String name, InputStream data) {
         String safe = name.replaceAll("[^\\p{L}\\p{N}._ -]", "_").replaceAll("^\\.+", "_");
-        files.put("arquivos/" + (safe.isBlank() ? "arquivo" : safe), data);
+        String entry = unique("arquivos/" + (safe.isBlank() ? "arquivo" : safe));
+        try (InputStream in = data) {
+            zip.putNextEntry(new ZipEntry(entry));
+            in.transferTo(zip);
+            zip.closeEntry();
+            files++;
+        } catch (IOException ex) {
+            throw new UncheckedIOException(ex);
+        }
+    }
+
+    private String unique(String entry) {
+        String candidate = entry;
+        for (int i = 2; !names.add(candidate); i++) {
+            candidate = entry + "-" + i;
+        }
+        return candidate;
     }
 
     Map<String, List<Map<String, Object>>> sections() {
         return sections;
     }
 
-    Map<String, byte[]> files() {
+    int fileCount() {
         return files;
     }
 

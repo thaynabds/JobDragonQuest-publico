@@ -1,6 +1,11 @@
 package dev.jobdragonquest.privacy;
 
+import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.time.LocalDate;
+
+import org.springframework.core.io.InputStreamResource;
+import org.springframework.core.io.Resource;
 
 import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
@@ -38,13 +43,20 @@ class PrivacyController {
     }
 
     @PostMapping("/exportar")
-    ResponseEntity<byte[]> exportar(@RequestBody ExportRequest body) {
-        byte[] zip = exports.export(currentUser.requireSession(), body.currentPassword() == null ? "" : body.currentPassword());
+    ResponseEntity<Resource> exportar(@RequestBody ExportRequest body) {
+        DataExportService.Export zip = exports.export(currentUser.requireSession(), body.currentPassword() == null ? "" : body.currentPassword());
+        InputStreamResource resource;
+        try {
+            resource = new InputStreamResource(zip.open());
+        } catch (IOException ex) {
+            throw new UncheckedIOException(ex);
+        }
         return ResponseEntity.ok()
+                .contentLength(zip.size())
                 .contentType(MediaType.parseMediaType("application/zip"))
                 .header(HttpHeaders.CONTENT_DISPOSITION, ContentDisposition.attachment()
                         .filename("jobdragonquest-meus-dados-" + LocalDate.now() + ".zip").build().toString())
                 .header(HttpHeaders.CACHE_CONTROL, "no-store")
-                .body(zip);
+                .body(resource);
     }
 }

@@ -79,6 +79,29 @@ class ExportarDadosTest extends ComercialTestSupport {
         exportar(pessoa.token(), PASSWORD, 429);
     }
 
+    private static long temporarios() throws Exception {
+        try (var arquivos = java.nio.file.Files.list(java.nio.file.Path.of(System.getProperty("java.io.tmpdir")))) {
+            return arquivos.filter(p -> p.getFileName().toString().startsWith("jdq-export-")).count();
+        }
+    }
+
+    @Test
+    void arquivosVaoAosPedacosEOTemporarioSomeDepois() throws Exception {
+        Conta pessoa = conta(Role.USER);
+        String perfil = read(postJson(pessoa.token(), "/api/v1/profiles", JAVA_PROFILE).andExpect(status().isCreated()), "$.id");
+        for (String conteudo : new String[] {"versao um", "versao dois"}) {
+            var arquivo = new MockMultipartFile("file", "curriculo.txt", "text/plain", conteudo.getBytes(StandardCharsets.UTF_8));
+            mvc.perform(multipart("/api/v1/profiles/" + perfil + "/documents").file(arquivo).param("kind", "RESUME")
+                    .header("Authorization", "Bearer " + pessoa.token())).andExpect(status().isCreated());
+        }
+        long antes = temporarios();
+        Map<String, String> e = abrir(exportar(pessoa.token(), PASSWORD, 200));
+        assertThat(e.entrySet().stream().filter(x -> x.getKey().startsWith("arquivos/")).map(Map.Entry::getValue))
+                .containsExactlyInAnyOrder("versao um", "versao dois");
+        assertThat(e.get("dados/documentos.json")).contains("curriculo.txt").contains("sha256");
+        assertThat(temporarios()).as("ZIP temporário apagado depois do envio").isLessThanOrEqualTo(antes);
+    }
+
     @Test
     void contaSuspensaAindaBaixaOsDadosETokenPessoalNao() throws Exception {
         Conta pessoa = conta(Role.USER);

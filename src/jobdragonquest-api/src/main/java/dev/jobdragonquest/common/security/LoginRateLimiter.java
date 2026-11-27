@@ -16,7 +16,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class LoginRateLimiter {
 
-    private static final int MAX_KEYS = 50_000;
+    static final int MAX_KEYS = 50_000;
 
     private final SecurityProperties.Login config;
     private final Clock clock;
@@ -33,6 +33,10 @@ public class LoginRateLimiter {
         Instant windowStart = now.minus(config.window());
         if (attempts.size() > MAX_KEYS) {
             attempts.entrySet().removeIf(entry -> isExpired(entry.getValue(), windowStart));
+            // Ainda cheio depois da limpeza = enxurrada de chaves novas. Recusa as novas em vez de crescer sem limite.
+            if (attempts.size() > MAX_KEYS && !attempts.containsKey(key)) {
+                return false;
+            }
         }
         Deque<Instant> window = attempts.computeIfAbsent(key, ignored -> new ArrayDeque<>());
         synchronized (window) {
