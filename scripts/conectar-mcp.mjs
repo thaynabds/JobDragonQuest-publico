@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// Liga um cliente de IA ao JobDragonQuest pelo MCP. O token é digitado sem aparecer na tela (ou vem de JOBDRAGONQUEST_TOKEN), fica
+// Liga um cliente de IA ao Job Dragon pelo MCP. O token é digitado sem aparecer na tela (ou vem de JOBDRAGON_TOKEN), fica
 // num arquivo com permissão 600 e a configuração do cliente guarda só o caminho desse arquivo, nunca o token.
 //
 //   node scripts/conectar-mcp.mjs --cliente claude-desktop
 //   node scripts/conectar-mcp.mjs --cliente claude-code
 //   node scripts/conectar-mcp.mjs --cliente cursor
 //   node scripts/conectar-mcp.mjs --cliente json          (só mostra o bloco para colar em outro cliente)
-// Opções: --api http://127.0.0.1:8080  --nome jobdragonquest  --token-arquivo <caminho>  --config <arquivo do cliente>
+// Opções: --api http://127.0.0.1:8080  --nome jobdragon  --token-arquivo <caminho>  --config <arquivo do cliente>
 //         --sem-testar-token   (não confere o token na API antes de salvar; usado nos testes automáticos)
 import { spawnSync } from "node:child_process";
 import { chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
@@ -15,7 +15,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const SERVER = join(ROOT, "src", "jobdragonquest-mcp", "dist", "index.js");
+const SERVER = join(ROOT, "src", "jobdragon-mcp", "dist", "index.js");
 const TOKEN = /^jdq_[A-Za-z0-9_-]{43}$/;
 const CLIENTS = ["claude-desktop", "claude-code", "cursor", "json"];
 
@@ -25,7 +25,7 @@ function fail(message) {
 }
 
 export function parseArgs(argv) {
-  const options = { client: null, api: "http://127.0.0.1:8080", name: "jobdragonquest", tokenFile: join(homedir(), ".config", "jobdragonquest", "mcp-token"), config: null, checkToken: true };
+  const options = { client: null, api: "http://127.0.0.1:8080", name: "jobdragon", tokenFile: join(homedir(), ".config", "jobdragon", "mcp-token"), config: null, checkToken: true };
   const rest = [...argv];
   while (rest.length > 0) {
     const arg = rest.shift();
@@ -138,7 +138,7 @@ export function mergeConfig(path, name, entry) {
 }
 
 async function askHidden(question) {
-  if (!process.stdin.isTTY) fail("defina JOBDRAGONQUEST_TOKEN ou rode num terminal para digitar o token");
+  if (!process.stdin.isTTY) fail("defina JOBDRAGON_TOKEN ou rode num terminal para digitar o token");
   process.stdout.write(question);
   return new Promise((resolvePromise) => {
     const stdin = process.stdin;
@@ -167,19 +167,19 @@ async function askHidden(question) {
 export async function main(argv) {
   const options = parseArgs(argv);
   if (!validApi(options.api)) fail("--api precisa ser http://127.0.0.1 (ou localhost) ou HTTPS");
-  if (!existsSync(SERVER)) fail("servidor MCP não compilado: rode scripts/instalar.sh (ou npm ci && npm run build em src/jobdragonquest-mcp)");
+  if (!existsSync(SERVER)) fail("servidor MCP não compilado: rode scripts/instalar.sh (ou npm ci && npm run build em src/jobdragon-mcp)");
 
-  const typed = process.env.JOBDRAGONQUEST_TOKEN || (await askHidden("Cole o token do JobDragonQuest (não aparece na tela) e aperte Enter: "));
+  const typed = process.env.JOBDRAGON_TOKEN || (await askHidden("Cole o token do Job Dragon (não aparece na tela) e aperte Enter: "));
   const token = cleanToken(typed);
   if (!TOKEN.test(token)) fail(`token em formato inválido: ${tokenProblem(token)}. Crie um em Configurações > Integrações e tokens de acesso. Não cole o token direto no terminal.`);
   if (options.checkToken) {
     const status = await checkTokenOnApi(options.api, token);
     if (status === "recusado") fail("a API recusou o token: ele foi revogado ou é de outra instalação. Crie um token novo no painel.");
-    if (status === "sem-api") console.log(`Aviso: não consegui falar com a API em ${options.api} para conferir o token. Suba o JobDragonQuest com scripts/iniciar.sh.`);
+    if (status === "sem-api") console.log(`Aviso: não consegui falar com a API em ${options.api} para conferir o token. Suba o Job Dragon com scripts/iniciar.sh.`);
   }
   writePrivate(options.tokenFile, token + "\n");
 
-  const env = { JOBDRAGONQUEST_TOKEN_FILE: options.tokenFile, JOBDRAGONQUEST_API_URL: options.api };
+  const env = { JOBDRAGON_TOKEN_FILE: options.tokenFile, JOBDRAGON_API_URL: options.api };
   // Caminho absoluto do Node: apps de desktop não herdam o PATH do terminal (nvm).
   const entry = { command: process.execPath, args: [SERVER], env };
 

@@ -5,12 +5,12 @@ import { join } from "node:path";
 
 import { check, finish, ROOT, run } from "./lib.mjs";
 
-const api = join(ROOT, "src", "jobdragonquest-api");
-const web = join(ROOT, "src", "jobdragonquest-web");
-const controller = readFileSync(join(api, "src/main/java/dev/jobdragonquest/applications/ApplicationController.java"), "utf8");
+const api = join(ROOT, "src", "jobdragon-api");
+const web = join(ROOT, "src", "jobdragon-web");
+const controller = readFileSync(join(api, "src/main/java/dev/jobdragon/applications/ApplicationController.java"), "utf8");
 check("a API tem a rota de mudança em lote", controller.includes('@PostMapping("/batch/transitions")'));
 check("o lote grava como mudança manual da pessoa", /EventSource\.MANUAL/.test(controller));
-const dtos = readFileSync(join(api, "src/main/java/dev/jobdragonquest/applications/ApplicationDtos.java"), "utf8");
+const dtos = readFileSync(join(api, "src/main/java/dev/jobdragon/applications/ApplicationDtos.java"), "utf8");
 check("o lote é limitado a 100 candidaturas", /@NotEmpty @Size\(max = 100\) List<@NotNull UUID> ids/.test(dtos));
 const board = readFileSync(join(web, "src/pages/BoardPage.tsx"), "utf8");
 check("o quadro tem seleção e barra de ações", board.includes("api.batchTransition") && board.includes("batch-bar"));

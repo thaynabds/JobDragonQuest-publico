@@ -5,9 +5,9 @@ import { join } from "node:path";
 
 import { check, finish, ROOT, run } from "./lib.mjs";
 
-const api = join(ROOT, "src", "jobdragonquest-api");
-const web = join(ROOT, "src", "jobdragonquest-web");
-const service = readFileSync(join(api, "src/main/java/dev/jobdragonquest/settings/AccessibilitySettings.java"), "utf8");
+const api = join(ROOT, "src", "jobdragon-api");
+const web = join(ROOT, "src", "jobdragon-web");
+const service = readFileSync(join(api, "src/main/java/dev/jobdragon/settings/AccessibilitySettings.java"), "utf8");
 check("API aceita só chaves e valores conhecidos", service.includes("THEMES") && service.includes("FILTERS") && service.includes("FONT_SCALES") && service.includes("TOGGLES.contains(name)"));
 const prefs = readFileSync(join(web, "src/a11y/prefs.ts"), "utf8");
 const javaToggles = (service.match(/TOGGLES = Set\.of\(([^;]+)\)/s)?.[1] ?? "").match(/"([a-zA-Z]+)"/g)?.map((t) => t.replaceAll('"', "")) ?? [];

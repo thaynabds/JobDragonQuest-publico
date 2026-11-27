@@ -16,7 +16,7 @@ trap cleanup EXIT
 "$bin/pg_ctl" -D "$work/pg" -o "-p $port -c listen_addresses=127.0.0.1 -c unix_socket_directories=''" -l "$work/pg.log" -w start >/dev/null
 export PGHOST=127.0.0.1 PGPORT=$port PGUSER=teste
 "$bin/createdb" jdq
-psql -X -q -v ON_ERROR_STOP=1 -d jdq -f "$root/src/jobdragonquest-api/src/main/resources/db/migration/V1__schema_inicial.sql" >/dev/null
+psql -X -q -v ON_ERROR_STOP=1 -d jdq -f "$root/src/jobdragon-api/src/main/resources/db/migration/V1__schema_inicial.sql" >/dev/null
 psql -X -q -v ON_ERROR_STOP=1 -d jdq <<'SQL'
 insert into app_user (id, email, password_hash, display_name, role, locale, time_zone, created_at, updated_at) values
  (gen_random_uuid(), 'dona@example.com', 'x', 'Dona', 'USER', 'pt-BR', 'America/Sao_Paulo', now(), now()),
@@ -24,11 +24,11 @@ insert into app_user (id, email, password_hash, display_name, role, locale, time
 SQL
 
 cat > "$work/env" <<ENV
-JOBDRAGONQUEST_DB_URL=jdbc:postgresql://127.0.0.1:$port/jdq
-JOBDRAGONQUEST_DB_USER=teste
-JOBDRAGONQUEST_DB_PASSWORD=
+JOBDRAGON_DB_URL=jdbc:postgresql://127.0.0.1:$port/jdq
+JOBDRAGON_DB_USER=teste
+JOBDRAGON_DB_PASSWORD=
 ENV
-run() { JOBDRAGONQUEST_ENV_FILE="$work/env" bash "$root/scripts/comercial/criar-acesso-total.sh" "$@"; }
+run() { JOBDRAGON_ENV_FILE="$work/env" bash "$root/scripts/comercial/criar-acesso-total.sh" "$@"; }
 q() { psql -X -q -t -A -d jdq -c "$1"; }
 fail() { echo "FALHOU: $1" >&2; exit 1; }
 

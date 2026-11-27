@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/assets/logo.png" alt="JobDragonQuest logo: a purple dragon with a headset and laptop tracking job applications" width="220">
+  <img src="docs/assets/logo.png" alt="Job Dragon logo: a purple dragon with a headset and laptop tracking job applications" width="220">
 </p>
 
-# JobDragonQuest
+# Job Dragon
 
 **Burn through the stages of your job search.**
 
@@ -12,9 +12,9 @@
 [![License](https://img.shields.io/badge/license-all%20rights%20reserved-6b7280)](#license)
 [![CI](https://github.com/thaynabds/JobDragonQuest-publico/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/thaynabds/JobDragonQuest-publico/actions/workflows/ci.yml)
 [![Tests](https://img.shields.io/badge/tests-374%20passing-16a34a)](#quality-and-security)
-[![Java](https://img.shields.io/badge/Java-21-ea580c)](src/jobdragonquest-api)
-[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1-16a34a)](src/jobdragonquest-api)
-[![React](https://img.shields.io/badge/React-19-0891b2)](src/jobdragonquest-web)
+[![Java](https://img.shields.io/badge/Java-21-ea580c)](src/jobdragon-api)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1-16a34a)](src/jobdragon-api)
+[![React](https://img.shields.io/badge/React-19-0891b2)](src/jobdragon-web)
 
 **A career management and job application automation platform for jobs and internships, in Brazil and abroad.**
 
@@ -22,15 +22,15 @@
 
 ## See it running
 
-JobDragonQuest runs on the **official hosted version**: that is where recruiters, evaluators and customers see the system working. The address will be published here as soon as the server is live.
+Job Dragon runs on the **official hosted version**: that is where recruiters, evaluators and customers see the system working. The address will be published here as soon as the server is live.
 
-**This code is read-only.** There is no license to install, run, copy, modify or host JobDragonQuest, or to use it to train AI (see [License](#license)). The browser extension is also distributed only to users of the official version.
+**This code is read-only.** There is no license to install, run, copy, modify or host Job Dragon, or to use it to train AI (see [License](#license)). The browser extension is also distributed only to users of the official version.
 
 ## The problem
 
 People looking for tech jobs apply through many channels at once: LinkedIn, Gupy, Greenhouse, company websites, Instagram posts, Facebook groups, email and referrals. Each channel reports progress (or doesn't) in its own way. The result: matching jobs slip by, processes are forgotten, and applications go out without understanding the requirements.
 
-JobDragonQuest brings it all into one explainable hub:
+Job Dragon brings it all into one explainable hub:
 - it **watches** websites, ATSs and social networks, many at once and for several profiles;
 - it **analyzes** how each job matches each profile, showing the reason for every requirement;
 - it **tracks** every application, from any origin, based on evidence;
@@ -58,8 +58,8 @@ JobDragonQuest brings it all into one explainable hub:
 | Notifications | **Dashboard pop-ups** (high priority stays until closed), **system notifications** and **sound**, a bell with counter and history, and a settings screen. The API creates notifications for stage changes made by email, agent or system, required actions, technical tests, interview and deadline reminders with configurable lead time, suggestions, failing or due sources, stale applications and new jobs per source (with a minimum score). Settings per stage, type and source (on, pop-up, system, sound), quiet hours in the account time zone, snooze and mark as read, never repeating a notification |
 | Access tokens | Personal tokens for integrations (MCP server, Congo plugin): shown only once, stored only as a hash, valid for 1 to 365 days, at most 10 active, revocable at any time. A token cannot create or revoke other tokens |
 | Accessibility | Accessibility center (draggable ♿ button or Alt+A) with the Congo Grey Parrot themes (light, dark, high contrast, Kuro, PinkVoid, RedVoid, YellowVoid), the Congo color filters (invert, smart invert, protanopia, deuteranopia, tritanopia and monochrome, using the Android Daltonizer matrices) and the a11y-widget features: text size from 80% to 140%, a dyslexia-friendly font served by the dashboard itself, line height, spacing, highlighted links and headings, paused animations and videos, big cursor, keyboard focus, reading guide, read aloud, hidden images, contrast and saturation. Skip link and support for the system "reduce motion" setting Preferences are saved to the account and come back after logging in on another browser. |
-| MCP server | MCP server (stdio) so an AI (Claude, Cursor and others) can use JobDragonQuest: summary, to-dos, notifications, profiles, jobs, match, applications and watched sources, in 30 tools. No data deletion; stage changes come in as an agent and, with low confidence, become suggestions for you to confirm. It only talks to the local API (or explicitly allowed HTTPS), with a personal token that never shows up in responses |
-| Congo Grey Parrot | Plugin for the [Congo Grey Parrot](https://github.com/thaynabds/CongoGreyParrot) Discord bot: JobDragonQuest notifications by direct message, even with the dashboard closed, plus `/jobdragonquest resumo`, `/jobdragonquest avisos` and `/jobdragonquest pendencias`, used only in the private chat with the bot and answered only to you. Install with `scripts/conectar-congo.sh`, then `/funcoes ativar jobdragonquest` on Discord. Completely free |
+| MCP server | MCP server (stdio) so an AI (Claude, Cursor and others) can use Job Dragon: summary, to-dos, notifications, profiles, jobs, match, applications and watched sources, in 30 tools. No data deletion; stage changes come in as an agent and, with low confidence, become suggestions for you to confirm. It only talks to the local API (or explicitly allowed HTTPS), with a personal token that never shows up in responses |
+| Congo Grey Parrot | Plugin for the [Congo Grey Parrot](https://github.com/thaynabds/CongoGreyParrot) Discord bot: Job Dragon notifications by direct message, even with the dashboard closed, plus `/jobdragon resumo`, `/jobdragon avisos` and `/jobdragon pendencias`, used only in the private chat with the bot and answered only to you. Install with `scripts/conectar-congo.sh`, then `/funcoes ativar jobdragon` on Discord. Completely free |
 | Web dashboard | Overview, to-do center with direct actions, filtered Kanban, detail with history, profiles, sources and jobs, in Portuguese, English and Spanish, with the browser language detected on first visit. New languages are created automatically by `scripts/novo-idioma.mjs` |
 | Operations | One command starts database, API and dashboard, on 127.0.0.1 only. Smoke and real collection tests. CI on GitHub Actions |
 
@@ -109,11 +109,11 @@ The translator is any LibreTranslate-compatible service. The default is LibreTra
 A modular monolith in Java 21 + Spring Boot 4.1 (PostgreSQL, Flyway) and a dashboard in React 19 + TypeScript + Vite 7. Modules are split by responsibility and can become separate services when there is a reason to ([ADRs](docs/arquitetura.md)).
 
 ```
-JobDragonQuest/
+JobDragon/
 ├── docs/                 documentation (charter, requirements, use cases, stories, diagrams...)
 ├── src/
-│   ├── jobdragonquest-api/       REST API (Spring Boot): identity, profiles, jobs, matching, applications, sources, dashboard
-│   └── jobdragonquest-web/       web dashboard (React + TypeScript)
+│   ├── jobdragon-api/       REST API (Spring Boot): identity, profiles, jobs, matching, applications, sources, dashboard
+│   └── jobdragon-web/       web dashboard (React + TypeScript)
 ├── scripts/              setup, run, smoke tests and gate verifiers
 ├── .github/workflows/    continuous integration
 ├── AGENTS.md             rules for coding agents (OpenCode)
@@ -150,7 +150,7 @@ Issues and PRs live in the main repository, which is private; the public mirror 
 
 ## Quality and security
 
-- **374 automated tests**: 261 in the API (unit and full-application integration tests), 76 in the dashboard, 20 in the MCP server, 12 in the Congo plugin and 4 in the browser extension. Plus an end-to-end browser test (Playwright) in CI and checks against the real running system: 26 smoke-test checks, 24 for notifications, 15 for an AI using JobDragonQuest through MCP, 29 for installation, and the real collection test.
+- **374 automated tests**: 261 in the API (unit and full-application integration tests), 76 in the dashboard, 20 in the MCP server, 12 in the Congo plugin and 4 in the browser extension. Plus an end-to-end browser test (Playwright) in CI and checks against the real running system: 26 smoke-test checks, 24 for notifications, 15 for an AI using Job Dragon through MCP, 29 for installation, and the real collection test.
 - **Coverage:** the build fails below 80% line coverage in critical modules. Overall API coverage is 91.9% (lines) today. The p95 of the main reads is at most 103 ms (target: 300 ms).
 - **CI on every push and PR:** tests for all five parts, dashboard lint, commit message checks and dependency scanning. Each run shows the test totals in its summary, and the test and coverage reports are kept as artifacts for 30 days.
 - **Security** ([details](docs/seguranca.md)):

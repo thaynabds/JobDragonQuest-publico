@@ -5,10 +5,10 @@ import { join } from "node:path";
 
 import { check, finish, ROOT, run } from "./lib.mjs";
 
-const api = join(ROOT, "src", "jobdragonquest-api");
-const web = join(ROOT, "src", "jobdragonquest-web");
-const mcp = join(ROOT, "src", "jobdragonquest-mcp");
-const main = join(api, "src/main/java/dev/jobdragonquest");
+const api = join(ROOT, "src", "jobdragon-api");
+const web = join(ROOT, "src", "jobdragon-web");
+const mcp = join(ROOT, "src", "jobdragon-mcp");
+const main = join(api, "src/main/java/dev/jobdragon");
 check("migração da coluna favorite", /add column favorite boolean not null default false/.test(
   readFileSync(join(api, "src/main/resources/db/migration/V8__vagas_favoritas.sql"), "utf8")));
 const controller = readFileSync(join(main, "discovery/SimilarJobsController.java"), "utf8");
@@ -19,7 +19,7 @@ check("a busca usa só vagas da conta", service.includes("findByUserIdAndIdIn(us
 const similarity = readFileSync(join(main, "jobs/JobSimilarity.java"), "utf8");
 check("a nota explica palavras e competências em comum", similarity.includes("sharedWords") || similarity.includes("intersection"));
 const tools = readFileSync(join(mcp, "src/tools.ts"), "utf8");
-check("o MCP tem vagas parecidas e favoritar", tools.includes("jobdragonquest_vagas_parecidas") && tools.includes("jobdragonquest_favoritar_vaga"));
+check("o MCP tem vagas parecidas e favoritar", tools.includes("jobdragon_vagas_parecidas") && tools.includes("jobdragon_favoritar_vaga"));
 for (const locale of ["pt-BR", "en", "es"]) {
   const text = readFileSync(join(web, "src/i18n/locales", `${locale}.ts`), "utf8");
   check(`textos de favoritas e parecidas em ${locale}`, ["similar.title", "similar.minScore", "jobs.favoriteThis"].every((key) => text.includes(`"${key}"`)));

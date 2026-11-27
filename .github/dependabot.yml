@@ -5,7 +5,7 @@
 version: 2
 updates:
   - package-ecosystem: maven
-    directory: /src/jobdragonquest-api
+    directory: /src/jobdragon-api
     target-branch: develop
     schedule:
       interval: weekly
@@ -20,7 +20,7 @@ updates:
     commit-message:
       prefix: "chore(deps)"
   - package-ecosystem: npm
-    directory: /src/jobdragonquest-web
+    directory: /src/jobdragon-web
     target-branch: develop
     schedule:
       interval: weekly
@@ -35,7 +35,7 @@ updates:
     commit-message:
       prefix: "chore(deps)"
   - package-ecosystem: npm
-    directory: /src/jobdragonquest-mcp
+    directory: /src/jobdragon-mcp
     target-branch: develop
     schedule:
       interval: weekly

@@ -1,0 +1,8 @@
+package dev.jobdragon.comercial.planos;
+
+/** Planos à venda (página de apresentação, #260). */
+public enum Plano {
+    ESSENCIAL,
+    PRO,
+    ELITE
+}

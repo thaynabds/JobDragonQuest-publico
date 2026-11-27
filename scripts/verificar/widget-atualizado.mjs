@@ -7,7 +7,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const PACOTE = "@thaynabds/accessability-widget";
-const WEB = join(resolve(dirname(fileURLToPath(import.meta.url)), "..", ".."), "src", "jobdragonquest-web");
+const WEB = join(resolve(dirname(fileURLToPath(import.meta.url)), "..", ".."), "src", "jobdragon-web");
 const instalada = JSON.parse(readFileSync(join(WEB, "package.json"), "utf8")).dependencies[PACOTE];
 try {
   const ultima = execFileSync("npm", ["view", PACOTE, "version"], { encoding: "utf8", timeout: 30_000 }).trim();

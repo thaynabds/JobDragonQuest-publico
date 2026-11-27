@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/assets/logo.png" alt="Logo de JobDragonQuest: dragón morado con auriculares y portátil siguiendo postulaciones" width="220">
+  <img src="docs/assets/logo.png" alt="Logo de Job Dragon: dragón morado con auriculares y portátil siguiendo postulaciones" width="220">
 </p>
 
-# JobDragonQuest
+# Job Dragon
 
 **Quema etapas en tu búsqueda de empleo.**
 
@@ -12,9 +12,9 @@
 [![Licencia](https://img.shields.io/badge/licencia-todos%20los%20derechos%20reservados-6b7280)](#licencia)
 [![CI](https://github.com/thaynabds/JobDragonQuest-publico/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/thaynabds/JobDragonQuest-publico/actions/workflows/ci.yml)
 [![Pruebas](https://img.shields.io/badge/pruebas-374%20aprobadas-16a34a)](#calidad-y-seguridad)
-[![Java](https://img.shields.io/badge/Java-21-ea580c)](src/jobdragonquest-api)
-[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1-16a34a)](src/jobdragonquest-api)
-[![React](https://img.shields.io/badge/React-19-0891b2)](src/jobdragonquest-web)
+[![Java](https://img.shields.io/badge/Java-21-ea580c)](src/jobdragon-api)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1-16a34a)](src/jobdragon-api)
+[![React](https://img.shields.io/badge/React-19-0891b2)](src/jobdragon-web)
 
 **Plataforma de gestión de carrera y automatización de postulaciones a empleos y prácticas, en Brasil y en el exterior.**
 
@@ -22,15 +22,15 @@
 
 ## Verlo funcionando
 
-JobDragonQuest funciona en la **versión alojada oficial**: ahí reclutadores, evaluadores y clientes ven el sistema funcionando. La dirección se publicará aquí en cuanto el servidor esté en línea.
+Job Dragon funciona en la **versión alojada oficial**: ahí reclutadores, evaluadores y clientes ven el sistema funcionando. La dirección se publicará aquí en cuanto el servidor esté en línea.
 
-**Este código es solo para lectura.** No hay licencia para instalar, ejecutar, copiar, modificar o alojar JobDragonQuest, ni para usarlo en el entrenamiento de IA (ver [Licencia](#licencia)). La extensión del navegador también se distribuye solo a quien usa la versión oficial.
+**Este código es solo para lectura.** No hay licencia para instalar, ejecutar, copiar, modificar o alojar Job Dragon, ni para usarlo en el entrenamiento de IA (ver [Licencia](#licencia)). La extensión del navegador también se distribuye solo a quien usa la versión oficial.
 
 ## El problema
 
 Quien busca empleo en tecnología se postula por muchos canales a la vez: LinkedIn, Gupy, Greenhouse, sitios de empresas, publicaciones en Instagram, grupos de Facebook, correo y recomendaciones. Cada canal avisa (o no) el avance a su manera. El resultado: vacantes compatibles que pasan desapercibidas, procesos olvidados y postulaciones hechas sin entender los requisitos.
 
-JobDragonQuest lo reúne todo en una central única y explicable:
+Job Dragon lo reúne todo en una central única y explicable:
 - **vigila** sitios, ATS y redes sociales, muchos a la vez y para varios perfiles;
 - **analiza** la compatibilidad de cada vacante con cada perfil, mostrando el motivo de cada requisito;
 - **acompaña** todas las postulaciones, de cualquier origen, según la evidencia;
@@ -58,8 +58,8 @@ JobDragonQuest lo reúne todo en una central única y explicable:
 | Avisos | **Ventana emergente en el panel** (la prioridad alta queda hasta cerrarla), **notificación del sistema** y **sonido**, campana con contador e historial, y pantalla de configuración. La API genera avisos para cambios de etapa hechos por correo, agente o sistema, acciones requeridas, pruebas técnicas, recordatorios de entrevista y plazo con antelación configurable, sugerencias, fuentes con falla o por revisar, postulaciones sin actualización y vacantes nuevas por fuente (con nota mínima). Configuración por etapa, tipo y fuente (activado, ventana emergente, sistema, sonido), horario de silencio en la zona horaria de la cuenta, posponer y marcar como leído, sin repetir avisos |
 | Tokens de acceso | Tokens personales para integraciones (servidor MCP, plugin de Congo): se muestran una sola vez, se guardan solo como hash, valen de 1 a 365 días, hasta 10 activos y se revocan al instante. Un token no crea ni revoca otros tokens |
 | Accesibilidad | Central de accesibilidad (botón ♿ arrastrable o Alt+A) con los temas de Congo Grey Parrot (claro, oscuro, alto contraste, Kuro, PinkVoid, RedVoid, YellowVoid), los filtros de color de Congo (invertir, inversión inteligente, protanopia, deuteranopia, tritanopia y monocromía, con las matrices del Daltonizer de Android) y los recursos de a11y-widget: tamaño del texto de 80% a 140%, fuente para dislexia servida por el propio panel, altura de línea, espaciado, resaltar enlaces y títulos, pausar animaciones y videos, cursor grande, foco de teclado, guía de lectura, lectura en voz alta, ocultar imágenes, contraste y saturación. Enlace para saltar la navegación y respeto a "reducir movimiento" del sistema Las preferencias se guardan en la cuenta y vuelven tras iniciar sesión en otro navegador. |
-| Servidor MCP | Servidor MCP (stdio) para que una IA (Claude, Cursor y otras) use JobDragonQuest: resumen, pendientes, avisos, perfiles, vacantes, compatibilidad, postulaciones y fuentes vigiladas, en 30 herramientas. Sin borrar datos; los cambios de etapa entran como agente y, con confianza baja, se vuelven sugerencias para que confirmes. Solo habla con la API local (o HTTPS permitido), con un token personal que nunca aparece en las respuestas |
-| Congo Grey Parrot | Plugin para el bot de Discord de [Congo Grey Parrot](https://github.com/thaynabds/CongoGreyParrot): avisos de JobDragonQuest por mensaje directo, aun con el panel cerrado, y `/jobdragonquest resumo`, `/jobdragonquest avisos` y `/jobdragonquest pendencias`, usados solo en la conversación privada con el bot y respondidos solo a ti. Instalación con `scripts/conectar-congo.sh`; después `/funcoes ativar jobdragonquest` en Discord. Todo gratuito |
+| Servidor MCP | Servidor MCP (stdio) para que una IA (Claude, Cursor y otras) use Job Dragon: resumen, pendientes, avisos, perfiles, vacantes, compatibilidad, postulaciones y fuentes vigiladas, en 30 herramientas. Sin borrar datos; los cambios de etapa entran como agente y, con confianza baja, se vuelven sugerencias para que confirmes. Solo habla con la API local (o HTTPS permitido), con un token personal que nunca aparece en las respuestas |
+| Congo Grey Parrot | Plugin para el bot de Discord de [Congo Grey Parrot](https://github.com/thaynabds/CongoGreyParrot): avisos de Job Dragon por mensaje directo, aun con el panel cerrado, y `/jobdragon resumo`, `/jobdragon avisos` y `/jobdragon pendencias`, usados solo en la conversación privada con el bot y respondidos solo a ti. Instalación con `scripts/conectar-congo.sh`; después `/funcoes ativar jobdragon` en Discord. Todo gratuito |
 | Panel web | Resumen, central de pendientes con acción directa, Kanban con filtros, detalle con historial, perfiles, fuentes y vacantes, en portugués, inglés y español, con el idioma del navegador detectado en el primer acceso. Los idiomas nuevos se crean automáticamente con `scripts/novo-idioma.mjs` |
 | Operación | Un comando levanta la base, la API y el panel, solo en 127.0.0.1. Pruebas de humo y de recolección real. CI en GitHub Actions |
 
@@ -109,11 +109,11 @@ El traductor es cualquier servicio compatible con LibreTranslate. El predetermin
 Monolito modular en Java 21 + Spring Boot 4.1 (PostgreSQL, Flyway) y panel en React 19 + TypeScript + Vite 7. Los módulos están separados por responsabilidad y pueden convertirse en servicios propios cuando haya motivo ([ADR](docs/arquitetura.md)).
 
 ```
-JobDragonQuest/
+JobDragon/
 ├── docs/                 documentación (acta, requisitos, casos de uso, historias, diagramas...)
 ├── src/
-│   ├── jobdragonquest-api/       API REST (Spring Boot): identity, profiles, jobs, matching, applications, sources, dashboard
-│   └── jobdragonquest-web/       panel web (React + TypeScript)
+│   ├── jobdragon-api/       API REST (Spring Boot): identity, profiles, jobs, matching, applications, sources, dashboard
+│   └── jobdragon-web/       panel web (React + TypeScript)
 ├── scripts/              configuración, ejecución, pruebas de humo y verificadores
 ├── .github/workflows/    integración continua
 ├── AGENTS.md             reglas para agentes de código (OpenCode)
@@ -150,7 +150,7 @@ Las issues y los PRs están en el repositorio principal, que es privado; el espe
 
 ## Calidad y seguridad
 
-- **374 pruebas automatizadas**: 261 en la API (unitarias y de integración con la aplicación completa), 76 en el panel, 20 en el servidor MCP, 12 en el plugin de Congo y 4 en la extensión del navegador. Además, una prueba de punta a punta en el navegador (Playwright) en el CI y verificaciones contra el sistema funcionando de verdad: 26 de la prueba de humo, 24 de los avisos, 15 de una IA usando JobDragonQuest por MCP, 29 de la instalación y la recolección real.
+- **374 pruebas automatizadas**: 261 en la API (unitarias y de integración con la aplicación completa), 76 en el panel, 20 en el servidor MCP, 12 en el plugin de Congo y 4 en la extensión del navegador. Además, una prueba de punta a punta en el navegador (Playwright) en el CI y verificaciones contra el sistema funcionando de verdad: 26 de la prueba de humo, 24 de los avisos, 15 de una IA usando Job Dragon por MCP, 29 de la instalación y la recolección real.
 - **Cobertura:** el build falla por debajo del 80% de líneas en los módulos críticos. Hoy la cobertura general de la API es del 91,9% (líneas). El p95 de las lecturas principales es como máximo de 103 ms (meta: 300 ms).
 - **CI en cada push y PR:** pruebas de las cinco partes, lint del panel, revisión de los mensajes de commit y análisis de dependencias. El total de pruebas de cada ejecución aparece en el resumen del CI, y los informes de pruebas y cobertura quedan como artefacto por 30 días.
 - **Seguridad** ([detalles](docs/seguranca.md)):

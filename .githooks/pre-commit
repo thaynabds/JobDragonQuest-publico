@@ -26,13 +26,13 @@ if [[ ${#staged[@]} -gt 30 || "$lines" -gt 800 ]]; then
 fi
 
 has() { printf '%s\n' "${staged[@]}" | grep -qE "$1"; }
-if has '^src/jobdragonquest-api/.*\.java$|^src/jobdragonquest-api/(pom|checkstyle)\.xml$'; then
+if has '^src/jobdragon-api/.*\.java$|^src/jobdragon-api/(pom|checkstyle)\.xml$'; then
   echo "pre-commit: Checkstyle da API..."
-  (cd src/jobdragonquest-api && ./mvnw -q -B -ntp checkstyle:check)
+  (cd src/jobdragon-api && ./mvnw -q -B -ntp checkstyle:check)
 fi
-if has '^src/jobdragonquest-web/.*\.(ts|tsx|js)$'; then
+if has '^src/jobdragon-web/.*\.(ts|tsx|js)$'; then
   echo "pre-commit: ESLint do painel..."
-  (cd src/jobdragonquest-web && npx --no-install eslint --max-warnings=0 .)
+  (cd src/jobdragon-web && npx --no-install eslint --max-warnings=0 .)
 fi
 if has '\.py$'; then
   if command -v ruff >/dev/null; then echo "pre-commit: Ruff..."; ruff check .

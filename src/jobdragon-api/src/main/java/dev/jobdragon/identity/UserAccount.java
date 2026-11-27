@@ -1,0 +1,252 @@
+package dev.jobdragon.identity;
+
+import dev.jobdragon.common.persistence.AssignedIdEntity;
+import java.time.Duration;
+import java.time.Instant;
+import java.util.UUID;
+
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "app_user")
+public class UserAccount extends AssignedIdEntity {
+
+    @Id
+    private UUID id;
+
+    @Column(nullable = false, length = 254)
+    private String email;
+
+    @Column(name = "password_hash", nullable = false)
+    private String passwordHash;
+
+    @Column(name = "display_name", nullable = false, length = 120)
+    private String displayName;
+
+    @Enumerated(EnumType.STRING)
+    @JdbcTypeCode(SqlTypes.VARCHAR)
+    @Column(nullable = false, length = 20)
+    private Role role;
+
+    @Column(nullable = false, length = 10)
+    private String locale;
+
+    @Column(name = "time_zone", nullable = false, length = 64)
+    private String timeZone;
+
+    @Column(name = "failed_logins", nullable = false)
+    private int failedLogins;
+
+    @Column(name = "locked_until")
+    private Instant lockedUntil;
+
+    @Enumerated(EnumType.STRING)
+    @JdbcTypeCode(SqlTypes.VARCHAR)
+    @Column(nullable = false, length = 20)
+    private AccountStatus status = AccountStatus.ACTIVE;
+
+    @Column(name = "suspended_until")
+    private Instant suspendedUntil;
+
+    @Column(name = "suspension_reason", length = 300)
+    private String suspensionReason;
+
+    /** Pedido de exclusão (#265): a conta para na hora e é apagada de vez depois do prazo, se a pessoa não voltar. */
+    @Column(name = "deletion_requested_at")
+    private Instant deletionRequestedAt;
+
+    /** Cota de arquivos própria da conta, em bytes; vazio usa a padrão do servidor. */
+    @Column(name = "storage_quota_bytes")
+    private Long storageQuotaBytes;
+
+    @Column(name = "created_at", nullable = false)
+    private Instant createdAt;
+
+    @Column(name = "updated_at", nullable = false)
+    private Instant updatedAt;
+
+    protected UserAccount() {
+    }
+
+    UserAccount(String email, String passwordHash, String displayName, String locale, String timeZone, Instant now) {
+        this.id = UUID.randomUUID();
+        this.email = email;
+        this.passwordHash = passwordHash;
+        this.displayName = displayName;
+        this.role = Role.USER;
+        this.locale = locale;
+        this.timeZone = timeZone;
+        this.createdAt = now;
+        this.updatedAt = now;
+    }
+
+    /** Situação valendo agora: uma suspensão com prazo vencido já conta como ativa. */
+    public AccountStatus effectiveStatus(Instant now) {
+        if (status == AccountStatus.SUSPENDED && suspendedUntil != null && !suspendedUntil.isAfter(now)) {
+            return AccountStatus.ACTIVE;
+        }
+        return status;
+    }
+
+    /** Suspende com motivo (mostrado à pessoa) e prazo opcional; sem prazo, vale até alguém reativar. */
+    public void suspend(String reason, Instant until, Instant now) {
+        if (until != null && !until.isAfter(now)) {
+            throw new IllegalArgumentException("O prazo da suspensão precisa estar no futuro");
+        }
+        this.status = AccountStatus.SUSPENDED;
+        this.suspendedUntil = until;
+        this.suspensionReason = requireReason(reason);
+        this.updatedAt = now;
+    }
+
+    public void ban(String reason, Instant now) {
+        this.status = AccountStatus.BANNED;
+        this.suspendedUntil = null;
+        this.suspensionReason = requireReason(reason);
+        this.updatedAt = now;
+    }
+
+    public void reactivate(Instant now) {
+        this.status = AccountStatus.ACTIVE;
+        this.suspendedUntil = null;
+        this.suspensionReason = null;
+        this.updatedAt = now;
+    }
+
+    public void changeRole(Role newRole, Instant now) {
+        this.role = java.util.Objects.requireNonNull(newRole);
+        this.updatedAt = now;
+    }
+
+    void requestDeletion(Instant now) {
+        this.deletionRequestedAt = now;
+        this.updatedAt = now;
+    }
+
+    void cancelDeletion(Instant now) {
+        this.deletionRequestedAt = null;
+        this.updatedAt = now;
+    }
+
+    public Instant getDeletionRequestedAt() {
+        return deletionRequestedAt;
+    }
+
+    public Long getStorageQuotaBytes() {
+        return storageQuotaBytes;
+    }
+
+    /**
+     * Cota própria em bytes (entre 1 MB e 200 MB); {@code null} volta para a padrão do servidor. O teto protege o servidor:
+     * o "baixar todos os meus dados" monta o ZIP em memória.
+     */
+    public void changeStorageQuota(Long bytes, Instant now) {
+        if (bytes != null && (bytes < 1024L * 1024 || bytes > 200L * 1024 * 1024)) {
+            throw new IllegalArgumentException("A cota precisa ficar entre 1 MB e 200 MB");
+        }
+        this.storageQuotaBytes = bytes;
+        this.updatedAt = now;
+    }
+
+    private static String requireReason(String reason) {
+        String clean = reason == null ? "" : reason.strip();
+        if (clean.isEmpty() || clean.length() > 300) {
+            throw new IllegalArgumentException("O motivo é obrigatório e tem até 300 caracteres");
+        }
+        return clean;
+    }
+
+    void rename(String newName, Instant now) {
+        this.displayName = newName;
+        this.updatedAt = now;
+    }
+
+    void changeEmail(String newEmail, Instant now) {
+        this.email = newEmail;
+        this.updatedAt = now;
+    }
+
+    void changePassword(String newHash, Instant now) {
+        this.passwordHash = newHash;
+        this.updatedAt = now;
+    }
+
+    int getFailedLogins() {
+        return failedLogins;
+    }
+
+    Instant getLockedUntil() {
+        return lockedUntil;
+    }
+
+    boolean isLocked(Instant now) {
+        return lockedUntil != null && lockedUntil.isAfter(now);
+    }
+
+    void registerFailedLogin(Instant now, int lockoutAfter, Duration lockoutDuration) {
+        failedLogins++;
+        if (failedLogins >= lockoutAfter) {
+            lockedUntil = now.plus(lockoutDuration);
+            failedLogins = 0;
+        }
+        updatedAt = now;
+    }
+
+    void registerSuccessfulLogin(Instant now) {
+        failedLogins = 0;
+        lockedUntil = null;
+        updatedAt = now;
+    }
+
+    public UUID getId() {
+        return id;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    String getPasswordHash() {
+        return passwordHash;
+    }
+
+    public String getDisplayName() {
+        return displayName;
+    }
+
+    public Role getRole() {
+        return role;
+    }
+
+    public AccountStatus getStatus() {
+        return status;
+    }
+
+    public Instant getSuspendedUntil() {
+        return suspendedUntil;
+    }
+
+    public String getSuspensionReason() {
+        return suspensionReason;
+    }
+
+    public Instant getCreatedAt() {
+        return createdAt;
+    }
+
+    public String getLocale() {
+        return locale;
+    }
+
+    public String getTimeZone() {
+        return timeZone;
+    }
+}
