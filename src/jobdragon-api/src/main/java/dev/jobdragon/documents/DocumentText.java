@@ -6,6 +6,7 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.concurrent.Semaphore;
 import java.util.concurrent.TimeUnit;
 import java.util.regex.Pattern;
 import java.util.ArrayList;
@@ -22,6 +23,8 @@ import org.apache.pdfbox.io.MemoryUsageSetting;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.text.PDFTextStripper;
 import org.springframework.web.util.HtmlUtils;
+
+import org.springframework.http.HttpStatus;
 
 import dev.jobdragon.common.error.DomainException;
 
@@ -65,6 +68,15 @@ public final class DocumentText {
         }
     }
 
+    /**
+     * Leitura pesada (PDF, planilha, OCR) ao mesmo tempo no servidor inteiro. Num servidor pequeno, muitas leituras
+     * juntas esgotam memória e CPU de todo mundo; a fila espera um pouco e depois responde "ocupado".
+     */
+    static final Semaphore LEITURAS = new Semaphore(3, true);
+    /** OCR abre um processo do Tesseract: no máximo 2 de uma vez. */
+    static final Semaphore OCR = new Semaphore(2, true);
+    static final long OCR_SEGUNDOS = 30;
+
     private DocumentText() {
     }
 
@@ -104,6 +116,10 @@ public final class DocumentText {
 
     /** Texto do arquivo. Imagem sem Tesseract instalado volta vazia: a IA da pessoa lê a imagem pelo MCP. */
     static String extract(Type type, byte[] data) {
+        return comVaga(LEITURAS, () -> extrair(type, data));
+    }
+
+    private static String extrair(Type type, byte[] data) {
         String text = switch (type) {
             case PDF -> pdf(data);
             case DOCX -> docx(data);
@@ -117,7 +133,29 @@ public final class DocumentText {
 
     /** Texto de um PDF, com os mesmos limites do envio de documentos. */
     public static String pdfText(byte[] data) {
-        return pdf(data);
+        return comVaga(LEITURAS, () -> pdf(data));
+    }
+
+    static String comVaga(Semaphore vagas, java.util.function.Supplier<String> leitura) {
+        return comVaga(vagas, 20, leitura);
+    }
+
+    static String comVaga(Semaphore vagas, long esperaSegundos, java.util.function.Supplier<String> leitura) {
+        boolean entrou;
+        try {
+            entrou = vagas.tryAcquire(esperaSegundos, TimeUnit.SECONDS);
+        } catch (InterruptedException ex) {
+            Thread.currentThread().interrupt();
+            entrou = false;
+        }
+        if (!entrou) {
+            throw new DomainException(HttpStatus.SERVICE_UNAVAILABLE, "server_busy", "O servidor está lendo muitos arquivos agora. Tente de novo em instantes.");
+        }
+        try {
+            return leitura.get();
+        } finally {
+            vagas.release();
+        }
     }
 
     private static String pdf(byte[] data) {
@@ -240,33 +278,54 @@ public final class DocumentText {
 
     /** OCR opcional com o Tesseract (gratuito, local). Sem ele, devolve vazio. Nada passa pelo shell. */
     private static String ocr(byte[] data, Type type) {
+        return comVaga(OCR, () -> tesseract(data, type));
+    }
+
+    /**
+     * A saída vai para um arquivo e só é lida depois que o processo termina: ler direto do processo travava a thread
+     * para sempre se o Tesseract travasse, e o limite de tempo nunca chegava a contar.
+     */
+    private static String tesseract(byte[] data, Type type) {
         Path input = null;
+        Path output = null;
+        Process process = null;
         try {
             input = Files.createTempFile("jdq-ocr-", type == Type.PNG ? ".png" : ".jpg");
+            output = Files.createTempFile("jdq-ocr-", ".txt");
             Files.write(input, data);
-            Process process = new ProcessBuilder("tesseract", input.toString(), "stdout", "-l", "por+eng")
-                    .redirectErrorStream(false).start();
-            byte[] out;
-            try (InputStream stdout = process.getInputStream()) {
-                out = readLimited(stdout, MAX_TEXT * 4L);
-            }
-            if (!process.waitFor(30, TimeUnit.SECONDS)) {
-                process.destroyForcibly();
+            process = new ProcessBuilder("tesseract", input.toString(), "stdout", "-l", "por+eng")
+                    .redirectOutput(output.toFile())
+                    .redirectError(ProcessBuilder.Redirect.DISCARD)
+                    .start();
+            if (!process.waitFor(OCR_SEGUNDOS, TimeUnit.SECONDS)) {
                 return "";
             }
-            return process.exitValue() == 0 ? new String(out, StandardCharsets.UTF_8) : "";
+            if (process.exitValue() != 0) {
+                return "";
+            }
+            try (InputStream in = Files.newInputStream(output)) {
+                return new String(readLimited(in, MAX_TEXT * 4L), StandardCharsets.UTF_8);
+            }
         } catch (IOException ex) {
             return "";
         } catch (InterruptedException ex) {
             Thread.currentThread().interrupt();
             return "";
         } finally {
-            if (input != null) {
-                try {
-                    Files.deleteIfExists(input);
-                } catch (IOException ignored) {
-                    // arquivo temporário: o sistema limpa depois
-                }
+            if (process != null && process.isAlive()) {
+                process.destroyForcibly();
+            }
+            apagar(input);
+            apagar(output);
+        }
+    }
+
+    private static void apagar(Path arquivo) {
+        if (arquivo != null) {
+            try {
+                Files.deleteIfExists(arquivo);
+            } catch (IOException ignored) {
+                // arquivo temporário: o sistema limpa depois
             }
         }
     }

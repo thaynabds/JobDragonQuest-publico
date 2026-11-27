@@ -26,6 +26,33 @@ class SafeWebFetcherTest {
                 .satisfies(ex -> assertThat(((DomainException) ex).code()).isEqualTo("link_blocked"));
     }
 
+    /**
+     * DNS rebinding: a conexão usa o resolvedor que confere, então mesmo que o DNS mude depois da checagem de
+     * {@code checkDestination}, o cliente HTTP nunca recebe um endereço interno para conectar.
+     */
+    @ParameterizedTest
+    @ValueSource(strings = {"localhost", "127.0.0.1", "169.254.169.254", "10.1.2.3", "::1", "fd00::1"})
+    void resolverOfTheConnectionRefusesInternalAddresses(String host) {
+        assertThatThrownBy(() -> SafeWebFetcher.PUBLIC_DNS.resolve(host)).isInstanceOf(java.net.UnknownHostException.class);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"64:ff9b::a9fe:a9fe", "64:ff9b::7f00:1", "2002:a9fe:a9fe::1", "2002:c0a8:0001::1", "::7f00:1"})
+    void ipv4InsideIpv6TranslationPrefixesIsCheckedToo(String host) throws Exception {
+        assertThat(SafeWebFetcher.isInternal(InetAddress.getByName(host))).as(host).isTrue();
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"64:ff9b::5db8:d822", "2002:5db8:d822::1", "2606:4700::1111"})
+    void publicIpv6StaysAllowed(String host) throws Exception {
+        assertThat(SafeWebFetcher.isInternal(InetAddress.getByName(host))).as(host).isFalse();
+    }
+
+    @Test
+    void resolverOfTheConnectionKeepsPublicAddresses() throws Exception {
+        assertThat(SafeWebFetcher.PUBLIC_DNS.resolve("93.184.216.34")).extracting(InetAddress::getHostAddress).containsExactly("93.184.216.34");
+    }
+
     @Test
     void classifiesAddresses() throws Exception {
         assertThat(SafeWebFetcher.isInternal(InetAddress.getByName("8.8.8.8"))).isFalse();

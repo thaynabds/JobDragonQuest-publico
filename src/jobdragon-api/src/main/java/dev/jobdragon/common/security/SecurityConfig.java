@@ -68,6 +68,7 @@ public class SecurityConfig {
             PersonalTokenService personalTokens, UserAccountRepository users, Clock clock) throws Exception {
         http
                 .addFilterAfter(new AccountStatusFilter(users, clock), BearerTokenAuthenticationFilter.class)
+                .addFilterAfter(new CostlyRequestFilter(clock), AccountStatusFilter.class)
                 .csrf(AbstractHttpConfigurer::disable)
                 .cors(cors -> cors.configurationSource(corsSource(properties)))
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
