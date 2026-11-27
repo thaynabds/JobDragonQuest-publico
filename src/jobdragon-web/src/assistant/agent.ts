@@ -2,12 +2,12 @@
 // As ferramentas são as mesmas do servidor MCP (mesmas validações e limites). Defesas contra prompt injection
 // (texto de vaga, e-mail ou documento tentando mandar no modelo):
 // - argumentos validados pelo schema da ferramenta antes de qualquer chamada;
-// - toda ferramenta que muda dados espera a pessoa permitir, mostrando o que vai ser feito;
+// - toda ferramenta que muda dados ou abre um link escolhido pelo modelo espera a pessoa permitir (link pode vazar dados);
 // - nenhuma ferramenta apaga dados, mexe em tokens ou na conta (garantido pela lista do MCP);
 // - número de passos limitado, para um modelo em laço não fazer centenas de chamadas.
 import { REGRAS } from "@mcp/assistentes";
 import type { Client } from "@mcp/client";
-import { formatResult, TOOLS } from "@mcp/tools";
+import { formatResult, needsConfirmation, TOOLS } from "@mcp/tools";
 import { z } from "zod";
 
 import { request, sendFile } from "../api/client";
@@ -59,7 +59,7 @@ async function runCall(call: ToolCall, options: AgentOptions, tools: readonly An
   if (!parsed.success) {
     return { result: `Argumentos inválidos: ${parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; ").slice(0, 500)}`, isError: true };
   }
-  if (!tool.readOnly && !(await options.confirm(tool, parsed.data))) {
+  if (needsConfirmation(tool) && !(await options.confirm(tool, parsed.data))) {
     return { result: "A pessoa não permitiu esta ação. Não tente de novo sem ela pedir.", isError: true };
   }
   try {
