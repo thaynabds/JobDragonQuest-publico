@@ -27,6 +27,35 @@ services:
         value: https://jobdragon.onrender.com
       - key: JOBDRAGON_PORT
         value: "8080"
+      # Pagamentos e páginas legais (docs/comercial/pagamentos.md): valores colados à mão no painel do Render.
+      - key: JOBDRAGON_URL_PUBLICA
+        sync: false
+      - key: JOBDRAGON_MP_ACCESS_TOKEN
+        sync: false
+      - key: JOBDRAGON_MP_WEBHOOK_SECRET
+        sync: false
+      - key: JOBDRAGON_PADDLE_API_KEY
+        sync: false
+      - key: JOBDRAGON_PADDLE_CLIENT_TOKEN
+        sync: false
+      - key: JOBDRAGON_PADDLE_WEBHOOK_SECRET
+        sync: false
+      - key: JOBDRAGON_PADDLE_AMBIENTE
+        value: sandbox
+      - key: JOBDRAGON_PADDLE_PRECO_ESSENCIAL
+        sync: false
+      - key: JOBDRAGON_PADDLE_PRECO_PRO
+        sync: false
+      - key: JOBDRAGON_PADDLE_PRECO_ELITE
+        sync: false
+      - key: JOBDRAGON_LEGAL_NOME
+        sync: false
+      - key: JOBDRAGON_LEGAL_DOCUMENTO
+        sync: false
+      - key: JOBDRAGON_LEGAL_EMAIL
+        sync: false
+      - key: JOBDRAGON_LEGAL_CIDADE
+        sync: false
 
   # Painel (site estático gratuito). /api/* é encaminhado para a API, então login e cookie ficam no mesmo endereço.
   - type: web

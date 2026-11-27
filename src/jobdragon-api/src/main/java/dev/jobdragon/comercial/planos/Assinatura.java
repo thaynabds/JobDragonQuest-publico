@@ -46,6 +46,15 @@ public class Assinatura extends AssignedIdEntity {
     @Column(name = "concedida_por")
     private UUID concedidaPor;
 
+    @Enumerated(EnumType.STRING)
+    @JdbcTypeCode(SqlTypes.VARCHAR)
+    @Column(length = 20)
+    private Provedor provedor;
+
+    /** Id da assinatura recorrente na provedora (para renovar e cancelar). Vazio em pagamento avulso. */
+    @Column(name = "assinatura_externa", length = 120)
+    private String assinaturaExterna;
+
     @Column(name = "criada_em", nullable = false)
     private Instant criadaEm;
 
@@ -68,6 +77,25 @@ public class Assinatura extends AssignedIdEntity {
         this.fim = fim;
         this.motivo = motivo;
         this.concedidaPor = concedidaPor;
+        this.provedor = null;
+        this.assinaturaExterna = null;
+        this.atualizadaEm = agora;
+    }
+
+    /** Plano pago valendo até {@code fim}. Troca de plano ou de provedora começa um período novo. */
+    void paga(Plano plano, Provedor provedor, String assinaturaExterna, Instant fim, Instant agora) {
+        if (this.origem != Origem.PAGA || this.plano != plano || this.provedor != provedor) {
+            this.inicio = agora;
+        }
+        this.plano = plano;
+        this.origem = Origem.PAGA;
+        this.provedor = provedor;
+        if (assinaturaExterna != null) {
+            this.assinaturaExterna = assinaturaExterna;
+        }
+        this.fim = fim;
+        this.motivo = null;
+        this.concedidaPor = null;
         this.atualizadaEm = agora;
     }
 
@@ -95,6 +123,14 @@ public class Assinatura extends AssignedIdEntity {
 
     public Instant getFim() {
         return fim;
+    }
+
+    public Provedor getProvedor() {
+        return provedor;
+    }
+
+    public String getAssinaturaExterna() {
+        return assinaturaExterna;
     }
 
     public String getMotivo() {

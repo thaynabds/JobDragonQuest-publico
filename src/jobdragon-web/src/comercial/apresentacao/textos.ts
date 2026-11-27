@@ -124,6 +124,8 @@ const ptBR = {
   ],
   finalTitulo: "Comece hoje. Os primeiros 5 dias são por nossa conta.",
   rodape: "Termos de uso e política de privacidade",
+  rodapeTermos: "Termos de Uso",
+  rodapePrivacidade: "Política de Privacidade",
 };
 
 export type Textos = typeof ptBR;
@@ -255,6 +257,8 @@ const en: Textos = {
   ],
   finalTitulo: "Start today. The first 5 days are on us.",
   rodape: "Terms of use and privacy policy",
+  rodapeTermos: "Terms of Use",
+  rodapePrivacidade: "Privacy Policy",
 };
 
 const es: Textos = {
@@ -381,6 +385,8 @@ const es: Textos = {
   ],
   finalTitulo: "Empieza hoy. Los primeros 5 días corren por nuestra cuenta.",
   rodape: "Términos de uso y política de privacidad",
+  rodapeTermos: "Términos de uso",
+  rodapePrivacidade: "Política de privacidad",
 };
 
 export function textosPara(locale: string): Textos {

@@ -55,6 +55,36 @@ public class PlanosService {
         return new PlanoAtual(plano, Origem.CORTESIA, fim);
     }
 
+    /**
+     * Pagamento confirmado pela provedora. {@code meses} > 0: pagamento avulso que soma meses ao fim atual (se o plano
+     * pago já vale). {@code fim} informado: assinatura recorrente, que vale até a data que a provedora mandar.
+     */
+    @Transactional
+    public PlanoAtual registrarPagamento(UUID userId, Plano plano, Provedor provedor, String assinaturaExterna, int meses, Instant fim) {
+        Instant agora = clock.instant();
+        Assinatura assinatura = assinaturas.findByUserId(userId).orElseGet(() -> new Assinatura(userId, agora));
+        Instant novoFim = fim;
+        if (meses > 0) {
+            Instant base = assinatura.getOrigem() == Origem.PAGA && assinatura.getPlano() == plano && assinatura.getFim() != null
+                    && assinatura.getFim().isAfter(agora) ? assinatura.getFim() : agora;
+            novoFim = base.atZone(java.time.ZoneOffset.UTC).plusMonths(meses).toInstant();
+        }
+        assinatura.paga(plano, provedor, assinaturaExterna, novoFim, agora);
+        assinaturas.save(assinatura);
+        return new PlanoAtual(plano, Origem.PAGA, novoFim);
+    }
+
+    /** Assinatura recorrente da pessoa na provedora, se houver (para cancelar). */
+    @Transactional(readOnly = true)
+    public Optional<Assinatura> recorrente(UUID userId) {
+        return assinaturas.findByUserId(userId).filter(a -> a.getOrigem() == Origem.PAGA && a.getAssinaturaExterna() != null);
+    }
+
+    @Transactional(readOnly = true)
+    public Optional<UUID> donaDaAssinaturaExterna(Provedor provedor, String assinaturaExterna) {
+        return assinaturas.findByProvedorAndAssinaturaExterna(provedor, assinaturaExterna).map(Assinatura::getUserId);
+    }
+
     @Transactional
     public void tirarCortesia(UUID userId) {
         Assinatura assinatura = assinaturas.findByUserId(userId)

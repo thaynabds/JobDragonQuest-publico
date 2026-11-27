@@ -51,3 +51,8 @@
   gap: 8px;
   margin-bottom: 16px;
 }
+
+/* Termos, Privacidade e checkout (páginas públicas) */
+.legal { max-width: 46rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; }
+.legal h2 { font-size: 1.1rem; margin-top: 1.5rem; }
+.legal-links { display: flex; gap: 1rem; }
