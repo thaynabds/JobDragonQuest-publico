@@ -62,14 +62,15 @@ public final class AuthDtos {
 
     /** {@code status} já considera a suspensão vencida; motivo e prazo aparecem só para a própria pessoa (#263). */
     public record MeResponse(UUID id, String email, String displayName, String role, String locale, String timeZone,
-            String status, String suspensionReason, java.time.Instant suspendedUntil, boolean twoFactorEnabled, boolean twoFactorRequired) {
+            String status, String suspensionReason, java.time.Instant suspendedUntil, boolean twoFactorEnabled, boolean twoFactorRequired,
+            boolean emailVerified) {
 
         static MeResponse of(UserAccount user) {
             AccountStatus status = user.effectiveStatus(java.time.Instant.now());
             boolean restricted = status != AccountStatus.ACTIVE;
             return new MeResponse(user.getId(), user.getEmail(), user.getDisplayName(), user.getRole().name(),
                     user.getLocale(), user.getTimeZone(), status.name(), restricted ? user.getSuspensionReason() : null,
-                    restricted ? user.getSuspendedUntil() : null, user.isTwoFactorEnabled(), user.requiresTwoFactor());
+                    restricted ? user.getSuspendedUntil() : null, user.isTwoFactorEnabled(), user.requiresTwoFactor(), user.isEmailVerified());
         }
     }
 
@@ -82,6 +83,15 @@ public final class AuthDtos {
     }
 
     public record TwoFactorLoginRequest(@NotBlank @Size(max = 100) String desafio, @NotBlank @Size(max = 32) String codigo) {
+    }
+
+    public record ForgotPasswordRequest(@NotBlank @Email @Size(max = 254) String email) {
+    }
+
+    public record ResetPasswordRequest(@NotBlank @Size(max = 100) String token, @NotBlank @Size(min = 12, max = 128) String newPassword) {
+    }
+
+    public record EmailTokenRequest(@NotBlank @Size(max = 100) String token) {
     }
 
     public record TwoFactorPasswordRequest(@NotBlank @Size(max = 128) String senha) {

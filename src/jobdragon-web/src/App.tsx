@@ -24,6 +24,7 @@ import { SourcesPage } from "./pages/SourcesPage";
 import { ReviewQueuePage } from "./pages/ReviewQueuePage";
 import { CareerPage } from "./pages/CareerPage";
 import { ResumePage } from "./pages/ResumePage";
+import { ConfirmarEmailPage, RedefinirSenhaPage } from "./pages/EmailLinkPages";
 
 // Página de apresentação da versão hospedada. Fica em ./comercial, que não vai para o espelho público (#258): sem a pasta,
 // o glob volta vazio e quem não entrou vê direto a tela de entrada, como antes.
@@ -45,6 +46,8 @@ function Routed() {
     return (
       <Routes>
         <Route path="entrar" element={<LoginPage />} />
+        <Route path="confirmar-email" element={<ConfirmarEmailPage />} />
+        <Route path="redefinir-senha" element={<RedefinirSenhaPage />} />
         {rotasPublicas.map((rota) => (
           <Route key={rota.path} path={rota.path} element={rota.element} />
         ))}
@@ -57,6 +60,8 @@ function Routed() {
       <Route element={<Layout />}>
         <Route index element={<DashboardPage />} />
         <Route path="entrar" element={<Navigate to="/" replace />} />
+        <Route path="confirmar-email" element={<ConfirmarEmailPage />} />
+        <Route path="redefinir-senha" element={<RedefinirSenhaPage />} />
         <Route path="candidaturas" element={<BoardPage />} />
         <Route path="revisao" element={<ReviewQueuePage />} />
         <Route path="candidaturas/:id" element={<ApplicationDetailPage />} />

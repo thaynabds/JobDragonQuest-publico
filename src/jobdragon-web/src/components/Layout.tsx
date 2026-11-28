@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { UpdateNotice } from "./UpdateNotice";
 import { NavLink, Outlet } from "react-router";
 
+import { api } from "../api/endpoints";
 import { useAuth } from "../auth/AuthContext";
 import { useI18n } from "../i18n/I18nContext";
 import { Bell } from "../notifications/Bell";
@@ -45,68 +46,98 @@ export function Layout() {
   }, [menuOpen]);
   return (
     <NotificationsProvider>
-    <a className="skip-link" href="#conteudo">
-      {t("a11y.skip")}
-    </a>
-    <div className="shell">
-      <header className="topbar">
-        <button type="button" className="btn btn-ghost" aria-expanded={menuOpen} aria-controls="menu-principal" onClick={() => setMenuOpen(!menuOpen)}>
-          ☰ {t("nav.menu")}
-        </button>
-        <strong className="topbar-name">{t("app.name")}</strong>
-        <Bell />
-      </header>
-      {menuOpen && <div className="menu-backdrop" onClick={() => setMenuOpen(false)} aria-hidden="true" />}
-      <aside id="menu-principal" className={menuOpen ? "sidebar open" : "sidebar"} inert={!menuOpen}>
-        <div className="brand">
-          <img className="brand-logo" src="/logo.png" alt="" width="44" height="44" />
-          <div>
-            <strong>{t("app.name")}</strong>
-            <span className="brand-tagline">{t("app.tagline")}</span>
-          </div>
-        </div>
-        <nav aria-label="Job Dragon">
-          {NAV.map((item) => (
-            <NavLink key={item.to} to={item.to} end={item.to === "/"} onClick={() => setMenuOpen(false)} className={({ isActive }) => `nav-link${isActive ? " active" : ""}`}>
-              {t(item.key)}
-            </NavLink>
-          ))}
-          {comercial?.itensDoMenu(user?.role ?? "USER").map((item) => (
-            <NavLink key={item.to} to={item.to} onClick={() => setMenuOpen(false)} className={({ isActive }) => `nav-link${isActive ? " active" : ""}`}>
-              {item.rotulo}
-            </NavLink>
-          ))}
-        </nav>
-        <div className="sidebar-footer">
-          <LanguageSelect />
-          {user && <span className="user">{user.displayName}</span>}
-          <button type="button" className="btn btn-ghost" onClick={() => void logout()}>
-            {t("nav.logout")}
+      <a className="skip-link" href="#conteudo">
+        {t("a11y.skip")}
+      </a>
+      <div className="shell">
+        <header className="topbar">
+          <button type="button" className="btn btn-ghost" aria-expanded={menuOpen} aria-controls="menu-principal" onClick={() => setMenuOpen(!menuOpen)}>
+            ☰ {t("nav.menu")}
           </button>
-        </div>
-      </aside>
-      <main className="content" id="conteudo" tabIndex={-1}>
-        <UpdateNotice />
-        {user?.status && user.status !== "ACTIVE" && (
-          <div className="notice notice-error" role="alert">
-            <span>
-              <strong>{t(user.status === "BANNED" ? "account.banned" : "account.suspended")}</strong> {user.suspensionReason}
-              {user.suspendedUntil ? ` (${t("account.until")} ${new Date(user.suspendedUntil).toLocaleString()})` : ""}.{" "}
-              {comercial ? <NavLink to={comercial.rotaDaEquipe}>{t("account.talkToTeam")}</NavLink> : null}
-            </span>
+          <strong className="topbar-name">{t("app.name")}</strong>
+          <Bell />
+        </header>
+        {menuOpen && <div className="menu-backdrop" onClick={() => setMenuOpen(false)} aria-hidden="true" />}
+        <aside id="menu-principal" className={menuOpen ? "sidebar open" : "sidebar"} inert={!menuOpen}>
+          <div className="brand">
+            <img className="brand-logo" src="/logo.png" alt="" width="44" height="44" />
+            <div>
+              <strong>{t("app.name")}</strong>
+              <span className="brand-tagline">{t("app.tagline")}</span>
+            </div>
           </div>
-        )}
-        {user?.twoFactorRequired && !user.twoFactorEnabled && (
-          <div className="notice notice-info" role="status">
-            <span>
-              {t("twoFactor.requiredBanner")} <NavLink to="/configuracoes">{t("twoFactor.start")}</NavLink>
-            </span>
+          <nav aria-label="Job Dragon">
+            {NAV.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.to === "/"}
+                onClick={() => setMenuOpen(false)}
+                className={({ isActive }) => `nav-link${isActive ? " active" : ""}`}
+              >
+                {t(item.key)}
+              </NavLink>
+            ))}
+            {comercial?.itensDoMenu(user?.role ?? "USER").map((item) => (
+              <NavLink key={item.to} to={item.to} onClick={() => setMenuOpen(false)} className={({ isActive }) => `nav-link${isActive ? " active" : ""}`}>
+                {item.rotulo}
+              </NavLink>
+            ))}
+          </nav>
+          <div className="sidebar-footer">
+            <LanguageSelect />
+            {user && <span className="user">{user.displayName}</span>}
+            <button type="button" className="btn btn-ghost" onClick={() => void logout()}>
+              {t("nav.logout")}
+            </button>
           </div>
-        )}
-        <Outlet />
-      </main>
-    </div>
-    <Toasts />
+        </aside>
+        <main className="content" id="conteudo" tabIndex={-1}>
+          <UpdateNotice />
+          {user?.status && user.status !== "ACTIVE" && (
+            <div className="notice notice-error" role="alert">
+              <span>
+                <strong>{t(user.status === "BANNED" ? "account.banned" : "account.suspended")}</strong> {user.suspensionReason}
+                {user.suspendedUntil ? ` (${t("account.until")} ${new Date(user.suspendedUntil).toLocaleString()})` : ""}.{" "}
+                {comercial ? <NavLink to={comercial.rotaDaEquipe}>{t("account.talkToTeam")}</NavLink> : null}
+              </span>
+            </div>
+          )}
+          {user && user.emailVerified === false && <EmailNaoConfirmado />}
+          {user?.twoFactorRequired && !user.twoFactorEnabled && (
+            <div className="notice notice-info" role="status">
+              <span>
+                {t("twoFactor.requiredBanner")} <NavLink to="/configuracoes">{t("twoFactor.start")}</NavLink>
+              </span>
+            </div>
+          )}
+          <Outlet />
+        </main>
+      </div>
+      <Toasts />
     </NotificationsProvider>
+  );
+}
+
+/** Aviso para quem ainda não confirmou o e-mail, com reenvio do link (#286). */
+function EmailNaoConfirmado() {
+  const { t, errorMessage } = useI18n();
+  const [estado, setEstado] = useState<string | null>(null);
+  const reenviar = () => {
+    api
+      .resendConfirmation()
+      .then(() => setEstado(t("email.resent")))
+      .catch((err) => setEstado(errorMessage(err)));
+  };
+  return (
+    <div className="notice notice-info" role="status">
+      <span>
+        {t("email.unverifiedBanner")}{" "}
+        <button type="button" className="link-button" onClick={reenviar}>
+          {t("email.resend")}
+        </button>{" "}
+        {estado}
+      </span>
+    </div>
   );
 }

@@ -1,4 +1,4 @@
-import { useState, type ComponentType, type FormEvent } from "react";
+import { useEffect, useState, type ComponentType, type FormEvent } from "react";
 
 import { ApiError } from "../api/client";
 import { api } from "../api/endpoints";
@@ -34,13 +34,26 @@ export function LoginPage() {
   const [desafio, setDesafio] = useState<string | null>(null);
   const [codigo2fa, setCodigo2fa] = useState("");
   const [termos, setTermos] = useState<string | null>(null);
+  // Recuperar por link no e-mail quando o servidor envia e-mail (#286); senão, pelos códigos de recuperação.
+  const [emailAtivo, setEmailAtivo] = useState(false);
+  const [usarCodigo, setUsarCodigo] = useState(false);
+  useEffect(() => {
+    api
+      .emailStatus()
+      .then((r) => setEmailAtivo(r.data.ativo))
+      .catch(() => setEmailAtivo(false));
+  }, []);
+  const porLink = mode === "recover" && emailAtivo && !usarCodigo;
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
     setBusy(true);
     setError(null);
     try {
-      if (mode === "recover") {
+      if (porLink) {
+        await api.forgotPassword(email.trim());
+        setInfo(t("email.linkSent"));
+      } else if (mode === "recover") {
         await api.recoverAccount({ email: email.trim(), code: code.trim(), newPassword: password });
         setMode("login");
         setCode("");
@@ -89,7 +102,15 @@ export function LoginPage() {
           <Button type="submit" variant="primary" disabled={busy || codigo2fa.trim().length < 6}>
             {t("twoFactor.verify")}
           </Button>
-          <button type="button" className="link-button" onClick={() => { setDesafio(null); setCodigo2fa(""); setError(null); }}>
+          <button
+            type="button"
+            className="link-button"
+            onClick={() => {
+              setDesafio(null);
+              setCodigo2fa("");
+              setError(null);
+            }}
+          >
             {t("twoFactor.back")}
           </button>
         </form>
@@ -109,7 +130,20 @@ export function LoginPage() {
         </div>
         <h1>{mode === "recover" ? t("auth.recoverTitle") : mode === "login" ? t("auth.loginTitle") : t("auth.registerTitle")}</h1>
         {info && <Notice tone="success">{info}</Notice>}
-        {mode === "recover" && <p className="muted small">{t("auth.recoverHint")}</p>}
+        {mode === "recover" && <p className="muted small">{porLink ? t("email.linkHint") : t("auth.recoverHint")}</p>}
+        {mode === "recover" && emailAtivo && (
+          <button
+            type="button"
+            className="link-button"
+            onClick={() => {
+              setUsarCodigo(!usarCodigo);
+              setError(null);
+              setInfo(null);
+            }}
+          >
+            {usarCodigo ? t("email.useEmail") : t("email.useCode")}
+          </button>
+        )}
         {error && <Notice tone="error">{error}</Notice>}
         {mode === "register" && (
           <Field label={t("auth.displayName")}>
@@ -119,21 +153,23 @@ export function LoginPage() {
         <Field label={t("auth.email")}>
           <input type="email" value={email} onChange={(event) => setEmail(event.target.value)} required maxLength={254} autoComplete="email" />
         </Field>
-        {mode === "recover" && (
+        {mode === "recover" && !porLink && (
           <Field label={t("auth.recoveryCode")}>
             <input value={code} onChange={(event) => setCode(event.target.value)} required maxLength={64} autoComplete="one-time-code" />
           </Field>
         )}
-        <Field label={mode === "recover" ? t("account.newPassword") : t("auth.password")} hint={mode !== "login" ? t("auth.passwordHint") : undefined}>
-          <PasswordInput
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-            required
-            minLength={mode === "login" ? 1 : 12}
-            maxLength={128}
-            autoComplete={mode === "login" ? "current-password" : "new-password"}
-          />
-        </Field>
+        {!porLink && (
+          <Field label={mode === "recover" ? t("account.newPassword") : t("auth.password")} hint={mode !== "login" ? t("auth.passwordHint") : undefined}>
+            <PasswordInput
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              required
+              minLength={mode === "login" ? 1 : 12}
+              maxLength={128}
+              autoComplete={mode === "login" ? "current-password" : "new-password"}
+            />
+          </Field>
+        )}
         {mode === "login" && (
           <label className="checkbox">
             <input type="checkbox" checked={remember} onChange={(event) => setRemember(event.target.checked)} /> {t("auth.remember")}
@@ -141,10 +177,18 @@ export function LoginPage() {
         )}
         {mode === "register" && AceiteCadastro && <AceiteCadastro onChange={setTermos} />}
         <Button type="submit" variant="primary" disabled={busy || (mode === "register" && !!AceiteCadastro && !termos)}>
-          {mode === "recover" ? t("auth.recoverSubmit") : mode === "login" ? t("auth.login") : t("auth.register")}
+          {porLink ? t("email.sendLink") : mode === "recover" ? t("auth.recoverSubmit") : mode === "login" ? t("auth.login") : t("auth.register")}
         </Button>
         {mode === "login" && (
-          <button type="button" className="link-button" onClick={() => { setError(null); setInfo(null); setMode("recover"); }}>
+          <button
+            type="button"
+            className="link-button"
+            onClick={() => {
+              setError(null);
+              setInfo(null);
+              setMode("recover");
+            }}
+          >
             {t("auth.forgot")}
           </button>
         )}

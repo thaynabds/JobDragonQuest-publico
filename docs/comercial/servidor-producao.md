@@ -1,6 +1,6 @@
 # Produção num servidor próprio atrás do Cloudflare
 
-Stack real do Job Dragon: API **Spring Boot 4 (Java 21)** num `.jar`, painel **React/Vite** estático (SPA, sem SSR), **PostgreSQL 16**, OCR opcional com **Tesseract**. Sem Redis, sem fila, sem WebSocket nem SSE. Serviços externos: **Mercado Pago** e **Paddle** (pagamentos), **MyMemory** (tradução opcional), APIs públicas de vagas e, no navegador da pessoa, a IA que ela escolher. Nenhum provedor de e-mail ainda.
+Stack real do Job Dragon: API **Spring Boot 4 (Java 21)** num `.jar`, painel **React/Vite** estático (SPA, sem SSR), **PostgreSQL 16**, OCR opcional com **Tesseract**. Sem Redis, sem fila, sem WebSocket nem SSE. Serviços externos: **Mercado Pago** e **Paddle** (pagamentos), **MyMemory** (tradução opcional), APIs públicas de vagas e, no navegador da pessoa, a IA que ela escolher. E-mail transacional por **SMTP** de qualquer provedor (confirmar e-mail, redefinir senha, aviso de senha trocada).
 
 Modelo: **Nginx** (HTTPS de origem, arquivos do painel, proxy de `/api`) → **systemd** (API em `127.0.0.1:8080`) → **PostgreSQL** (só `localhost`). Os arquivos prontos estão em `scripts/servidor/`.
 
@@ -140,7 +140,12 @@ sudo systemctl start jobdragon-api
 **DNS** (com nuvem laranja = proxied)
 - `A` `jobdragon.works` → IP do servidor (proxied). `AAAA` só se o servidor tiver IPv6 configurado.
 - `CNAME` `www` → `jobdragon.works` (proxied).
-- Enquanto não houver e-mail saindo do domínio: `TXT` `@` = `v=spf1 -all` e `TXT` `_dmarc` = `v=DMARC1; p=reject; adkim=s; aspf=s`. Quando escolher o provedor de e-mail, troque pelo SPF e pelo DKIM que ele indicar e mantenha o DMARC (comece em `p=quarantine` por duas semanas).
+- **E-mail** (o Job Dragon envia confirmação de e-mail e redefinição de senha). Escolha um provedor com plano gratuito, por exemplo **Brevo** (300 e-mails/dia) ou **Resend** (3.000/mês), verifique o domínio `jobdragon.works` no painel dele e crie no Cloudflare **exatamente** os registros que ele mostrar (nuvem **cinza**, sem proxy):
+  - `TXT` `@`: o SPF dele (ex.: Brevo `v=spf1 include:spf.brevo.com -all`). Só pode existir **um** SPF no domínio.
+  - `TXT` ou `CNAME` do **DKIM** (nome e valor dados pelo provedor).
+  - `TXT` `_dmarc`: comece com `v=DMARC1; p=quarantine; adkim=s; aspf=s; rua=mailto:SEU_EMAIL` por duas semanas e passe para `p=reject` quando os relatórios estiverem limpos.
+  - Enquanto o provedor não estiver configurado, deixe `v=spf1 -all` e `v=DMARC1; p=reject`, para ninguém mandar e-mail falso em nome do domínio.
+  - Depois, preencha `JOBDRAGON_SMTP_*` e `JOBDRAGON_EMAIL_REMETENTE` com os dados de SMTP do provedor e reinicie a API. Teste pelo "Esqueceu sua senha?".
 - Não crie CAA à mão: com o proxy, quem emite o certificado é o Cloudflare.
 
 **Cache** (Rules → Cache Rules)
@@ -170,6 +175,11 @@ JOBDRAGON_FORWARD_HEADERS=native
 JOBDRAGON_ALLOWED_EMAILS=
 JOBDRAGON_CADASTROS_POR_IP_HORA=5
 JOBDRAGON_URL_PUBLICA=https://jobdragon.works
+JOBDRAGON_SMTP_HOST=
+JOBDRAGON_SMTP_PORT=587
+JOBDRAGON_SMTP_USUARIO=
+JOBDRAGON_SMTP_SENHA=
+JOBDRAGON_EMAIL_REMETENTE=Job Dragon <nao-responda@jobdragon.works>
 JOBDRAGON_MP_ACCESS_TOKEN=
 JOBDRAGON_MP_WEBHOOK_SECRET=
 JOBDRAGON_PADDLE_API_KEY=

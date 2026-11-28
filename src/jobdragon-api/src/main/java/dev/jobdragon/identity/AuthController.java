@@ -25,7 +25,10 @@ import dev.jobdragon.common.security.SecurityProperties;
 import dev.jobdragon.identity.AuthDtos.ChangeEmailRequest;
 import dev.jobdragon.identity.AuthDtos.ChangePasswordRequest;
 import dev.jobdragon.identity.AuthDtos.CurrentPasswordRequest;
+import dev.jobdragon.identity.AuthDtos.EmailTokenRequest;
+import dev.jobdragon.identity.AuthDtos.ForgotPasswordRequest;
 import dev.jobdragon.identity.AuthDtos.LoginOutcome;
+import dev.jobdragon.identity.AuthDtos.ResetPasswordRequest;
 import dev.jobdragon.identity.AuthDtos.LoginRequest;
 import dev.jobdragon.identity.AuthDtos.TwoFactorChallengeResponse;
 import dev.jobdragon.identity.AuthDtos.TwoFactorLoginRequest;
@@ -54,8 +57,11 @@ class AuthController {
     private final SecurityProperties properties;
     private final CurrentUser currentUser;
 
+    private final dev.jobdragon.email.EmailService emailService;
+
     AuthController(AuthService auth, LoginRateLimiter rateLimiter, RegistrationIpLimiter registrationsPerIp, SecurityProperties properties,
-            CurrentUser currentUser) {
+            CurrentUser currentUser, dev.jobdragon.email.EmailService emailService) {
+        this.emailService = emailService;
         this.auth = auth;
         this.rateLimiter = rateLimiter;
         this.registrationsPerIp = registrationsPerIp;
@@ -104,6 +110,43 @@ class AuthController {
             throw new DomainException(HttpStatus.UNAUTHORIZED, "invalid_session", "Sessão inválida ou expirada");
         }
         return withSession(HttpStatus.OK, auth.refresh(token), !"0".equals(remember));
+    }
+
+    /** Link de confirmação do e-mail (#286). */
+    @PostMapping("/auth/email/confirmar")
+    ResponseEntity<Void> confirmEmail(@Valid @RequestBody EmailTokenRequest body, HttpServletRequest request) {
+        limit("email-confirm", request, "link");
+        auth.confirmEmail(body.token());
+        return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping("/me/email/reenviar")
+    ResponseEntity<Void> resendConfirmation(HttpServletRequest request) {
+        UUID id = currentUser.requireSession();
+        limit("email-resend", request, id.toString());
+        auth.resendConfirmation(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    /** "Esqueci minha senha" por e-mail: sempre 204, exista a conta ou não. */
+    @PostMapping("/auth/senha/esqueci")
+    ResponseEntity<Void> forgotPassword(@Valid @RequestBody ForgotPasswordRequest body, HttpServletRequest request) {
+        limit("forgot", request, body.email());
+        auth.forgotPassword(body.email());
+        return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping("/auth/senha/redefinir")
+    ResponseEntity<Void> resetPassword(@Valid @RequestBody ResetPasswordRequest body, HttpServletRequest request) {
+        limit("reset", request, "link");
+        auth.resetPassword(body.token(), body.newPassword());
+        return ResponseEntity.noContent().build();
+    }
+
+    /** O painel pergunta se este servidor envia e-mail, para mostrar ou não "receber link por e-mail". */
+    @GetMapping("/publico/email")
+    java.util.Map<String, Boolean> emailStatus() {
+        return java.util.Map.of("ativo", emailService.ativo());
     }
 
     /** "Esqueci minha senha": troca a senha com um código de recuperação gerado antes na conta. */

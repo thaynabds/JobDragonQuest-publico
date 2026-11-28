@@ -68,6 +68,10 @@ public class UserAccount extends AssignedIdEntity {
     private Long storageQuotaBytes;
 
     /** Segredo do TOTP cifrado ({@link TotpCipher}). Preenchido e sem {@code totpEnabledAt}: configuração em andamento. */
+    /** E-mail confirmado pelo link enviado (#286). Vazio: ainda não confirmado. */
+    @Column(name = "email_verified_at")
+    private Instant emailVerifiedAt;
+
     @Column(name = "totp_secret", length = 200)
     private String totpSecret;
 
@@ -181,7 +185,19 @@ public class UserAccount extends AssignedIdEntity {
 
     void changeEmail(String newEmail, Instant now) {
         this.email = newEmail;
+        this.emailVerifiedAt = null;
         this.updatedAt = now;
+    }
+
+    public boolean isEmailVerified() {
+        return emailVerifiedAt != null;
+    }
+
+    void markEmailVerified(Instant now) {
+        if (emailVerifiedAt == null) {
+            emailVerifiedAt = now;
+            updatedAt = now;
+        }
     }
 
     void changePassword(String newHash, Instant now) {

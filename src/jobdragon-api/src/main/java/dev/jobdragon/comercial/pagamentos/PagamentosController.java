@@ -44,9 +44,11 @@ class PagamentosController {
     private final UserAccountRepository users;
     private final CurrentUser currentUser;
     private final AuditService audit;
+    private final dev.jobdragon.email.EmailService emailService;
 
     PagamentosController(MercadoPagoService mercadoPago, PaddleService paddle, TermosService termos, PlanosService planos, PagamentosProperties props,
-            UserAccountRepository users, CurrentUser currentUser, AuditService audit) {
+            UserAccountRepository users, CurrentUser currentUser, AuditService audit, dev.jobdragon.email.EmailService emailService) {
+        this.emailService = emailService;
         this.mercadoPago = mercadoPago;
         this.paddle = paddle;
         this.termos = termos;
@@ -161,6 +163,10 @@ class PagamentosController {
     private UUID comprador() {
         UUID userId = currentUser.requireSession();
         termos.exigirAceite(userId);
+        // O e-mail vai para a provedora de pagamento e recebe o recibo: precisa ser da pessoa (#286).
+        if (emailService.ativo() && !users.findById(userId).orElseThrow().isEmailVerified()) {
+            throw DomainException.conflict("email_not_verified", "Confirme seu e-mail antes de pagar. Reenvie o link pelo aviso no topo do painel.");
+        }
         return userId;
     }
 
