@@ -18,7 +18,9 @@ public final class AuthDtos {
             @NotBlank @Size(min = 12, max = 128) String password,
             @NotBlank @Size(max = 120) String displayName,
             @Pattern(regexp = "[a-z]{2,3}(-[A-Z]{2})?") String locale,
-            @Size(max = 64) String timeZone) {
+            @Size(max = 64) String timeZone,
+            // Versão dos Termos e da Política que a pessoa marcou como aceitos no cadastro (versão hospedada).
+            @Size(max = 20) String termsVersion) {
     }
 
     public record LoginRequest(

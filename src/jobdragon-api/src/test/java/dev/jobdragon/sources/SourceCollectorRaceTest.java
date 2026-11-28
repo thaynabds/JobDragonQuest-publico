@@ -64,7 +64,7 @@ class SourceCollectorRaceTest {
 
         ApplicationEventPublisher publisher = mock(ApplicationEventPublisher.class);
         SourceCollector collector = new SourceCollector(sources, runs, List.of(client), new SkillCatalog(), jobs,
-                profiles, new MatchingEngine(), mock(ApplicationService.class), Clock.fixed(now, ZoneOffset.UTC), tx, publisher);
+                profiles, new MatchingEngine(), mock(ApplicationService.class), Clock.fixed(now, ZoneOffset.UTC), tx, publisher, new dev.jobdragon.common.limits.Limites(new org.springframework.beans.factory.support.StaticListableBeanFactory().getBeanProvider(dev.jobdragon.common.limits.UsageLimits.class)));
 
         var run = collector.collect(source.getId(), SourceRun.Trigger.MANUAL);
 

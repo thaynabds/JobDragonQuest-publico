@@ -45,7 +45,22 @@ Provedora sem as variáveis fica desligada: o botão mostra "Em breve" e a API r
 - Comprar e cancelar exigem a sessão do painel: token de integração e IA ligada por MCP não compram.
 - Sem aceite da versão atual dos Termos, não há cobrança. O aceite fica registrado (versão e data) e vai no "baixar meus dados".
 
-## Antes de vender (o que este código ainda não faz)
+## Planos, teste grátis e limites (conferidos no servidor)
 
-- Limites por plano (perfis, currículos por mês) e o teste grátis de 5 dias anunciados na página de apresentação.
+Toda conta nova ganha **5 dias do Elite** (sem cartão), depois de aceitar os Termos e a Política no cadastro. Sem plano ativo, a conta fica **só para consulta**: ler, baixar e apagar os dados, pagar e falar com a equipe continuam liberados; criar e alterar o resto responde 402. A equipe não tem limite.
+
+| | Essencial | Pro | Elite |
+|---|---|---|---|
+| Perfis | 1 | 3 | ilimitados |
+| Vagas com currículo e carta por mês | 30 | ilimitadas | ilimitadas |
+| Busca automática mais frequente | 1 vez por dia | a cada hora | a cada 15 minutos |
+| Entrevista, faixa salarial e ações em lote | não | sim | sim |
+| Envio automático (depois de 10 envios confirmados) | não | não | sim |
+
+Preço por mês no Brasil (1 / 3 / 6 / 12 meses): Essencial R$ 69,90 / 64,90 / 62,90 / 59,90; Pro R$ 119,90 / 107,90 / 101,90 / 95,90; Elite R$ 199,90 / 179,90 / 169,90 / 159,90. Um teste confere que o checkout e a página de vendas usam os mesmos valores.
+
+Os limites ficam em `comercial/planos/LimitesPlano.java`. Mudou lá, mude a página de vendas: ela não pode prometer diferente.
+
+## Antes de vender
+
 - Revisão jurídica dos Termos e da Política (o texto é um rascunho bem fundamentado, não um parecer).

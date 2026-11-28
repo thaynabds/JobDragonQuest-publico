@@ -89,10 +89,13 @@ public class AuthService {
             throw DomainException.conflict("email_taken", "Já existe uma conta com este e-mail");
         }
         Instant now = clock.instant();
-        UserAccount user = users.save(new UserAccount(email, passwordEncoder.encode(request.password()),
+        // saveAndFlush: quem escuta o cadastro grava por SQL direto (aceite dos Termos) e precisa da conta já no banco.
+        UserAccount user = users.saveAndFlush(new UserAccount(email, passwordEncoder.encode(request.password()),
                 request.displayName().strip(), request.locale() == null ? "pt-BR" : request.locale(),
                 validTimeZone(request.timeZone()), now));
         audit.record(user.getId(), "user.registered", "user", user.getId(), null);
+        // Na mesma transação: quem escuta (aceite dos Termos, teste grátis) pode recusar e desfazer o cadastro.
+        events.publishEvent(new UserRegistered(user.getId(), request.termsVersion()));
         return openSession(user, UUID.randomUUID(), now);
     }
 
@@ -226,6 +229,10 @@ public class AuthService {
         users.flush();
         // A auditoria não guarda nome nem e-mail: fica só o código da conta, que não identifica mais ninguém.
         audit.record(id, "privacy.account_purged", "user", id, null);
+    }
+
+    /** Publicado na transação do cadastro, com a versão dos Termos que a pessoa marcou (pode ser nula). */
+    public record UserRegistered(UUID userId, String termsVersion) {
     }
 
     /** Publicado quando a pessoa volta dentro do prazo e a exclusão é cancelada. */

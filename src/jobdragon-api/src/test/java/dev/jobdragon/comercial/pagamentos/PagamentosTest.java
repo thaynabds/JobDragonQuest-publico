@@ -106,11 +106,11 @@ class PagamentosTest extends ComercialTestSupport {
 
         String ref = "jd:" + pessoa.id() + ":PRO:12";
         when(http.get(eq("https://api.mercadopago.com/v1/payments/111"), anyString()))
-                .thenReturn(json("{\"status\":\"approved\",\"currency_id\":\"BRL\",\"transaction_amount\":1199.00,\"external_reference\":\"" + ref + "\"}"));
+                .thenReturn(json("{\"status\":\"approved\",\"currency_id\":\"BRL\",\"transaction_amount\":1150.80,\"external_reference\":\"" + ref + "\"}"));
         long agora = Instant.now().getEpochSecond();
         avisoMp("payment", "111", "segredo-errado", agora).andExpect(status().isUnauthorized());
         avisoMp("payment", "111", MP_SEGREDO, agora - 3600).andExpect(status().isUnauthorized());
-        assertThat(planos.atual(pessoa.id())).isEmpty();
+        assertThat(planos.atual(pessoa.id()).orElseThrow().origem()).as("ainda no teste grátis").isEqualTo(Origem.TESTE);
 
         avisoMp("payment", "111", MP_SEGREDO, agora).andExpect(status().isOk());
         avisoMp("payment", "111", MP_SEGREDO, agora).andExpect(status().isOk());
@@ -124,7 +124,7 @@ class PagamentosTest extends ComercialTestSupport {
         when(http.get(eq("https://api.mercadopago.com/v1/payments/222"), anyString()))
                 .thenReturn(json("{\"status\":\"approved\",\"currency_id\":\"BRL\",\"transaction_amount\":1.00,\"external_reference\":\"jd:" + outra.id() + ":ELITE:12\"}"));
         avisoMp("payment", "222", MP_SEGREDO, agora).andExpect(status().isOk());
-        assertThat(planos.atual(outra.id())).as("valor menor que o preço do plano não libera nada").isEmpty();
+        assertThat(planos.atual(outra.id()).orElseThrow().origem()).as("valor menor que o preço do plano não libera nada").isEqualTo(Origem.TESTE);
     }
 
     @Test

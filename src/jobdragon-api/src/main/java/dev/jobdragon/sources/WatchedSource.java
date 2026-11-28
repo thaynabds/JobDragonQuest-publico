@@ -163,6 +163,12 @@ public class WatchedSource extends AssignedIdEntity {
         updatedAt = now;
     }
 
+    /** Pula a próxima busca automática (ex.: conta sem plano). */
+    void adiar(java.time.Duration espera, Instant now) {
+        this.nextRunAt = now.plus(espera);
+        this.updatedAt = now;
+    }
+
     void changeFrequency(int minutes, Instant now) {
         this.frequencyMinutes = minutes;
         if (enabled && consecutiveFailures == 0) {

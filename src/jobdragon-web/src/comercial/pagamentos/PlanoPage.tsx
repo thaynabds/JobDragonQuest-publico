@@ -10,7 +10,8 @@ import { linkMercadoPago, transacaoValida } from "./paddle";
 interface Opcoes {
   brasil: boolean;
   exterior: boolean;
-  precosBrasil: Record<PlanoId, number>;
+  /** Preço por mês em reais, por plano e por período (1, 3, 6 ou 12 meses), igual à página de vendas. */
+  precosBrasil: Record<PlanoId, Record<string, number>>;
   versaoTermos: string;
   termosAceitos: boolean;
   recorrente: boolean;
@@ -30,6 +31,12 @@ const PLANOS: { id: PlanoId; nome: string }[] = [
 ];
 
 const reais = (valor: number) => valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const PERIODOS: { meses: number; nome: string }[] = [
+  { meses: 1, nome: "1 mês" },
+  { meses: 3, nome: "3 meses" },
+  { meses: 6, nome: "6 meses" },
+  { meses: 12, nome: "12 meses" },
+];
 
 export function PlanoPage() {
   const [opcoes, setOpcoes] = useState<Opcoes | null>(null);
@@ -95,7 +102,7 @@ export function PlanoPage() {
   }
 
   if (!opcoes) return <p className="muted">Carregando…</p>;
-  const preco = opcoes.precosBrasil[plano];
+  const porMes = (id: PlanoId, meses: number): number => opcoes.precosBrasil[id]?.[String(meses)] ?? 0;
   return (
     <div className="page">
       <h1>Plano e pagamento</h1>
@@ -110,6 +117,7 @@ export function PlanoPage() {
             <strong>{PLANOS.find((p) => p.id === meu.plano)?.nome}</strong>
             {meu.fim ? ` até ${new Date(meu.fim).toLocaleDateString()}` : ""}
             {meu.origem === "CORTESIA" ? " (Cortesia)" : ""}
+            {meu.origem === "TESTE" ? " (teste grátis: escolha um plano para continuar depois)" : ""}
           </p>
         ) : (
           <p className="muted">Nenhum plano ativo.</p>
@@ -127,7 +135,7 @@ export function PlanoPage() {
           {PLANOS.map((p) => (
             <label key={p.id} className="chip">
               <input type="radio" name="plano" value={p.id} checked={plano === p.id} onChange={() => setPlano(p.id)} />
-              {p.nome} · {reais(opcoes.precosBrasil[p.id])}/mês
+              {p.nome} · a partir de {reais(porMes(p.id, 12))}/mês
             </label>
           ))}
         </div>
@@ -155,17 +163,20 @@ export function PlanoPage() {
       <section className="card">
         <h2>Pagar no Brasil</h2>
         {opcoes.brasil ? (
-          <div className="row">
-            <button type="button" disabled={ocupado} onClick={() => mercadoPago("periodo", 1)}>
-              1 mês com Pix, boleto ou cartão · {reais(preco)}
-            </button>
-            <button type="button" disabled={ocupado} onClick={() => mercadoPago("periodo", 12)}>
-              12 meses (pague 10) · {reais(preco * 10)}
-            </button>
-            <button type="button" className="secondary" disabled={ocupado} onClick={() => mercadoPago("assinatura")}>
-              Assinar no cartão (renova todo mês)
-            </button>
-          </div>
+          <>
+            <div className="row">
+              {PERIODOS.map((per) => (
+                <button key={per.meses} type="button" disabled={ocupado} onClick={() => mercadoPago("periodo", per.meses)}>
+                  {per.nome} · {reais(porMes(plano, per.meses))}/mês
+                  {per.meses > 1 ? ` (total ${reais(porMes(plano, per.meses) * per.meses)})` : ""}
+                </button>
+              ))}
+              <button type="button" className="secondary" disabled={ocupado} onClick={() => mercadoPago("assinatura")}>
+                Assinar no cartão (renova todo mês) · {reais(porMes(plano, 1))}/mês
+              </button>
+            </div>
+            <p className="small muted">Pix e boleto para 1, 3, 6 ou 12 meses (não renova sozinho). Cartão em qualquer opção.</p>
+          </>
         ) : (
           <p className="muted">Em breve.</p>
         )}

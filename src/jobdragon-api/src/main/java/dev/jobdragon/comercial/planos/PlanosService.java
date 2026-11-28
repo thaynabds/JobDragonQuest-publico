@@ -74,6 +74,22 @@ public class PlanosService {
         return new PlanoAtual(plano, Origem.PAGA, novoFim);
     }
 
+    /** Plano do teste grátis: tudo liberado, para a pessoa conhecer o produto inteiro antes de escolher. */
+    public static final Plano PLANO_DO_TESTE = Plano.ELITE;
+    public static final java.time.Duration DURACAO_DO_TESTE = java.time.Duration.ofDays(5);
+
+    /** Começa o teste grátis de uma conta nova. Conta que já teve qualquer plano não ganha outro teste. */
+    @Transactional
+    public void iniciarTeste(UUID userId) {
+        if (assinaturas.findByUserId(userId).isPresent()) {
+            return;
+        }
+        Instant agora = clock.instant();
+        Assinatura assinatura = new Assinatura(userId, agora);
+        assinatura.teste(PLANO_DO_TESTE, agora.plus(DURACAO_DO_TESTE), agora);
+        assinaturas.save(assinatura);
+    }
+
     /** Assinatura recorrente da pessoa na provedora, se houver (para cancelar). */
     @Transactional(readOnly = true)
     public Optional<Assinatura> recorrente(UUID userId) {

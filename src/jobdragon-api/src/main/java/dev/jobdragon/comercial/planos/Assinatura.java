@@ -82,6 +82,17 @@ public class Assinatura extends AssignedIdEntity {
         this.atualizadaEm = agora;
     }
 
+    /** Teste grátis: o plano completo por alguns dias, uma vez por conta. */
+    void teste(Plano plano, Instant fim, Instant agora) {
+        this.plano = plano;
+        this.origem = Origem.TESTE;
+        this.inicio = agora;
+        this.fim = fim;
+        this.provedor = null;
+        this.assinaturaExterna = null;
+        this.atualizadaEm = agora;
+    }
+
     /** Plano pago valendo até {@code fim}. Troca de plano ou de provedora começa um período novo. */
     void paga(Plano plano, Provedor provedor, String assinaturaExterna, Instant fim, Instant agora) {
         if (this.origem != Origem.PAGA || this.plano != plano || this.provedor != provedor) {

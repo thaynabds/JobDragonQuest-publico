@@ -1,5 +1,6 @@
 package dev.jobdragon.applications;
 
+import dev.jobdragon.common.limits.Limites;
 import java.net.URI;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -49,7 +50,10 @@ class ApplicationController {
     private final ApplicationService applications;
     private final CurrentUser currentUser;
 
-    ApplicationController(ApplicationService applications, CurrentUser currentUser) {
+    private final Limites limites;
+
+    ApplicationController(ApplicationService applications, CurrentUser currentUser, Limites limites) {
+        this.limites = limites;
         this.applications = applications;
         this.currentUser = currentUser;
     }
@@ -133,6 +137,7 @@ class ApplicationController {
     @PostMapping("/batch/transitions")
     BatchTransitionResult batchTransition(@Valid @RequestBody BatchTransitionRequest request) {
         UUID userId = currentUser.id();
+        limites.get().recurso(userId, dev.jobdragon.common.limits.UsageLimits.Recurso.ACOES_EM_LOTE);
         int updated = 0;
         List<BatchFailure> failed = new ArrayList<>();
         for (UUID applicationId : new LinkedHashSet<>(request.ids())) {

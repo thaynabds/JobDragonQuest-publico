@@ -1,7 +1,6 @@
 package dev.jobdragon.comercial.pagamentos;
 
 import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
@@ -43,7 +42,7 @@ public class MercadoPagoService {
     private static final String API = "https://api.mercadopago.com";
     /** Folga depois da data de cobrança, para um atraso de um dia do cartão não cortar o acesso. */
     static final Duration FOLGA = Duration.ofDays(3);
-    private static final Pattern REFERENCIA = Pattern.compile("jd:([0-9a-f-]{36}):(ESSENCIAL|PRO|ELITE):(1|12|R)");
+    private static final Pattern REFERENCIA = Pattern.compile("jd:([0-9a-f-]{36}):(ESSENCIAL|PRO|ELITE):(1|3|6|12|R)");
 
     private final PagamentosProperties props;
     private final ProvedoraHttp http;
@@ -65,20 +64,19 @@ public class MercadoPagoService {
         return props.mercadoPago().ativo() && !props.urlPublica().isEmpty();
     }
 
-    /** Preço do período: 12 meses custam 10. */
+    /** Total do período, com o preço por mês da página de vendas. */
     BigDecimal preco(Plano plano, int meses) {
-        BigDecimal mensal = props.mercadoPago().precos().get(plano);
-        return (meses == 12 ? mensal.multiply(BigDecimal.TEN) : mensal).setScale(2, RoundingMode.HALF_UP);
+        return PrecosBrasil.total(plano, meses);
     }
 
     /** Link do Checkout Pro para pagar 1 ou 12 meses com Pix, boleto ou cartão. */
     String pagarPeriodo(UUID userId, String email, Plano plano, int meses) {
         exigirAtivo();
-        if (meses != 1 && meses != 12) {
-            throw DomainException.badRequest("invalid_period", "Escolha 1 ou 12 meses");
+        if (!PrecosBrasil.PERIODOS.contains(meses)) {
+            throw DomainException.badRequest("invalid_period", "Escolha 1, 3, 6 ou 12 meses");
         }
         Map<String, Object> item = new LinkedHashMap<>();
-        item.put("title", "Job Dragon " + nome(plano) + (meses == 12 ? " - 12 meses" : " - 1 mês"));
+        item.put("title", "Job Dragon " + nome(plano) + (meses == 1 ? " - 1 mês" : " - " + meses + " meses"));
         item.put("quantity", 1);
         item.put("currency_id", "BRL");
         item.put("unit_price", preco(plano, meses));

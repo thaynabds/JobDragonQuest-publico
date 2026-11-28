@@ -5,6 +5,9 @@ spring:
     password: ""
 
 jobdragon:
+  # Os testes antigos cadastram sem o aceite dos Termos; TermosCadastroTest liga a exigência.
+  termos:
+    exigir-no-cadastro: false
   # Os testes criam centenas de contas do mesmo IP; o limite real (5 por hora) tem teste próprio.
   registration:
     per-ip-per-hour: 100000

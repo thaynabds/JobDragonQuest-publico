@@ -1,5 +1,7 @@
 package dev.jobdragon.career;
 
+import dev.jobdragon.common.limits.Limites;
+import dev.jobdragon.common.limits.UsageLimits.Recurso;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
@@ -76,7 +78,10 @@ public class CareerService {
     private final JobService jobs;
     private final TranslationService translator;
 
-    CareerService(ProfileService profiles, JobService jobs, TranslationService translator) {
+    private final Limites limites;
+
+    CareerService(ProfileService profiles, JobService jobs, TranslationService translator, Limites limites) {
+        this.limites = limites;
         this.profiles = profiles;
         this.jobs = jobs;
         this.translator = translator;
@@ -85,6 +90,9 @@ public class CareerService {
     public Resume resume(UUID userId, UUID profileId, UUID jobId) {
         ProfileResponse p = profiles.get(userId, profileId);
         JobResponse job = jobId == null ? null : jobs.get(userId, jobId);
+        if (job != null) {
+            limites.get().curriculoParaVaga(userId, jobId);
+        }
         Set<String> wanted = job == null ? Set.of() : job.requirements().stream().map(RequirementDto::skill)
                 .filter(java.util.Objects::nonNull).map(SkillNormalizer::normalize).collect(Collectors.toSet());
 
@@ -244,6 +252,9 @@ public class CareerService {
     public CoverLetter coverLetter(UUID userId, UUID profileId, UUID jobId) {
         ProfileResponse p = profiles.get(userId, profileId);
         JobResponse job = jobId == null ? null : jobs.get(userId, jobId);
+        if (job != null) {
+            limites.get().curriculoParaVaga(userId, jobId);
+        }
         String company = job == null ? null : job.company();
         String title = job == null ? null : job.title();
         List<String> missing = new ArrayList<>();
@@ -298,6 +309,7 @@ public class CareerService {
     }
 
     public List<InterviewQuestion> interview(UUID userId, UUID jobId, UUID profileId) {
+        limites.get().recurso(userId, Recurso.PREPARAR_ENTREVISTA);
         JobResponse job = jobs.get(userId, jobId);
         ProfileResponse p = profiles.get(userId, profileId);
         Map<String, SkillView> skills = p.skills().stream()
@@ -343,6 +355,7 @@ public class CareerService {
 
     /** Faixa salarial das vagas coletadas da conta com cargo parecido, por moeda e período. */
     public List<SalaryStats> salary(UUID userId, String title) {
+        limites.get().recurso(userId, Recurso.FAIXA_SALARIAL);
         Map<String, List<BigDecimal>> groups = new LinkedHashMap<>();
         for (JobSnapshot job : jobs.recentSnapshots(userId, MARKET_POOL)) {
             JobSnapshot.Salary s = job.salary();

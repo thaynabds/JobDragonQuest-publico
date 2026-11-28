@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useState, type ComponentType, type FormEvent } from "react";
 
 import { ApiError } from "../api/client";
 import { api } from "../api/endpoints";
@@ -7,6 +7,13 @@ import { LanguageSelect } from "../components/LanguageSelect";
 import { Button, Field, Notice } from "../components/ui";
 import { PasswordInput } from "../components/PasswordInput";
 import { useI18n } from "../i18n/I18nContext";
+
+// Versão hospedada: o cadastro pede o aceite dos Termos e da Política (#275). O componente fica em ./comercial, fora
+// do espelho público; sem a pasta, o glob volta vazio e o cadastro segue como antes.
+const aceites = import.meta.glob<{ AceiteCadastro: ComponentType<{ onChange: (versao: string | null) => void }> }>("../comercial/legal/AceiteCadastro.tsx", {
+  eager: true,
+});
+const AceiteCadastro = Object.values(aceites)[0]?.AceiteCadastro;
 
 export function LoginPage() {
   const { t, locale, errorMessage } = useI18n();
@@ -26,6 +33,7 @@ export function LoginPage() {
   // Segunda etapa do login quando a conta tem 2FA (#285): o desafio vale 5 minutos e só vira sessão com o código.
   const [desafio, setDesafio] = useState<string | null>(null);
   const [codigo2fa, setCodigo2fa] = useState("");
+  const [termos, setTermos] = useState<string | null>(null);
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
@@ -47,7 +55,7 @@ export function LoginPage() {
           setPassword("");
         }
       } else {
-        await register(displayName.trim(), email.trim(), password, locale);
+        await register(displayName.trim(), email.trim(), password, locale, termos ?? undefined);
       }
     } catch (err) {
       if (err instanceof ApiError && err.code === "invalid_challenge") {
@@ -131,7 +139,8 @@ export function LoginPage() {
             <input type="checkbox" checked={remember} onChange={(event) => setRemember(event.target.checked)} /> {t("auth.remember")}
           </label>
         )}
-        <Button type="submit" variant="primary" disabled={busy}>
+        {mode === "register" && AceiteCadastro && <AceiteCadastro onChange={setTermos} />}
+        <Button type="submit" variant="primary" disabled={busy || (mode === "register" && !!AceiteCadastro && !termos)}>
           {mode === "recover" ? t("auth.recoverSubmit") : mode === "login" ? t("auth.login") : t("auth.register")}
         </Button>
         {mode === "login" && (

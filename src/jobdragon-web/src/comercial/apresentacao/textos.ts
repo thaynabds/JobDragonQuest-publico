@@ -67,7 +67,7 @@ const ptBR = {
       itens: [
         "1 perfil profissional",
         "Vagas buscadas 1 vez por dia",
-        "30 currículos e cartas por vaga por mês",
+        "Currículos e cartas para 30 vagas por mês",
         "Quadro de candidaturas e lembretes",
         "Extensão que salva e preenche vagas",
       ],
@@ -81,7 +81,6 @@ const ptBR = {
         "Vagas buscadas a cada hora",
         "Currículos e cartas ilimitados",
         "Envio com um clique e ações em lote",
-        "Salvar no Google Drive",
         "Preparação de entrevista e de salário",
         "Avisos na hora",
       ],
@@ -92,18 +91,16 @@ const ptBR = {
       itens: [
         "Tudo do Pro",
         "Perfis ilimitados",
-        "Vagas buscadas a cada 15 minutos, primeiro da fila",
+        "Vagas buscadas a cada 15 minutos",
         "Envio automático depois de 10 envios confirmados",
-        "Relatório semanal do que está funcionando",
         "Suporte em até 1 dia útil",
-        "Novidades antes de todo mundo",
       ],
     },
   },
   escolher: "Começar com o {plano}",
   duvidasTitulo: "Dúvidas frequentes",
   duvidas: [
-    { p: "Preciso pagar para testar?", r: "Não. São 5 dias com tudo do Pro, sem cartão. No fim, você escolhe um plano ou a conta fica parada, sem cobrança." },
+    { p: "Preciso pagar para testar?", r: "Não. São 5 dias com tudo liberado (plano Elite), sem cartão. No fim, você escolhe um plano ou a conta fica só para consulta, sem cobrança." },
     {
       p: "Preciso ter ChatGPT ou Claude?",
       r: "Para o sistema escrever currículos e cartas, sim, e os planos gratuitos dessas IAs já servem para começar. Buscar, organizar e acompanhar vagas funciona sem IA.",
@@ -197,7 +194,7 @@ const en: Textos = {
       itens: [
         "1 professional profile",
         "Jobs searched once a day",
-        "30 tailored résumés and letters per month",
+        "Résumés and letters for 30 jobs per month",
         "Applications board and reminders",
         "Extension that saves and fills in jobs",
       ],
@@ -211,7 +208,6 @@ const en: Textos = {
         "Jobs searched every hour",
         "Unlimited résumés and letters",
         "One-click sending and bulk actions",
-        "Save to Google Drive",
         "Interview and salary preparation",
         "Instant alerts",
       ],
@@ -222,11 +218,9 @@ const en: Textos = {
       itens: [
         "Everything in Pro",
         "Unlimited profiles",
-        "Jobs searched every 15 minutes, first in line",
+        "Jobs searched every 15 minutes",
         "Automatic sending after 10 confirmed sends",
-        "Weekly report on what is working",
         "Support within 1 business day",
-        "Early access to new features",
       ],
     },
   },
@@ -235,7 +229,7 @@ const en: Textos = {
   duvidas: [
     {
       p: "Do I need to pay to try it?",
-      r: "No. You get 5 days with everything in Pro, no card. At the end, you choose a plan or the account pauses, with no charge.",
+      r: "No. You get 5 days with everything unlocked (Elite plan), no card. At the end, you choose a plan or the account becomes read-only, with no charge.",
     },
     {
       p: "Do I need ChatGPT or Claude?",
@@ -328,7 +322,7 @@ const es: Textos = {
       itens: [
         "1 perfil profesional",
         "Vacantes buscadas 1 vez al día",
-        "30 currículums y cartas por vacante al mes",
+        "Currículums y cartas para 30 vacantes al mes",
         "Tablero de postulaciones y recordatorios",
         "Extensión que guarda y llena vacantes",
       ],
@@ -342,7 +336,6 @@ const es: Textos = {
         "Vacantes buscadas cada hora",
         "Currículums y cartas ilimitados",
         "Envío con un clic y acciones en lote",
-        "Guardar en Google Drive",
         "Preparación de entrevista y salario",
         "Avisos al instante",
       ],
@@ -353,11 +346,9 @@ const es: Textos = {
       itens: [
         "Todo lo del Pro",
         "Perfiles ilimitados",
-        "Vacantes buscadas cada 15 minutos, primero en la fila",
+        "Vacantes buscadas cada 15 minutos",
         "Envío automático tras 10 envíos confirmados",
-        "Informe semanal de lo que funciona",
         "Soporte en 1 día hábil",
-        "Novedades antes que nadie",
       ],
     },
   },
@@ -366,7 +357,7 @@ const es: Textos = {
   duvidas: [
     {
       p: "¿Tengo que pagar para probar?",
-      r: "No. Son 5 días con todo lo del Pro, sin tarjeta. Al final eliges un plan o la cuenta queda en pausa, sin cobro.",
+      r: "No. Son 5 días con todo desbloqueado (plan Elite), sin tarjeta. Al final eliges un plan o la cuenta queda solo para consulta, sin cobro.",
     },
     {
       p: "¿Necesito ChatGPT o Claude?",

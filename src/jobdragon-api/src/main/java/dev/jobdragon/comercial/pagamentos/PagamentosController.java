@@ -57,7 +57,7 @@ class PagamentosController {
         this.audit = audit;
     }
 
-    record Opcoes(boolean brasil, boolean exterior, Map<Plano, BigDecimal> precosBrasil, String versaoTermos, boolean termosAceitos,
+    record Opcoes(boolean brasil, boolean exterior, Map<Plano, Map<Integer, BigDecimal>> precosBrasil, String versaoTermos, boolean termosAceitos,
             boolean recorrente, String provedor) {
     }
 
@@ -83,7 +83,7 @@ class PagamentosController {
     Opcoes opcoes() {
         UUID userId = currentUser.id();
         var recorrente = planos.recorrente(userId);
-        return new Opcoes(mercadoPago.ativo(), paddle.ativo(), props.mercadoPago().precos(), termos.versaoAtual(), termos.aceitou(userId),
+        return new Opcoes(mercadoPago.ativo(), paddle.ativo(), PrecosBrasil.POR_MES, termos.versaoAtual(), termos.aceitou(userId),
                 recorrente.isPresent(), recorrente.map(Assinatura::getProvedor).map(Enum::name).orElse(null));
     }
 

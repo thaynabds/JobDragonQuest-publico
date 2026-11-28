@@ -1151,4 +1151,8 @@ export const en: Messages = {
   "error.two_factor_required_for_team": "Team accounts cannot turn off two-step verification.",
   "error.two_factor_already_enabled": "Two-step verification is already on.",
   "error.two_factor_not_started": "Start the setup again.",
+  "error.plan_required": "Your free trial or plan has ended. Choose a plan in Plan and payment to continue; your data is still here.",
+  "error.plan_limit": "This goes beyond your plan's limit. See the plans in Plan and payment.",
+  "error.terms_required": "To create your account, check that you have read and accept the Terms of Use and the Privacy Policy.",
+  "error.terms_outdated": "The Terms have changed. Reload the page and accept the current version.",
 };

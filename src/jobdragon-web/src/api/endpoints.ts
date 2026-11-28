@@ -72,7 +72,7 @@ export function query(params: Record<string, string | number | boolean | null | 
 }
 
 export const api = {
-  register: (body: { email: string; password: string; displayName: string; locale: string; timeZone: string }) =>
+  register: (body: { email: string; password: string; displayName: string; locale: string; timeZone: string; termsVersion?: string }) =>
     request<TokenResponse>("/api/v1/auth/register", {
       method: "POST",
       body,
