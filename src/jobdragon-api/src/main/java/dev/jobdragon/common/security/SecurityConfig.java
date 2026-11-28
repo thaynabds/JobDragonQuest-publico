@@ -82,6 +82,9 @@ public class SecurityConfig {
                                 "/api/v1/auth/register", "/api/v1/auth/login",
                                 "/api/v1/auth/refresh", "/api/v1/auth/logout", "/api/v1/auth/recover").permitAll()
                         .requestMatchers("/actuator/health", "/actuator/health/**").permitAll()
+                        // Páginas e avisos públicos (ex.: dados legais, avisos assinados das provedoras de pagamento).
+                        // Cada rota aqui confere o que precisa por conta própria; sem login, nunca devolve dado de conta.
+                        .requestMatchers("/api/v1/publico/**").permitAll()
                         .requestMatchers("/actuator/**").hasAnyRole("ADMIN", "OWNER")
                         .requestMatchers("/api/v1/**").authenticated()
                         .anyRequest().denyAll())

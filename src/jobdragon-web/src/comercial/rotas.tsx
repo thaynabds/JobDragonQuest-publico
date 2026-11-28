@@ -7,8 +7,12 @@ import { AdminChamadoPage, AdminChamadosPage } from "./admin/AdminChamadosPage";
 import { AdminContaPage } from "./admin/AdminContaPage";
 import { AdminContasPage } from "./admin/AdminContasPage";
 import { EquipeChamadoPage, EquipePage } from "./equipe/EquipePage";
+import { PlanoPage } from "./pagamentos/PlanoPage";
+import { rotasPublicas } from "./rotasPublicas";
 
 export const rotasComerciais: { path: string; element: ReactElement }[] = [
+  { path: "plano", element: <PlanoPage /> },
+  ...rotasPublicas,
   { path: "equipe", element: <EquipePage /> },
   { path: "equipe/:id", element: <EquipeChamadoPage /> },
   { path: "admin", element: <AdminContasPage /> },

@@ -7,8 +7,12 @@ import { defineConfig, type Plugin } from "vite";
 import { AI_HOSTS } from "./src/assistant/hosts";
 
 // CSP só no build de produção: o modo de desenvolvimento do Vite injeta um script inline (React Refresh).
+// Checkout internacional da versão hospedada: o Paddle.js vem do CDN oficial e abre o pagamento num frame do Paddle.
+// Sem a pasta comercial o painel nunca carrega esses endereços; a liberação na CSP é inofensiva.
+const PADDLE = { script: "https://cdn.paddle.com", frame: "https://buy.paddle.com https://sandbox-buy.paddle.com", connect: "https://*.paddle.com" };
 const CSP =
-  "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' https://cdn.jsdelivr.net; connect-src 'self' " + AI_HOSTS + "; " +
+  "default-src 'self'; script-src 'self' " + PADDLE.script + "; style-src 'self' 'unsafe-inline' " + PADDLE.script + "; img-src 'self' data:; " +
+  "font-src 'self' https://cdn.jsdelivr.net; connect-src 'self' " + AI_HOSTS + " " + PADDLE.connect + "; frame-src " + PADDLE.frame + "; " +
   "base-uri 'self'; form-action 'self'; object-src 'none'";
 // frame-ancestors não vale em <meta>: o navegador ignora. A proteção contra frames fica para o proxy de produção.
 const contentSecurityPolicy: Plugin = {

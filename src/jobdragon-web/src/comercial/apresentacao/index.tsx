@@ -2,6 +2,7 @@
 // Explica o produto com prints reais (dados fictícios), mostra os planos e leva ao teste grátis.
 // Sem estilo inline (a CSP de produção não permite) e sem depoimento ou número de resultado inventado.
 import { useState } from "react";
+import { Link } from "react-router";
 
 import { LanguageSelect } from "../../components/LanguageSelect";
 import { useI18n } from "../../i18n/I18nContext";
@@ -187,7 +188,9 @@ export function Apresentacao() {
         <span>
           © {new Date().getFullYear()} {t("app.name")}
         </span>
-        <span>{x.rodape}</span>
+        <span>
+          <Link to="/termos">{x.rodapeTermos}</Link> · <Link to="/privacidade">{x.rodapePrivacidade}</Link>
+        </span>
       </footer>
     </div>
   );

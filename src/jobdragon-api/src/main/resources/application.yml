@@ -79,6 +79,28 @@ jobdragon:
   # Dias para a pessoa desistir de apagar a conta antes de tudo ser apagado de vez (#265).
   privacy:
     deletion-grace: ${JOBDRAGON_DELETION_GRACE:P7D}
+  # Cobrança da versão hospedada (código em comercial/). Sem chave, a provedora fica desligada. Segredos só no servidor.
+  pagamentos:
+    url-publica: ${JOBDRAGON_URL_PUBLICA:}
+    mercado-pago:
+      access-token: ${JOBDRAGON_MP_ACCESS_TOKEN:}
+      webhook-secret: ${JOBDRAGON_MP_WEBHOOK_SECRET:}
+    paddle:
+      api-key: ${JOBDRAGON_PADDLE_API_KEY:}
+      webhook-secret: ${JOBDRAGON_PADDLE_WEBHOOK_SECRET:}
+      client-token: ${JOBDRAGON_PADDLE_CLIENT_TOKEN:}
+      ambiente: ${JOBDRAGON_PADDLE_AMBIENTE:sandbox}
+      precos:
+        ESSENCIAL: ${JOBDRAGON_PADDLE_PRECO_ESSENCIAL:}
+        PRO: ${JOBDRAGON_PADDLE_PRECO_PRO:}
+        ELITE: ${JOBDRAGON_PADDLE_PRECO_ELITE:}
+    # Quem responde pelo serviço nos Termos e na Política (preenchido no servidor, nunca no código).
+    legal:
+      nome: ${JOBDRAGON_LEGAL_NOME:}
+      documento: ${JOBDRAGON_LEGAL_DOCUMENTO:}
+      email: ${JOBDRAGON_LEGAL_EMAIL:}
+      cidade: ${JOBDRAGON_LEGAL_CIDADE:}
+      versao: ${JOBDRAGON_TERMOS_VERSAO:2026-11-26}
   registration:
     # Num servidor público, só estes e-mails podem criar conta (separados por vírgula). Vazio: qualquer um (uso local).
     allowed-emails: ${JOBDRAGON_ALLOWED_EMAILS:}

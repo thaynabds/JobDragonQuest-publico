@@ -32,6 +32,9 @@ const Apresentacao = Object.values(apresentacoes)[0]?.Apresentacao;
 // Telas da versão hospedada que exigem login (painel de ADM, Falar com a equipe), também fora do espelho público.
 const extras = import.meta.glob<{ rotasComerciais: { path: string; element: ReactElement }[] }>("./comercial/rotas.tsx", { eager: true });
 const rotasComerciais = Object.values(extras)[0]?.rotasComerciais ?? [];
+// Termos, Privacidade e checkout, abertos sem login (também fora do espelho público).
+const publicas = import.meta.glob<{ rotasPublicas: { path: string; element: ReactElement }[] }>("./comercial/rotasPublicas.tsx", { eager: true });
+const rotasPublicas = Object.values(publicas)[0]?.rotasPublicas ?? [];
 
 function Routed() {
   const { user, ready } = useAuth();
@@ -42,6 +45,9 @@ function Routed() {
     return (
       <Routes>
         <Route path="entrar" element={<LoginPage />} />
+        {rotasPublicas.map((rota) => (
+          <Route key={rota.path} path={rota.path} element={rota.element} />
+        ))}
         <Route path="*" element={Apresentacao ? <Apresentacao /> : <LoginPage />} />
       </Routes>
     );

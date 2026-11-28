@@ -18,7 +18,8 @@ class ComercialExportContributor implements ExportContributor {
 
     @Override
     public void contribute(UUID u, ExportWriter out) {
-        out.table("plano", "select plano, origem, inicio, fim, criada_em, atualizada_em from assinatura where user_id = ?", u);
+        out.table("plano", "select plano, origem, provedor, inicio, fim, criada_em, atualizada_em from assinatura where user_id = ?", u);
+        out.table("aceite_dos_termos", "select versao, aceito_em from aceite_termos where user_id = ?", u);
         out.table("conversas_com_a_equipe", "select id, assunto, titulo, situacao, criado_em, atualizado_em from chamado where user_id = ?", u);
         out.table("conversas_mensagens", "select m.chamado_id, m.da_equipe, m.texto, m.criada_em from chamado_mensagem m "
                 + "join chamado c on c.id = m.chamado_id where c.user_id = ? order by m.criada_em", u);
