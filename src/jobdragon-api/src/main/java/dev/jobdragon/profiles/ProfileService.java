@@ -1,5 +1,6 @@
 package dev.jobdragon.profiles;
 
+import dev.jobdragon.common.limits.Limites;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.Clock;
@@ -41,7 +42,10 @@ public class ProfileService {
     private final AuditService audit;
     private final Clock clock;
 
-    ProfileService(ProfileRepository repository, AuditService audit, Clock clock) {
+    private final Limites limites;
+
+    ProfileService(ProfileRepository repository, AuditService audit, Clock clock, Limites limites) {
+        this.limites = limites;
         this.repository = repository;
         this.audit = audit;
         this.clock = clock;
@@ -79,7 +83,9 @@ public class ProfileService {
 
     @Transactional
     public ProfileResponse create(UUID userId, ProfileRequest request) {
-        if (repository.countByUserId(userId) >= MAX_PROFILES_PER_USER) {
+        long atuais = repository.countByUserId(userId);
+        limites.get().perfilNovo(userId, atuais);
+        if (atuais >= MAX_PROFILES_PER_USER) {
             throw DomainException.badRequest("profile_limit", "Limite de " + MAX_PROFILES_PER_USER + " perfis atingido");
         }
         String name = request.name().strip();

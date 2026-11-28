@@ -1,5 +1,6 @@
 package dev.jobdragon.sources;
 
+import dev.jobdragon.common.limits.Limites;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
@@ -52,13 +53,21 @@ public class SourceService {
     private final AuditService audit;
     private final Clock clock;
 
+    private final Limites limites;
+
     SourceService(WatchedSourceRepository sources, SourceRunRepository runs, ProfileService profiles, AuditService audit,
-            Clock clock) {
+            Clock clock, Limites limites) {
+        this.limites = limites;
         this.sources = sources;
         this.runs = runs;
         this.profiles = profiles;
         this.audit = audit;
         this.clock = clock;
+    }
+
+    /** O plano define a busca mais frequente possível (#275): pedir menos que isso vira o mínimo do plano. */
+    private int permitida(UUID userId, int pedida) {
+        return Math.min(SourceDtos.MAX_FREQUENCY, Math.max(pedida, limites.get().frequenciaMinima(userId)));
     }
 
     public List<CatalogEntry> catalog() {
@@ -87,7 +96,7 @@ public class SourceService {
     @Transactional
     public BulkCreateResult createBulk(UUID userId, BulkCreateRequest request) {
         Set<UUID> profileIds = ownedProfiles(userId, request.profileIds());
-        int frequency = request.frequencyMinutes() == null ? SourceDtos.DEFAULT_FREQUENCY : request.frequencyMinutes();
+        int frequency = permitida(userId, request.frequencyMinutes() == null ? SourceDtos.DEFAULT_FREQUENCY : request.frequencyMinutes());
         List<String> keywords = keywords(request.keywords());
         Instant now = clock.instant();
         if (sources.countByUserId(userId) + request.sources().size() > MAX_SOURCES_PER_USER) {
@@ -136,11 +145,12 @@ public class SourceService {
                 });
         Instant now = clock.instant();
         Set<UUID> profileIds = ownedProfiles(userId, request.profileIds());
-        source.configure(request.name().strip(), target.identifier(), target.url(), request.frequencyMinutes(),
+        int frequencia = permitida(userId, request.frequencyMinutes());
+        source.configure(request.name().strip(), target.identifier(), target.url(), frequencia,
                 keywords(request.keywords()), now);
         source.updateDedupKey(target.dedupKey());
         source.replaceProfiles(profileIds, now);
-        source.changeFrequency(request.frequencyMinutes(), now);
+        source.changeFrequency(frequencia, now);
         source.enable(request.enabled(), now);
         sources.flush();
         audit.record(userId, "source.updated", "source", sourceId, null);
@@ -178,7 +188,7 @@ public class SourceService {
                 source.removeProfiles(toRemove, now);
             }
             if (request.frequencyMinutes() != null) {
-                source.changeFrequency(request.frequencyMinutes(), now);
+                source.changeFrequency(permitida(userId, request.frequencyMinutes()), now);
             }
             if (request.enabled() != null) {
                 source.enable(request.enabled(), now);

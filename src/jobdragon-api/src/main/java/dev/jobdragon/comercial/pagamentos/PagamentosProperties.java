@@ -1,6 +1,5 @@
 package dev.jobdragon.comercial.pagamentos;
 
-import java.math.BigDecimal;
 import java.util.EnumMap;
 import java.util.Map;
 
@@ -19,24 +18,13 @@ public record PagamentosProperties(String urlPublica, MercadoPago mercadoPago, P
 
     public PagamentosProperties {
         urlPublica = urlPublica == null ? "" : urlPublica.strip().replaceAll("/+$", "");
-        mercadoPago = mercadoPago == null ? new MercadoPago(null, null, null) : mercadoPago;
+        mercadoPago = mercadoPago == null ? new MercadoPago(null, null) : mercadoPago;
         paddle = paddle == null ? new Paddle(null, null, null, null, null) : paddle;
         legal = legal == null ? new Legal(null, null, null, null, null) : legal;
     }
 
-    /** Preço mensal em reais de cada plano. Pagamento de 12 meses sai por 10 (dois meses de desconto). */
-    public record MercadoPago(String accessToken, String webhookSecret, Map<Plano, BigDecimal> precos) {
-
-        public MercadoPago {
-            Map<Plano, BigDecimal> padrao = new EnumMap<>(Plano.class);
-            padrao.put(Plano.ESSENCIAL, new BigDecimal("69.90"));
-            padrao.put(Plano.PRO, new BigDecimal("119.90"));
-            padrao.put(Plano.ELITE, new BigDecimal("199.90"));
-            if (precos != null) {
-                padrao.putAll(precos);
-            }
-            precos = Map.copyOf(padrao);
-        }
+    /** Preços em reais ficam em {@link PrecosBrasil}, iguais à página de vendas. */
+    public record MercadoPago(String accessToken, String webhookSecret) {
 
         public boolean ativo() {
             return preenchido(accessToken) && preenchido(webhookSecret);

@@ -1150,6 +1150,10 @@ export const ptBR = {
   "error.two_factor_required_for_team": "Contas da equipe não podem desligar a verificação em duas etapas.",
   "error.two_factor_already_enabled": "A verificação em duas etapas já está ativa.",
   "error.two_factor_not_started": "Comece a configuração de novo.",
+  "error.plan_required": "Seu teste grátis ou plano terminou. Escolha um plano em Plano e pagamento para continuar; seus dados continuam aqui.",
+  "error.plan_limit": "Isto passa do limite do seu plano. Veja os planos em Plano e pagamento.",
+  "error.terms_required": "Para criar a conta, marque que leu e aceita os Termos de Uso e a Política de Privacidade.",
+  "error.terms_outdated": "Os Termos mudaram. Recarregue a página e aceite a versão atual.",
 };
 
 export type MessageKey = keyof typeof ptBR;

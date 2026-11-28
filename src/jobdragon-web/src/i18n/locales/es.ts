@@ -1151,4 +1151,8 @@ export const es: Messages = {
   "error.two_factor_required_for_team": "Las cuentas del equipo no pueden desactivar la verificación en dos pasos.",
   "error.two_factor_already_enabled": "La verificación en dos pasos ya está activada.",
   "error.two_factor_not_started": "Empieza la configuración de nuevo.",
+  "error.plan_required": "Tu prueba gratis o plan terminó. Elige un plan en Plan y pago para continuar; tus datos siguen aquí.",
+  "error.plan_limit": "Esto supera el límite de tu plan. Mira los planes en Plan y pago.",
+  "error.terms_required": "Para crear la cuenta, marca que leíste y aceptas los Términos de uso y la Política de privacidad.",
+  "error.terms_outdated": "Los Términos cambiaron. Recarga la página y acepta la versión actual.",
 };

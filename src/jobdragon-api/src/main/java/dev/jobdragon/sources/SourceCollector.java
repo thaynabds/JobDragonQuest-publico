@@ -1,5 +1,6 @@
 package dev.jobdragon.sources;
 
+import dev.jobdragon.common.limits.Limites;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
@@ -76,10 +77,12 @@ public class SourceCollector {
     private final Clock clock;
     private final TransactionTemplate transaction;
     private final ApplicationEventPublisher publisher;
+    private final Limites limites;
 
     SourceCollector(WatchedSourceRepository sources, SourceRunRepository runs, List<AtsClient> clients, SkillCatalog skills,
             JobService jobs, ProfileService profiles, MatchingEngine matching, ApplicationService applications, Clock clock,
-            PlatformTransactionManager txManager, ApplicationEventPublisher publisher) {
+            PlatformTransactionManager txManager, ApplicationEventPublisher publisher, Limites limites) {
+        this.limites = limites;
         this.sources = sources;
         this.runs = runs;
         this.clients = List.copyOf(clients);
@@ -140,6 +143,18 @@ public class SourceCollector {
         Instant startedAt = clock.instant();
         Plan plan = transaction.execute(status -> {
             WatchedSource source = sources.findById(sourceId).orElseThrow(() -> new NotFoundException("Fonte"));
+            if (trigger == Trigger.SCHEDULED) {
+                // Conta sem plano não usa o servidor em segundo plano (#275); quem pagar volta a ter busca na hora.
+                var limite = limites.get();
+                if (!limite.coletaAutomatica(source.getUserId())) {
+                    source.adiar(java.time.Duration.ofDays(1), startedAt);
+                    return null;
+                }
+                int minima = limite.frequenciaMinima(source.getUserId());
+                if (source.getFrequencyMinutes() < minima) {
+                    source.changeFrequency(Math.min(SourceDtos.MAX_FREQUENCY, minima), startedAt);
+                }
+            }
             List<ProfileSnapshot> linked = profiles.snapshots(source.getUserId()).stream()
                     .filter(profile -> source.getProfileIds().contains(profile.id()))
                     .toList();
@@ -147,6 +162,9 @@ public class SourceCollector {
                     : linked.stream().flatMap(profile -> profile.desiredTitles().stream()).distinct().toList();
             return new Plan(source.getUserId(), source.getKind(), source.getIdentifier(), source.getName(), linked, terms);
         });
+        if (plan == null) {
+            return null;
+        }
         // Resolvido na hora da coleta: não depende da ordem em que os adaptadores foram criados.
         AtsClient client = clients.stream().filter(candidate -> candidate.kind() == plan.kind()).findFirst().orElse(null);
         List<CollectedJob> fetched;

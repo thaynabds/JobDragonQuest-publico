@@ -11,7 +11,7 @@ interface Auth {
   /** Com 2FA ativo, devolve o desafio da segunda etapa em vez de entrar. */
   login: (email: string, password: string, rememberMe?: boolean) => Promise<{ desafio: string } | null>;
   completeTwoFactor: (desafio: string, codigo: string) => Promise<void>;
-  register: (displayName: string, email: string, password: string, locale: string) => Promise<void>;
+  register: (displayName: string, email: string, password: string, locale: string, termsVersion?: string) => Promise<void>;
   logout: () => Promise<void>;
   reloadUser: () => Promise<void>;
 }
@@ -67,9 +67,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setAccessToken(data.accessToken);
         await loadMe();
       },
-      register: async (displayName, email, password, locale) => {
+      register: async (displayName, email, password, locale, termsVersion) => {
         const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "America/Recife";
-        const { data } = await api.register({ displayName, email, password, locale, timeZone });
+        const { data } = await api.register({ displayName, email, password, locale, timeZone, termsVersion });
         setAccessToken(data.accessToken);
         await loadMe();
       },

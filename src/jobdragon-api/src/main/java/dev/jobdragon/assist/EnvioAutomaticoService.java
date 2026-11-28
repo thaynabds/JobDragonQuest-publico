@@ -1,5 +1,6 @@
 package dev.jobdragon.assist;
 
+import dev.jobdragon.common.limits.Limites;
 import java.time.Instant;
 import java.util.UUID;
 
@@ -26,7 +27,10 @@ public class EnvioAutomaticoService {
     private final EnvioAutomaticoRepository configs;
     private final ApplicationService applications;
 
-    EnvioAutomaticoService(EnvioAutomaticoRepository configs, ApplicationService applications) {
+    private final Limites limites;
+
+    EnvioAutomaticoService(EnvioAutomaticoRepository configs, ApplicationService applications, Limites limites) {
+        this.limites = limites;
         this.configs = configs;
         this.applications = applications;
     }
@@ -42,6 +46,7 @@ public class EnvioAutomaticoService {
     @Transactional
     public Estado definir(UUID userId, boolean ativo, boolean avisoAceito) {
         if (ativo) {
+            limites.get().recurso(userId, dev.jobdragon.common.limits.UsageLimits.Recurso.ENVIO_AUTOMATICO);
             if (!avisoAceito) {
                 throw DomainException.badRequest("aviso_nao_aceito", "Leia e aceite o aviso antes de ligar o envio automático.");
             }
@@ -59,6 +64,7 @@ public class EnvioAutomaticoService {
     /** Recusa o envio automático se a conta não o tem ligado e liberado. */
     @Transactional(readOnly = true)
     public void exigirLigado(UUID userId) {
+        limites.get().recurso(userId, dev.jobdragon.common.limits.UsageLimits.Recurso.ENVIO_AUTOMATICO);
         Estado estado = estado(userId);
         if (!estado.ativo() || !estado.liberado()) {
             throw DomainException.conflict("automatico_desligado", "O envio automático não está ligado nesta conta.");
