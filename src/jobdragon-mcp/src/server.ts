@@ -15,7 +15,7 @@ export function buildServer(client: Client, version: string): McpServer {
         title: tool.title,
         description: tool.description,
         inputSchema: tool.schema.shape,
-        annotations: { readOnlyHint: tool.readOnly, destructiveHint: false, openWorldHint: false },
+        annotations: { readOnlyHint: tool.readOnly, destructiveHint: false, openWorldHint: tool.openWorld === true },
       },
       async (args: unknown) => {
         const parsed = tool.schema.safeParse(args ?? {});

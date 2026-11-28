@@ -9,7 +9,7 @@ import { describe, expect, it, vi } from "vitest";
 import { ApiError, apiPath, createClient, MAX_RESPONSE_BYTES, type Client } from "./client.js";
 import { ConfigError, loadConfig } from "./config.js";
 import { buildServer } from "./server.js";
-import { formatResult, MAX_OUTPUT_CHARS, TOOLS, UNTRUSTED_NOTE } from "./tools.js";
+import { formatResult, MAX_OUTPUT_CHARS, needsConfirmation, TOOLS, UNTRUSTED_NOTE } from "./tools.js";
 
 const TOKEN = "jdq_" + "a".repeat(43);
 const ID = "3f2b7c1e-9d4a-4b8e-8f00-1234567890ab";
@@ -141,6 +141,22 @@ describe("ferramentas", () => {
       expect(tool.name).toMatch(/^jobdragon_[a-z_]+$/);
       expect(tool.name).not.toMatch(/apagar|excluir|delete|remover|token|senha/);
     }
+  });
+
+  it("ferramenta que abre URL escolhida pelo modelo pede confirmação e avisa o cliente (openWorldHint)", async () => {
+    for (const name of ["jobdragon_ler_vaga_do_link", "jobdragon_ler_link_documento"]) {
+      expect(needsConfirmation(byName[name]!)).toBe(true);
+    }
+    expect(needsConfirmation(byName.jobdragon_resumo!)).toBe(false);
+    const [clientSide, serverSide] = InMemoryTransport.createLinkedPair();
+    await buildServer({ request: vi.fn() } as unknown as Client, "teste").connect(serverSide);
+    const mcp = new McpClient({ name: "teste", version: "1" });
+    await mcp.connect(clientSide);
+    const { tools } = await mcp.listTools();
+    const hint = (n: string) => tools.find((t) => t.name === n)?.annotations?.openWorldHint;
+    expect(hint("jobdragon_ler_vaga_do_link")).toBe(true);
+    expect(hint("jobdragon_resumo")).toBe(false);
+    await mcp.close();
   });
 
   it("valida ids, URLs, enums e tamanhos", () => {
