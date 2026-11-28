@@ -24,7 +24,7 @@ class CoreExportContributor implements ExportContributor {
 
     @Override
     public void contribute(UUID u, ExportWriter out) {
-        out.table("conta", "select id, email, display_name, role, locale, time_zone, status, suspension_reason, suspended_until, "
+        out.table("conta", "select id, email, display_name, first_name, last_name, role, locale, time_zone, status, suspension_reason, suspended_until, "
                 + "storage_quota_bytes, created_at, updated_at from app_user where id = ?", u);
         out.table("configuracoes", "select * from account_setting where user_id = ?", u);
         out.table("avisos_configuracao", "select * from notification_settings where user_id = ?", u);

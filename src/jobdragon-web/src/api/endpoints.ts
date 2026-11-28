@@ -72,7 +72,7 @@ export function query(params: Record<string, string | number | boolean | null | 
 }
 
 export const api = {
-  register: (body: { email: string; password: string; displayName: string; locale: string; timeZone: string; termsVersion?: string }) =>
+  register: (body: { email: string; password: string; firstName: string; lastName: string; locale: string; timeZone: string; termsVersion?: string }) =>
     request<TokenResponse>("/api/v1/auth/register", {
       method: "POST",
       body,
@@ -237,7 +237,7 @@ export const api = {
   dismissNotification: (notificationId: string) => request<void>(`/api/v1/notifications/${id(notificationId)}`, { method: "DELETE" }),
   dismissAllNotifications: () => request<{ count: number }>("/api/v1/notifications", { method: "DELETE" }),
   systemVersion: () => request<SystemVersion>("/api/v1/system/version"),
-  updateName: (displayName: string) => request<Me>("/api/v1/me", { method: "PUT", body: { displayName } }),
+  updateName: (firstName: string, lastName: string) => request<Me>("/api/v1/me", { method: "PUT", body: { firstName, lastName } }),
   updateEmail: (email: string, currentPassword: string) => request<Me>("/api/v1/me/email", { method: "PUT", body: { email, currentPassword } }),
   updatePassword: (currentPassword: string, newPassword: string) =>
     request<TokenResponse>("/api/v1/me/password", { method: "PUT", body: { currentPassword, newPassword } }),

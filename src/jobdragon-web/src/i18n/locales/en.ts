@@ -42,6 +42,8 @@ export const en: Messages = {
   "auth.password": "Password",
   "auth.passwordHint": "At least 12 characters.",
   "auth.displayName": "Your name",
+  "auth.firstName": "First name",
+  "auth.lastName": "Last name",
   "auth.login": "Sign in",
   "auth.register": "Create account",
   "auth.toRegister": "No account? Create one.",

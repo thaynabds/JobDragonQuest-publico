@@ -79,6 +79,9 @@ export interface Me {
   id: string;
   email: string;
   displayName: string;
+  /** Nome e sobrenome separados (#303); vazios em contas antigas, que só têm o nome completo. */
+  firstName?: string | null;
+  lastName?: string | null;
   role: string;
   locale: string;
   timeZone: string;

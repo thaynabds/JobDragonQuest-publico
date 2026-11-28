@@ -104,3 +104,21 @@ describe("issue 172", () => {
     expect(screen.queryByText(/Nova versão disponível/)).toBeNull();
   });
 });
+
+describe("issue 303", () => {
+  it("conta antiga sugere nome e sobrenome e salva os dois separados", async () => {
+    mocks.updateName.mockResolvedValue({ data: {} });
+    mocks.reloadUser.mockResolvedValue(undefined);
+    ui(<AccountSection />);
+    const nome = screen.getByRole("textbox", { name: "Nome" }) as HTMLInputElement;
+    const sobrenome = screen.getByRole("textbox", { name: "Sobrenome" }) as HTMLInputElement;
+    expect(nome.value).toBe("Pessoa");
+    expect(sobrenome.value).toBe("");
+    expect((screen.getByRole("button", { name: "Salvar nome" }) as HTMLButtonElement).disabled).toBe(true);
+    await userEvent.clear(nome);
+    await userEvent.type(nome, "Ana Paula");
+    await userEvent.type(sobrenome, "Souza");
+    await userEvent.click(screen.getByRole("button", { name: "Salvar nome" }));
+    await waitFor(() => expect(mocks.updateName).toHaveBeenCalledWith("Ana Paula", "Souza"));
+  });
+});

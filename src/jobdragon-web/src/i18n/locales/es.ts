@@ -42,6 +42,8 @@ export const es: Messages = {
   "auth.password": "Contraseña",
   "auth.passwordHint": "Mínimo de 12 caracteres.",
   "auth.displayName": "Tu nombre",
+  "auth.firstName": "Nombre",
+  "auth.lastName": "Apellido",
   "auth.login": "Entrar",
   "auth.register": "Crear cuenta",
   "auth.toRegister": "¿No tienes cuenta? Crea una.",
