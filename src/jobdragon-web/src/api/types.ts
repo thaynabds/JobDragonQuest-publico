@@ -754,6 +754,7 @@ export type NotificationType =
   | "SOURCE_TO_CHECK"
   | "NO_UPDATE"
   | "NEW_JOBS"
+  | "PLAN_REMINDER"
   | "TEST";
 
 export const NOTIFICATION_TYPES: NotificationType[] = [
@@ -767,6 +768,7 @@ export const NOTIFICATION_TYPES: NotificationType[] = [
   "SOURCE_TO_CHECK",
   "NO_UPDATE",
   "NEW_JOBS",
+  "PLAN_REMINDER",
   "TEST",
 ];
 

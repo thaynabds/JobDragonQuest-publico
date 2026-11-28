@@ -93,7 +93,16 @@ public class PlanosService {
     /** Assinatura recorrente da pessoa na provedora, se houver (para cancelar). */
     @Transactional(readOnly = true)
     public Optional<Assinatura> recorrente(UUID userId) {
-        return assinaturas.findByUserId(userId).filter(a -> a.getOrigem() == Origem.PAGA && a.getAssinaturaExterna() != null);
+        return assinaturas.findByUserId(userId).filter(Assinatura::renovaSozinha);
+    }
+
+    /** Registra que a renovação foi cancelada e devolve até quando o plano continua valendo. */
+    @Transactional
+    public Instant cancelarRenovacao(UUID userId) {
+        Assinatura assinatura = assinaturas.findByUserId(userId)
+                .orElseThrow(() -> DomainException.conflict("no_subscription", "Você não tem assinatura com renovação automática."));
+        assinatura.cancelarRenovacao(clock.instant());
+        return assinatura.getFim();
     }
 
     @Transactional(readOnly = true)

@@ -5,6 +5,8 @@ import { Link, useNavigate, useSearchParams } from "react-router";
 
 import { ApiError, request } from "../../api/client";
 import type { PlanoId } from "../api";
+import { AvisosPagamento } from "./AvisosPagamento";
+import { CancelarRenovacao } from "./CancelarRenovacao";
 import { linkMercadoPago, transacaoValida } from "./paddle";
 
 interface Opcoes {
@@ -45,6 +47,7 @@ export function PlanoPage() {
   const [aceite, setAceite] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
   const [ocupado, setOcupado] = useState(false);
+  const [cancelando, setCancelando] = useState(false);
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const retorno = params.get("pagamento");
@@ -90,17 +93,6 @@ export function PlanoPage() {
     if (r && transacaoValida(r.data.transacao)) navigate(`/pagar?_ptxn=${r.data.transacao}`);
   }
 
-  async function cancelar() {
-    if (!window.confirm("Cancelar a renovação? Seu plano continua até o fim do período já pago.")) return;
-    setErro(null);
-    try {
-      await request("/api/v1/pagamentos/cancelar", { method: "POST", body: {} });
-      carregar();
-    } catch (e) {
-      setErro(e instanceof ApiError ? e.message : "Não foi possível cancelar agora.");
-    }
-  }
-
   if (!opcoes) return <p className="muted">Carregando…</p>;
   const porMes = (id: PlanoId, meses: number): number => opcoes.precosBrasil[id]?.[String(meses)] ?? 0;
   return (
@@ -123,11 +115,17 @@ export function PlanoPage() {
           <p className="muted">Nenhum plano ativo.</p>
         )}
         {opcoes.recorrente && (
-          <button type="button" className="secondary" onClick={cancelar}>
+          <button type="button" className="secondary" onClick={() => setCancelando(true)}>
             Cancelar renovação automática
           </button>
         )}
+        {meu?.plano && meu.fim && !opcoes.recorrente && meu.origem === "PAGA" && (
+          <p className="small muted">Sem renovação automática: o plano vale até a data acima.</p>
+        )}
       </section>
+      {cancelando && <CancelarRenovacao onFechar={() => setCancelando(false)} onCancelado={carregar} />}
+
+      {meu?.plano && <AvisosPagamento />}
 
       <section className="card">
         <h2>Escolha o plano</h2>
@@ -176,6 +174,10 @@ export function PlanoPage() {
               </button>
             </div>
             <p className="small muted">Pix e boleto para 1, 3, 6 ou 12 meses (não renova sozinho). Cartão em qualquer opção.</p>
+            <p className="small muted">
+              Nos pagamentos de 1, 3, 6 ou 12 meses, o Mercado Pago deixa pagar com 2 cartões de crédito e escolher quanto vai em
+              cada um (a opção aparece na tela do Mercado Pago, para quem entra com a conta dele).
+            </p>
           </>
         ) : (
           <p className="muted">Em breve.</p>

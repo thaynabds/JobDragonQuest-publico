@@ -52,6 +52,19 @@ public class EmailService {
     }
 
     /**
+     * Envia uma mensagem já montada por outro módulo (ex.: avisos de pagamento). Mesma regra das outras: só depois do
+     * commit, em fila, e sem o conteúdo no log se falhar.
+     */
+    public void enviarPronto(Email email) {
+        enviar(email);
+    }
+
+    /** Endereço público do painel (sem barra no fim), para links em mensagens montadas fora deste módulo. */
+    public String urlBase() {
+        return props.urlBase();
+    }
+
+    /**
      * Link sempre a partir do endereço configurado. O token vai depois do "#": essa parte nunca sai do navegador, então
      * não aparece em log de acesso do Nginx, do Cloudflare nem em cabeçalho Referer.
      */

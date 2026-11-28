@@ -375,6 +375,7 @@ export const ptBR = {
   "notif.type.NO_UPDATE": "Sem atualização",
   "notif.type.NEW_JOBS": "Vagas novas",
   "notif.type.TEST": "Aviso de teste",
+  "notif.type.PLAN_REMINDER": "Pagamento e plano",
   "notif.msg.STAGE_CHANGED": "{who}: etapa mudou para {state}",
   "notif.msg.ACTION_REQUIRED": "{who}: a candidatura espera uma ação sua",
   "notif.msg.TECH_TEST": "Teste técnico pendente: {who}",
