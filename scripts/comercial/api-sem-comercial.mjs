@@ -9,12 +9,12 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
-const api = join(root, "src", "jobdragonquest-api");
+const api = join(root, "src", "jobdragon-api");
 const work = mkdtempSync(join(tmpdir(), "api-sem-comercial-"));
 const copia = join(work, "api");
 try {
   cpSync(api, copia, { recursive: true, filter: (src) => !src.startsWith(join(api, "target")) });
-  for (const pasta of ["src/main/java/dev/jobdragonquest/comercial", "src/test/java/dev/jobdragonquest/comercial", "src/main/resources/db/migration-comercial"]) {
+  for (const pasta of ["src/main/java/dev/jobdragon/comercial", "src/test/java/dev/jobdragon/comercial", "src/main/resources/db/migration-comercial"]) {
     rmSync(join(copia, pasta), { recursive: true, force: true });
     if (existsSync(join(copia, pasta))) throw new Error(`não consegui apagar ${pasta}`);
   }

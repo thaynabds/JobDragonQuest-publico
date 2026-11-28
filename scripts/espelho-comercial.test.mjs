@@ -31,7 +31,7 @@ function repo(arquivos) {
   return dir;
 }
 
-const JAVA = "src/jobdragonquest-api/src/main/java/dev/jobdragonquest/";
+const JAVA = "src/jobdragon-api/src/main/java/dev/jobdragon/";
 
 test("a árvore filtrada não tem nenhum arquivo comercial e mantém o núcleo", () => {
   const arquivos = { [`${JAVA}identity/Role.java`]: "enum Role {}\n", "README.md": "# Projeto\n" };
@@ -53,30 +53,30 @@ test("pastas com nome parecido não são confundidas com as comerciais", () => {
   assert.equal(ehComercial(`${JAVA}comercial/Plano.java`), true);
   assert.equal(ehComercial(`${JAVA}comercialização/Plano.java`), false);
   assert.equal(ehComercial("docs/comercial-publico.md"), false);
-  assert.equal(ehComercial("src/jobdragonquest-web/src/comercial/admin/Painel.tsx"), true);
+  assert.equal(ehComercial("src/jobdragon-web/src/comercial/admin/Painel.tsx"), true);
 });
 
 test("acusa o núcleo que importa o código comercial, em Java e em TypeScript", () => {
   const dir = repo({
-    [`${JAVA}identity/AuthService.java`]: "package dev.jobdragonquest.identity;\nimport dev.jobdragonquest.comercial.Planos;\n",
-    "src/jobdragonquest-web/src/App.tsx": 'import { Painel } from "./comercial/admin/Painel";\n',
-    "src/jobdragonquest-web/src/rotas.ts": 'const pagina = await import("./comercial/admin");\n',
-    "src/jobdragonquest-mcp/src/index.ts": 'const x = require("../comercial");\n',
+    [`${JAVA}identity/AuthService.java`]: "package dev.jobdragon.identity;\nimport dev.jobdragon.comercial.Planos;\n",
+    "src/jobdragon-web/src/App.tsx": 'import { Painel } from "./comercial/admin/Painel";\n',
+    "src/jobdragon-web/src/rotas.ts": 'const pagina = await import("./comercial/admin");\n',
+    "src/jobdragon-mcp/src/index.ts": 'const x = require("../comercial");\n',
   });
   assert.deepEqual(dependenciasDoNucleo({ cwd: dir }).sort(), [
     `${JAVA}identity/AuthService.java:2`,
-    "src/jobdragonquest-mcp/src/index.ts:1",
-    "src/jobdragonquest-web/src/App.tsx:1",
-    "src/jobdragonquest-web/src/rotas.ts:1",
+    "src/jobdragon-mcp/src/index.ts:1",
+    "src/jobdragon-web/src/App.tsx:1",
+    "src/jobdragon-web/src/rotas.ts:1",
   ]);
 });
 
 test("aceita as ligações que continuam funcionando sem a pasta comercial", () => {
   const dir = repo({
-    [`${JAVA}comercial/Planos.java`]: "package dev.jobdragonquest.comercial;\nimport dev.jobdragonquest.identity.Role;\n",
-    "src/jobdragonquest-api/src/main/resources/application.yml": "flyway:\n  locations: classpath:db/migration,classpath:db/migration-comercial\n",
-    "src/jobdragonquest-web/src/App.tsx": 'const extras = import.meta.glob("./comercial/*/index.tsx");\nimport { x } from "./comercialização";\n',
-    "docs/arquitetura.md": "O pacote dev.jobdragonquest.comercial fica só no privado.\n",
+    [`${JAVA}comercial/Planos.java`]: "package dev.jobdragon.comercial;\nimport dev.jobdragon.identity.Role;\n",
+    "src/jobdragon-api/src/main/resources/application.yml": "flyway:\n  locations: classpath:db/migration,classpath:db/migration-comercial\n",
+    "src/jobdragon-web/src/App.tsx": 'const extras = import.meta.glob("./comercial/*/index.tsx");\nimport { x } from "./comercialização";\n',
+    "docs/arquitetura.md": "O pacote dev.jobdragon.comercial fica só no privado.\n",
   });
   assert.deepEqual(dependenciasDoNucleo({ cwd: dir }), []);
 });

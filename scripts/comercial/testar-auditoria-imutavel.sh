@@ -6,13 +6,13 @@
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-api="$root/src/jobdragonquest-api"
+api="$root/src/jobdragon-api"
 bin="$(dirname "$(ls /usr/lib/postgresql/*/bin/initdb 2>/dev/null | sort -V | tail -1)")"
 [[ -x "$bin/initdb" ]] || { echo "PostgreSQL (initdb) não encontrado" >&2; exit 1; }
-jar="$(ls "$api"/target/jobdragonquest-api-*.jar 2>/dev/null | grep -v plain | head -1 || true)"
+jar="$(ls "$api"/target/jobdragon-api-*.jar 2>/dev/null | grep -v plain | head -1 || true)"
 if [[ -z "$jar" ]]; then
   (cd "$api" && ./mvnw -q -B -ntp -o -DskipTests -Dcheckstyle.skip -Djacoco.skip=true package)
-  jar="$(ls "$api"/target/jobdragonquest-api-*.jar | grep -v plain | head -1)"
+  jar="$(ls "$api"/target/jobdragon-api-*.jar | grep -v plain | head -1)"
 fi
 work="$(mktemp -d)"
 pgport=$((20000 + RANDOM % 20000))
@@ -32,9 +32,9 @@ export PGHOST=127.0.0.1 PGPORT=$pgport PGUSER=jdq
 "$bin/createdb" jdq
 q() { psql -X -q -t -A -d jdq -c "$1"; }
 
-JOBDRAGONQUEST_DB_URL="jdbc:postgresql://127.0.0.1:$pgport/jdq" JOBDRAGONQUEST_DB_USER=jdq JOBDRAGONQUEST_DB_PASSWORD=x \
-  JOBDRAGONQUEST_PORT=$apiport JOBDRAGONQUEST_SECURE_COOKIES=false JOBDRAGONQUEST_JWT_SECRET="$(openssl rand -base64 48)" \
-  JOBDRAGONQUEST_SOURCES_SCHEDULER_ENABLED=false java -jar "$jar" >"$work/api.log" 2>&1 &
+JOBDRAGON_DB_URL="jdbc:postgresql://127.0.0.1:$pgport/jdq" JOBDRAGON_DB_USER=jdq JOBDRAGON_DB_PASSWORD=x \
+  JOBDRAGON_PORT=$apiport JOBDRAGON_SECURE_COOKIES=false JOBDRAGON_JWT_SECRET="$(openssl rand -base64 48)" \
+  JOBDRAGON_SOURCES_SCHEDULER_ENABLED=false java -jar "$jar" >"$work/api.log" 2>&1 &
 api_pid=$!
 for _ in $(seq 1 90); do curl -fs "http://127.0.0.1:$apiport/actuator/health" >/dev/null 2>&1 && break; sleep 2; done
 curl -fs "http://127.0.0.1:$apiport/actuator/health" >/dev/null || fail "API não subiu"

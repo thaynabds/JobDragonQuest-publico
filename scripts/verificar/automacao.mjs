@@ -5,9 +5,9 @@ import { join } from "node:path";
 
 import { check, finish, ROOT, run } from "./lib.mjs";
 
-const api = join(ROOT, "src", "jobdragonquest-api");
-const web = join(ROOT, "src", "jobdragonquest-web");
-const main = join(api, "src/main/java/dev/jobdragonquest");
+const api = join(ROOT, "src", "jobdragon-api");
+const web = join(ROOT, "src", "jobdragon-web");
+const main = join(api, "src/main/java/dev/jobdragon");
 check("migração do modo com padrão REVIEW", /automation_mode varchar\(20\) not null default 'REVIEW'/.test(
   readFileSync(join(api, "src/main/resources/db/migration/V9__modo_automacao.sql"), "utf8")));
 const collector = readFileSync(join(main, "sources/SourceCollector.java"), "utf8");

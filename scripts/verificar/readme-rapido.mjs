@@ -35,7 +35,7 @@ if (!existsSync(guia)) {
 
 const installer = readFileSync(join(ROOT, "scripts/instalar.sh"), "utf8");
 check("o instalador termina com INSTALACAO_CONCLUIDA", installer.includes('echo "INSTALACAO_CONCLUIDA"'));
-const vite = readFileSync(join(ROOT, "src/jobdragonquest-web/vite.config.ts"), "utf8");
+const vite = readFileSync(join(ROOT, "src/jobdragon-web/vite.config.ts"), "utf8");
 check("o painel sobe na porta que o README diz", /5173/.test(vite) || !/port:/.test(vite));
 
 if (commands) {

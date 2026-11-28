@@ -53,16 +53,16 @@ O CI confere as mensagens dos commits de cada PR com `scripts/verificar/commits.
 ## Testes
 
 - Todo comportamento novo vem com um teste que falharia sem ele. Toda correção vem com o teste que reproduz o defeito.
-- API: `cd src/jobdragonquest-api && ./mvnw verify` (testes e cobertura mínima de 80% nos pacotes críticos).
-- Painel: `cd src/jobdragonquest-web && npm run verify` (lint, tipos, testes e build).
-- MCP: `cd src/jobdragonquest-mcp && npm run verify`.
+- API: `cd src/jobdragon-api && ./mvnw verify` (testes e cobertura mínima de 80% nos pacotes críticos).
+- Painel: `cd src/jobdragon-web && npm run verify` (lint, tipos, testes e build).
+- MCP: `cd src/jobdragon-mcp && npm run verify`.
 - Plugin do Congo: `python -m unittest discover -s integrations/congo -p 'test_*.py'`.
 - Extensão: `node --test extensao-navegador/comum.test.mjs`.
 - Sistema rodando: `scripts/testar-api.py`, `scripts/testar-avisos.py`, `scripts/testar-coleta.py`.
 
 ## Banco de dados
 
-Mudança de esquema só por nova migração Flyway em `src/jobdragonquest-api/src/main/resources/db/migration`. Migração
+Mudança de esquema só por nova migração Flyway em `src/jobdragon-api/src/main/resources/db/migration`. Migração
 publicada nunca é editada.
 
 ## Documentação

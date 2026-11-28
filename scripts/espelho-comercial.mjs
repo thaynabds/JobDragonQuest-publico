@@ -18,11 +18,11 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 /** Pastas que nunca vão para o espelho público. Sempre terminam em "/". */
 export const COMERCIAL = Object.freeze([
-  "src/jobdragonquest-api/src/main/java/dev/jobdragonquest/comercial/",
-  "src/jobdragonquest-api/src/test/java/dev/jobdragonquest/comercial/",
-  "src/jobdragonquest-api/src/main/resources/db/migration-comercial/",
-  "src/jobdragonquest-web/src/comercial/",
-  "src/jobdragonquest-mcp/src/comercial/",
+  "src/jobdragon-api/src/main/java/dev/jobdragon/comercial/",
+  "src/jobdragon-api/src/test/java/dev/jobdragon/comercial/",
+  "src/jobdragon-api/src/main/resources/db/migration-comercial/",
+  "src/jobdragon-web/src/comercial/",
+  "src/jobdragon-mcp/src/comercial/",
   "docs/comercial/",
   "scripts/comercial/",
 ]);
@@ -31,7 +31,7 @@ export const COMERCIAL = Object.freeze([
  * Referências do núcleo que quebrariam a versão pública. Montadas em partes para este arquivo não casar consigo mesmo.
  * Java: qualquer uso do pacote comercial. TypeScript: import ou require de uma pasta "comercial".
  */
-const PACOTE = new RegExp("dev\\.jobdragonquest\\." + "comercial\\b");
+const PACOTE = new RegExp("dev\\.jobdragon\\." + "comercial\\b");
 const IMPORTACAO = new RegExp("(\\bfrom\\s+|\\bimport\\s*\\(\\s*|\\brequire\\s*\\(\\s*)[\"'][^\"']*\\/" + "comercial(\\/|[\"'])");
 
 /**
@@ -40,7 +40,7 @@ const IMPORTACAO = new RegExp("(\\bfrom\\s+|\\bimport\\s*\\(\\s*|\\brequire\\s*\
  * - import.meta.glob("./comercial/...") no painel e no MCP (o Vite devolve um objeto vazio sem a pasta).
  * O Spring encontra o pacote comercial pela varredura de componentes, sem o núcleo citá-lo.
  */
-const EXCECAO_ARQUIVO = /^src\/jobdragonquest-api\/src\/main\/resources\/application[^/]*\.(ya?ml|properties)$/;
+const EXCECAO_ARQUIVO = /^src\/jobdragon-api\/src\/main\/resources\/application[^/]*\.(ya?ml|properties)$/;
 const EXCECAO_LINHA = /import\.meta\.glob\s*\(/;
 
 const TEXTO = /\.(java|kt|ts|tsx|js|mjs|cjs|jsx|ya?ml|properties|xml|json|sql|sh|py)$/;

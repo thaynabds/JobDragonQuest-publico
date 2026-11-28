@@ -1,6 +1,6 @@
 # Painel de ADM (só no repositório privado)
 
-Fase 1 entregue na #263. Código em `dev.jobdragonquest.comercial` (API) e `src/jobdragonquest-web/src/comercial` (painel).
+Fase 1 entregue na #263. Código em `dev.jobdragon.comercial` (API) e `src/jobdragon-web/src/comercial` (painel).
 
 ## Primeira conta de Acesso Total
 
@@ -39,7 +39,7 @@ A pessoa abre um chamado em **Falar com a equipe**. A equipe recebe aviso no sin
 
 ## Alertas
 
-A cada 10 minutos, só com contagens e horários: 5 ou mais senhas erradas na mesma conta em 1 hora, reuso de sessão (token roubado) e 200 ou mais candidaturas em 1 hora. Cada alerta aparece uma vez; a equipe marca como resolvido. Desligar: `JOBDRAGONQUEST_ALERTAS_ENABLED=false`.
+A cada 10 minutos, só com contagens e horários: 5 ou mais senhas erradas na mesma conta em 1 hora, reuso de sessão (token roubado) e 200 ou mais candidaturas em 1 hora. Cada alerta aparece uma vez; a equipe marca como resolvido. Desligar: `JOBDRAGON_ALERTAS_ENABLED=false`.
 
 ## Auditoria
 
@@ -49,7 +49,7 @@ Desde a #265, a auditoria é encadeada por hash (cada registro guarda o hash do 
 
 ## Cota de arquivos
 
-Padrão de 25 MB por conta (`JOBDRAGONQUEST_STORAGE_QUOTA`). Admin ou Acesso Total muda a cota de uma conta na tela dela (1 a 200 MB; vazio volta para o padrão). O teto de 200 MB protege o servidor, porque o "baixar todos os meus dados" monta o ZIP em memória.
+Padrão de 25 MB por conta (`JOBDRAGON_STORAGE_QUOTA`). Admin ou Acesso Total muda a cota de uma conta na tela dela (1 a 200 MB; vazio volta para o padrão). O teto de 200 MB protege o servidor, porque o "baixar todos os meus dados" monta o ZIP em memória.
 
 ## Fica para a fase 2
 

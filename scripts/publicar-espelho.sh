@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Publica o espelho público do JobDragonQuest (github.com/thaynabds/JobDragonQuest-publico).
+# Publica o espelho público do Job Dragon (github.com/thaynabds/JobDragonQuest-publico).
 #
 # O repositório principal é privado. O espelho recebe um commit novo com o conteúdo de main e develop, sem o histórico do
 # principal, e só depois de a auditoria de vazamento passar no conteúdo de cada uma. A tag mais recente vai junto.

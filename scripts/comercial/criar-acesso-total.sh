@@ -18,21 +18,21 @@ if [[ -z "$email" || "$email" == -* ]]; then
 fi
 email="$(printf '%s' "$email" | tr '[:upper:]' '[:lower:]' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
 
-env_file="${JOBDRAGONQUEST_ENV_FILE:-$root/.env}"
+env_file="${JOBDRAGON_ENV_FILE:-$root/.env}"
 if [[ -f "$env_file" ]]; then
   set -a
   # shellcheck disable=SC1090
   . "$env_file"
   set +a
 fi
-url="${JOBDRAGONQUEST_DB_URL:?Defina JOBDRAGONQUEST_DB_URL no .env}"
+url="${JOBDRAGON_DB_URL:?Defina JOBDRAGON_DB_URL no .env}"
 if [[ ! "$url" =~ ^jdbc:postgresql://([^:/]+):?([0-9]*)/([A-Za-z0-9_]+)$ ]]; then
-  echo "JOBDRAGONQUEST_DB_URL fora do formato jdbc:postgresql://host:porta/banco" >&2
+  echo "JOBDRAGON_DB_URL fora do formato jdbc:postgresql://host:porta/banco" >&2
   exit 2
 fi
 export PGHOST="${BASH_REMATCH[1]}" PGPORT="${BASH_REMATCH[2]:-5432}" PGDATABASE="${BASH_REMATCH[3]}"
-export PGUSER="${JOBDRAGONQUEST_DB_USER:?Defina JOBDRAGONQUEST_DB_USER no .env}"
-export PGPASSWORD="${JOBDRAGONQUEST_DB_PASSWORD:-}"
+export PGUSER="${JOBDRAGON_DB_USER:?Defina JOBDRAGON_DB_USER no .env}"
+export PGPASSWORD="${JOBDRAGON_DB_PASSWORD:-}"
 
 if [[ "$confirm" != "--sim" ]]; then
   read -r -p "Dar Acesso Total à conta $email? Digite SIM para confirmar: " answer

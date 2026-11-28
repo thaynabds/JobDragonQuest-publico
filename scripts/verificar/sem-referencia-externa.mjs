@@ -15,7 +15,7 @@ const byContent = files.filter((file) => {
   return NAME.test(readFileSync(join(ROOT, file), "utf8"));
 });
 check("nenhum conteúdo cita a ferramenta", byContent.length === 0, byContent.join(" "));
-const pdf = run("pdftotext", ["docs/resumo-jobdragonquest.pdf", "-"]);
+const pdf = run("pdftotext", ["docs/resumo-jobdragon.pdf", "-"]);
 check("resumo em PDF sem a ferramenta", pdf.status === 0 && !NAME.test(pdf.stdout));
 const ignored = run("git", ["check-ignore", "-q", "privado/qualquer-arquivo.md"]);
 check("pasta privado/ fica fora do Git", ignored.status === 0);

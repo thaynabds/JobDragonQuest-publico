@@ -20,10 +20,10 @@ Branches de trabalho, stashes e arquivos ignorados nunca vão para o espelho, e 
 
 ## Código comercial fica só no principal
 
-A versão hospedada do JobDragonQuest tem partes comerciais (administração, planos, cobrança e regras antiabuso) que não
+A versão hospedada do Job Dragon tem partes comerciais (administração, planos, cobrança e regras antiabuso) que não
 vão para o espelho. As pastas estão listadas num lugar só, em `scripts/espelho-comercial.mjs`:
 
-- API: o pacote `dev.jobdragonquest.comercial` (código e testes) e as migrações em `db/migration-comercial`;
+- API: o pacote `dev.jobdragon.comercial` (código e testes) e as migrações em `db/migration-comercial`;
 - painel e MCP: a pasta `src/comercial`;
 - documentação: `docs/comercial`;
 - scripts do servidor da versão hospedada: `scripts/comercial`.

@@ -5,17 +5,17 @@ import { join } from "node:path";
 
 import { check, finish, ROOT, run } from "./lib.mjs";
 
-const api = join(ROOT, "src", "jobdragonquest-api");
-const web = join(ROOT, "src", "jobdragonquest-web");
-const mcp = join(ROOT, "src", "jobdragonquest-mcp");
+const api = join(ROOT, "src", "jobdragon-api");
+const web = join(ROOT, "src", "jobdragon-web");
+const mcp = join(ROOT, "src", "jobdragon-mcp");
 const migration = readFileSync(join(api, "src/main/resources/db/migration/V7__contatos_candidatura.sql"), "utf8");
 check("tabela de contatos apaga junto com a candidatura", /references job_application \(id\) on delete cascade/.test(migration));
-const service = readFileSync(join(api, "src/main/java/dev/jobdragonquest/applications/ApplicationContactService.java"), "utf8");
+const service = readFileSync(join(api, "src/main/java/dev/jobdragon/applications/ApplicationContactService.java"), "utf8");
 check("contato só da conta dona", service.includes("findByIdAndUserId(applicationId, userId)"));
 check("conversa registrada leva para contato com recrutador", service.includes("ApplicationState.RECRUITER_CONTACT"));
 check("auditoria guarda só o id, sem e-mail ou nome", /audit\.record\([^;]*contact\.getId\(\)\.toString\(\)\)/.test(service) && !/audit\.record\([^;]*getEmail/.test(service));
 const tools = readFileSync(join(mcp, "src/tools.ts"), "utf8");
-check("o MCP registra contato sem mudar etapa", tools.includes("jobdragonquest_registrar_contato") && /contacted: false/.test(tools));
+check("o MCP registra contato sem mudar etapa", tools.includes("jobdragon_registrar_contato") && /contacted: false/.test(tools));
 for (const locale of ["pt-BR", "en", "es"]) {
   const text = readFileSync(join(web, "src/i18n/locales", `${locale}.ts`), "utf8");
   check(`textos dos contatos em ${locale}`, ["contacts.title", "contactRole.RECRUITER", "error.contact_limit"].every((key) => text.includes(`"${key}"`)));

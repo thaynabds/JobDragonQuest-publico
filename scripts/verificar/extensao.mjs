@@ -1,4 +1,4 @@
-// G49: extensão gratuita do navegador (instalada sem loja) que salva a vaga da página aberta no JobDragonQuest local
+// G49: extensão gratuita do navegador (instalada sem loja) que salva a vaga da página aberta no Job Dragon local
 // com token pessoal. Permissões mínimas, sem código remoto, só fala com a API local; CORS da API sem cookies.
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
@@ -18,10 +18,10 @@ check("token só no armazenamento local, sem sincronizar", sources.includes("chr
 check("chamadas sem cookies", sources.includes('credentials: "omit"'));
 const tests = run("node", ["--test"], { cwd: dir, timeout: 120_000 });
 check("testes da extensão passam", tests.status === 0 && /# pass 4/.test(tests.stdout), tests.stdout.slice(-300));
-const security = readFileSync(join(ROOT, "src/jobdragonquest-api/src/main/java/dev/jobdragonquest/common/security/SecurityConfig.java"), "utf8");
+const security = readFileSync(join(ROOT, "src/jobdragon-api/src/main/java/dev/jobdragon/common/security/SecurityConfig.java"), "utf8");
 check("CORS de extensão sem cookies", /config\.setAllowCredentials\(false\)/.test(security) && security.includes("EXTENSION_PATHS"));
 const corsTests = run("./mvnw", ["-q", "-B", "-Djacoco.skip=true", "-Dtest=ExtensionCorsTest", "-Dsurefire.failIfNoSpecifiedTests=true", "test"],
-  { cwd: join(ROOT, "src/jobdragonquest-api"), timeout: 1_200_000 });
+  { cwd: join(ROOT, "src/jobdragon-api"), timeout: 1_200_000 });
 check("testes do CORS da extensão passam", corsTests.status === 0, (corsTests.stdout + corsTests.stderr).slice(-300));
 const guia = readFileSync(join(ROOT, "docs", "comercial", "instalacao.md"), "utf8");
 check("guia privado explica a instalação da extensão", guia.includes("extensao-navegador"));

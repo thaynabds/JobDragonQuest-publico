@@ -64,7 +64,7 @@ async function iniciar() {
   }
 }
 
-// Só mostra o preenchimento e o envio quando a vaga já está salva no JobDragonQuest (a URL é a chave).
+// Só mostra o preenchimento e o envio quando a vaga já está salva no Job Dragon (a URL é a chave).
 async function verificarVagaSalva(config, pagina) {
   try {
     const previa = await chamar(config, "/api/v1/assist/prefill", { url: pagina });
@@ -141,7 +141,7 @@ formulario.addEventListener("submit", async (evento) => {
   try {
     await chamar(config, "/api/v1/jobs", vaga);
     formulario.hidden = true;
-    mostrar("Vaga cadastrada no JobDragonQuest.");
+    mostrar("Vaga cadastrada no Job Dragon.");
     const { pagina } = await paginaAtual();
     if (pagina) verificarVagaSalva(config, pagina);
   } catch (erro) {
@@ -265,7 +265,7 @@ botaoEnviar.addEventListener("click", async () => {
       });
       mostrarEnviar(`Candidatura enviada e registrada em ${agora.toLocaleString("pt-BR")}. Confira no site: ${pagina}`);
     } catch (erro) {
-      mostrarEnviar(`A página foi enviada, mas não consegui registrar no JobDragonQuest (${erro.message}). Confira no site: ${pagina}`);
+      mostrarEnviar(`A página foi enviada, mas não consegui registrar no Job Dragon (${erro.message}). Confira no site: ${pagina}`);
     }
   } catch (erro) {
     mostrarEnviar("Não deu para enviar: " + erro.message);

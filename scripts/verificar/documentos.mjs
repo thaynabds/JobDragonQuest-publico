@@ -5,10 +5,10 @@ import { join } from "node:path";
 
 import { check, finish, ROOT, run } from "./lib.mjs";
 
-const api = join(ROOT, "src", "jobdragonquest-api");
-const web = join(ROOT, "src", "jobdragonquest-web");
-const mcp = join(ROOT, "src", "jobdragonquest-mcp");
-const main = join(api, "src/main/java/dev/jobdragonquest/documents");
+const api = join(ROOT, "src", "jobdragon-api");
+const web = join(ROOT, "src", "jobdragon-web");
+const mcp = join(ROOT, "src", "jobdragon-mcp");
+const main = join(api, "src/main/java/dev/jobdragon/documents");
 const text = readFileSync(join(main, "DocumentText.java"), "utf8");
 check("tipo pelo conteúdo, não pelo nome", text.includes("%PDF-") && text.includes("word/document.xml"));
 check("limite contra zip-bomba e páginas de PDF", text.includes("MAX_DOCX_XML") && text.includes("setEndPage(MAX_PDF_PAGES)"));
@@ -21,7 +21,7 @@ check("download seguro (anexo, nosniff, sandbox)", controller.includes("attachme
 const pom = readFileSync(join(api, "pom.xml"), "utf8");
 check("PDFBox com versão fixa", /<artifactId>pdfbox<\/artifactId>\s*<version>\d+\.\d+\.\d+<\/version>/.test(pom));
 const tools = readFileSync(join(mcp, "src/tools.ts"), "utf8");
-check("MCP lê documento por conteúdo e acrescenta item", tools.includes("jobdragonquest_ler_documento") && tools.includes("conteudoBase64") && tools.includes("jobdragonquest_adicionar_item_perfil"));
+check("MCP lê documento por conteúdo e acrescenta item", tools.includes("jobdragon_ler_documento") && tools.includes("conteudoBase64") && tools.includes("jobdragon_adicionar_item_perfil"));
 for (const locale of ["pt-BR", "en", "es"]) {
   const msgs = readFileSync(join(web, "src/i18n/locales", `${locale}.ts`), "utf8");
   check(`textos de documentos em ${locale}`, ["documents.title", "documents.confirm", "error.document_type"].every((k) => msgs.includes(`"${k}"`)));
@@ -29,7 +29,7 @@ for (const locale of ["pt-BR", "en", "es"]) {
 const apiTests = run("./mvnw", ["-q", "-B", "-Djacoco.skip=true", "-Dtest=DocumentTest,CertificateParserTest,RequestSizeLimitFilterTest", "-Dsurefire.failIfNoSpecifiedTests=true", "test"],
   { cwd: api, timeout: 1_200_000 });
 check("testes de documentos na API passam", apiTests.status === 0, (apiTests.stdout + apiTests.stderr).slice(-400));
-const report = readFileSync(join(api, "target/surefire-reports/TEST-dev.jobdragonquest.documents.DocumentTest.xml"), "utf8");
+const report = readFileSync(join(api, "target/surefire-reports/TEST-dev.jobdragon.documents.DocumentTest.xml"), "utf8");
 check("rodaram leitura de PDF, Word, isolamento e confirmação", ["readsCertificatePdf", "readsWordAndRefuses", "savesVersionedResumes", "appendsConfirmedEntry"].every((t) => report.includes(t)) && !/<failure|<error/.test(report));
 const webTests = run("npx", ["vitest", "run", "src/pages/DocumentsSection.test.tsx"], { cwd: web, timeout: 600_000 });
 check("testes de documentos no painel passam", webTests.status === 0, webTests.stdout.slice(-400));
