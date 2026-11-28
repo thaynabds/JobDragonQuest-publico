@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
 
 /**
  * Contas novas por IP, sem o e-mail na chave: um robô que troca o e-mail a cada tentativa não cria contas sem parar.
- * Atrás de proxy, o IP só é o do visitante com JOBDRAGON_FORWARD_HEADERS=native (o render.yaml já define).
+ * Atrás de proxy, o IP só é o do visitante com JOBDRAGON_FORWARD_HEADERS=native (o instalar.sh do servidor já define).
  */
 @Component
 public class RegistrationIpLimiter {
