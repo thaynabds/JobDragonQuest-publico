@@ -57,12 +57,17 @@ public class AuthService {
     private final SecureRandom random = new SecureRandom();
     private final java.util.Map<String, UnknownAttempts> unknownAttempts = new java.util.concurrent.ConcurrentHashMap<>();
     private final TwoFactorService twoFactor;
+    private final dev.jobdragon.email.EmailService email;
+    private final EmailTokenService emailTokens;
 
     AuthService(UserAccountRepository users, RefreshTokenRepository refreshTokens, TokenService tokens,
             PasswordEncoder passwordEncoder, AuditService audit, SecurityProperties properties, Clock clock,
             RegistrationProperties registration, RecoveryCodeRepository recoveryCodes, PersonalTokenRepository personalTokens,
-            dev.jobdragon.privacy.PrivacyProperties privacy, org.springframework.context.ApplicationEventPublisher events, TwoFactorService twoFactor) {
+            dev.jobdragon.privacy.PrivacyProperties privacy, org.springframework.context.ApplicationEventPublisher events, TwoFactorService twoFactor,
+            dev.jobdragon.email.EmailService email, EmailTokenService emailTokens) {
         this.twoFactor = twoFactor;
+        this.email = email;
+        this.emailTokens = emailTokens;
         this.personalTokens = personalTokens;
         this.privacy = privacy;
         this.events = events;
@@ -94,6 +99,7 @@ public class AuthService {
                 request.displayName().strip(), request.locale() == null ? "pt-BR" : request.locale(),
                 validTimeZone(request.timeZone()), now));
         audit.record(user.getId(), "user.registered", "user", user.getId(), null);
+        enviarConfirmacaoOuDispensar(user, now);
         // Na mesma transação: quem escuta (aceite dos Termos, teste grátis) pode recusar e desfazer o cadastro.
         events.publishEvent(new UserRegistered(user.getId(), request.termsVersion()));
         return openSession(user, UUID.randomUUID(), now);
@@ -260,8 +266,10 @@ public class AuthService {
         if (users.existsByEmail(email)) {
             throw DomainException.conflict("email_taken", "Já existe uma conta com este e-mail");
         }
-        user.changeEmail(email, clock.instant());
+        Instant agora = clock.instant();
+        user.changeEmail(email, agora);
         audit.record(userId, "user.email_changed", "user", userId, null);
+        enviarConfirmacaoOuDispensar(user, agora);
         return user;
     }
 
@@ -274,7 +282,91 @@ public class AuthService {
         user.changePassword(passwordEncoder.encode(request.newPassword()), now);
         refreshTokens.revokeAllOfUser(userId, now);
         audit.record(userId, "user.password_changed", "user", userId, null);
+        email.senhaAlterada(user.getEmail(), user.getDisplayName(), user.getLocale());
         return openSession(user, UUID.randomUUID(), now);
+    }
+
+    /** Com e-mail ligado, manda o link de confirmação; sem e-mail, não há como confirmar e a conta já conta como confirmada. */
+    private void enviarConfirmacaoOuDispensar(UserAccount user, Instant now) {
+        if (!email.ativo()) {
+            user.markEmailVerified(now);
+            return;
+        }
+        String token = emailTokens.criar(user.getId(), user.getEmail(), EmailTokenService.Tipo.CONFIRMAR);
+        email.confirmarEmail(user.getEmail(), user.getDisplayName(), user.getLocale(), token);
+    }
+
+    /** Link de confirmação aberto. Só vale para o e-mail atual da conta (trocou depois do envio: não vale). */
+    @Transactional
+    public void confirmEmail(String token) {
+        EmailTokenService.Uso uso = emailTokens.consumir(token, EmailTokenService.Tipo.CONFIRMAR).orElseThrow(AuthService::linkInvalido);
+        UserAccount user = users.findById(uso.userId()).orElseThrow(AuthService::linkInvalido);
+        if (!user.getEmail().equals(uso.email())) {
+            throw linkInvalido();
+        }
+        user.markEmailVerified(clock.instant());
+        audit.record(user.getId(), "user.email_verified", "user", user.getId(), null);
+    }
+
+    /** Reenvia o link de confirmação, no máximo um por minuto. */
+    @Transactional
+    public void resendConfirmation(UUID userId) {
+        UserAccount user = get(userId);
+        if (user.isEmailVerified()) {
+            throw DomainException.conflict("email_already_verified", "Este e-mail já está confirmado");
+        }
+        if (!email.ativo()) {
+            throw new DomainException(HttpStatus.SERVICE_UNAVAILABLE, "email_disabled", "O envio de e-mail não está configurado neste servidor");
+        }
+        Instant agora = clock.instant();
+        if (emailTokens.ultimo(userId, EmailTokenService.Tipo.CONFIRMAR).filter(t -> t.isAfter(agora.minusSeconds(60))).isPresent()) {
+            throw new DomainException(HttpStatus.TOO_MANY_REQUESTS, "rate_limited", "Espere um minuto para pedir outro link");
+        }
+        enviarConfirmacaoOuDispensar(user, agora);
+    }
+
+    /**
+     * "Esqueci minha senha" por e-mail. Sempre a mesma resposta e o envio em segundo plano: nem a resposta nem o tempo
+     * dizem se o e-mail tem conta.
+     */
+    @Transactional
+    public void forgotPassword(String rawEmail) {
+        if (!email.ativo()) {
+            return;
+        }
+        Instant agora = clock.instant();
+        users.findByEmail(normalizeEmail(rawEmail))
+                // No máximo um link por minuto por conta: ninguém enche a caixa de outra pessoa. Mesma resposta de sempre.
+                .filter(user -> emailTokens.ultimo(user.getId(), EmailTokenService.Tipo.REDEFINIR).filter(t -> t.isAfter(agora.minusSeconds(60))).isEmpty())
+                .ifPresent(user -> {
+            String token = emailTokens.criar(user.getId(), user.getEmail(), EmailTokenService.Tipo.REDEFINIR);
+            email.redefinirSenha(user.getEmail(), user.getDisplayName(), user.getLocale(), token);
+            audit.record(user.getId(), "user.password_reset_requested", "user", user.getId(), null);
+        });
+    }
+
+    /**
+     * Troca a senha pelo link do e-mail: desbloqueia a conta, encerra as sessões e avisa por e-mail. Quem tem 2FA continua
+     * precisando do código para entrar: o link troca a senha, não abre sessão.
+     */
+    @Transactional
+    public void resetPassword(String token, String newPassword) {
+        EmailTokenService.Uso uso = emailTokens.consumir(token, EmailTokenService.Tipo.REDEFINIR).orElseThrow(AuthService::linkInvalido);
+        UserAccount user = users.findById(uso.userId()).orElseThrow(AuthService::linkInvalido);
+        if (!user.getEmail().equals(uso.email())) {
+            throw linkInvalido();
+        }
+        Instant agora = clock.instant();
+        user.changePassword(passwordEncoder.encode(newPassword), agora);
+        user.registerSuccessfulLogin(agora);
+        user.markEmailVerified(agora);
+        refreshTokens.revokeAllOfUser(user.getId(), agora);
+        audit.record(user.getId(), "user.password_reset", "user", user.getId(), null);
+        email.senhaAlterada(user.getEmail(), user.getDisplayName(), user.getLocale());
+    }
+
+    private static DomainException linkInvalido() {
+        return DomainException.badRequest("invalid_link", "Link inválido, usado ou vencido. Peça um novo.");
     }
 
     /** Gera 8 códigos novos e invalida os anteriores. Os códigos só aparecem nesta resposta. */

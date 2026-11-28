@@ -86,6 +86,12 @@ export const api = {
     }),
   twoFactorLogin: (desafio: string, codigo: string) =>
     request<TokenResponse>("/api/v1/auth/2fa", { method: "POST", body: { desafio, codigo }, anonymous: true }),
+  emailStatus: () => request<{ ativo: boolean }>("/api/v1/publico/email", { anonymous: true }),
+  confirmEmail: (token: string) => request<void>("/api/v1/auth/email/confirmar", { method: "POST", body: { token }, anonymous: true }),
+  resendConfirmation: () => request<void>("/api/v1/me/email/reenviar", { method: "POST", body: {} }),
+  forgotPassword: (email: string) => request<void>("/api/v1/auth/senha/esqueci", { method: "POST", body: { email }, anonymous: true }),
+  resetPassword: (token: string, newPassword: string) =>
+    request<void>("/api/v1/auth/senha/redefinir", { method: "POST", body: { token, newPassword }, anonymous: true }),
   twoFactorStatus: () => request<TwoFactorStatus>("/api/v1/me/2fa"),
   twoFactorStart: (senha: string) => request<TwoFactorSetup>("/api/v1/me/2fa/iniciar", { method: "POST", body: { senha } }),
   twoFactorEnable: (codigo: string) => request<{ codigos: string[] }>("/api/v1/me/2fa/ativar", { method: "POST", body: { codigo } }),

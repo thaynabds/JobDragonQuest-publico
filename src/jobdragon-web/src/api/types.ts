@@ -90,6 +90,8 @@ export interface Me {
   twoFactorEnabled?: boolean;
   /** Conta da equipe: precisa de 2FA para usar o painel da equipe. */
   twoFactorRequired?: boolean;
+  /** E-mail confirmado pelo link enviado (#286). */
+  emailVerified?: boolean;
 }
 
 /** Primeira etapa do login quando a conta tem 2FA: sem sessão, só o desafio. */

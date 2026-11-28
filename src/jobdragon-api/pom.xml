@@ -23,6 +23,11 @@
 	</properties>
 
 	<dependencies>
+		<!-- E-mail transacional por SMTP de qualquer provedor (#286). Desligado sem JOBDRAGON_SMTP_HOST. -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-mail</artifactId>
+		</dependency>
 		<!-- Leitor de links: resolvedor de DNS próprio, para a conexão usar só os IPs públicos já conferidos (DNS rebinding). -->
 		<dependency>
 			<groupId>org.apache.httpcomponents.client5</groupId>

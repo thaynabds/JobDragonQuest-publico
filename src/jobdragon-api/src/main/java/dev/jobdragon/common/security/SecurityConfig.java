@@ -81,7 +81,8 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.POST,
                                 "/api/v1/auth/register", "/api/v1/auth/login",
-                                "/api/v1/auth/refresh", "/api/v1/auth/logout", "/api/v1/auth/recover", "/api/v1/auth/2fa").permitAll()
+                                "/api/v1/auth/refresh", "/api/v1/auth/logout", "/api/v1/auth/recover", "/api/v1/auth/2fa",
+                                "/api/v1/auth/email/confirmar", "/api/v1/auth/senha/esqueci", "/api/v1/auth/senha/redefinir").permitAll()
                         .requestMatchers("/actuator/health", "/actuator/health/**").permitAll()
                         // Páginas e avisos públicos (ex.: dados legais, avisos assinados das provedoras de pagamento).
                         // Cada rota aqui confere o que precisa por conta própria; sem login, nunca devolve dado de conta.

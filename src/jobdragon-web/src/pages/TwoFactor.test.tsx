@@ -14,6 +14,7 @@ const mocks = vi.hoisted(() => ({
   twoFactorDisable: vi.fn(),
   twoFactorRenewCodes: vi.fn(),
   recoverAccount: vi.fn(),
+  emailStatus: vi.fn(() => Promise.resolve({ data: { ativo: false } })),
 }));
 const auth = vi.hoisted(() => ({ login: vi.fn(), register: vi.fn(), completeTwoFactor: vi.fn(), logout: vi.fn() }));
 vi.mock("../api/endpoints", () => ({ api: mocks }));
@@ -29,6 +30,7 @@ const comIdioma = (ui: React.ReactElement) =>
 describe("verificação em duas etapas", () => {
   beforeEach(() => {
     Object.values(mocks).forEach((m) => m.mockReset());
+    mocks.emailStatus.mockResolvedValue({ data: { ativo: false } });
     Object.values(auth).forEach((m) => m.mockReset());
   });
 

@@ -104,6 +104,14 @@ jobdragon:
       email: ${JOBDRAGON_LEGAL_EMAIL:}
       cidade: ${JOBDRAGON_LEGAL_CIDADE:}
       versao: ${JOBDRAGON_TERMOS_VERSAO:2026-11-26}
+  # E-mail transacional (#286): SMTP de qualquer provedor, sempre com STARTTLS. Sem host, remetente e URL https, fica desligado.
+  email:
+    host: ${JOBDRAGON_SMTP_HOST:}
+    port: ${JOBDRAGON_SMTP_PORT:587}
+    usuario: ${JOBDRAGON_SMTP_USUARIO:}
+    senha: ${JOBDRAGON_SMTP_SENHA:}
+    remetente: ${JOBDRAGON_EMAIL_REMETENTE:}
+    url-base: ${JOBDRAGON_URL_PUBLICA:}
   registration:
     # Contas novas por IP por hora (o mesmo IP com e-mails diferentes não cria contas sem parar).
     per-ip-per-hour: ${JOBDRAGON_CADASTROS_POR_IP_HORA:5}
