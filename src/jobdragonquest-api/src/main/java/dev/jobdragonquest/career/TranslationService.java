@@ -3,10 +3,16 @@ package dev.jobdragonquest.career;
 import java.net.URI;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.time.Clock;
+import java.time.Duration;
+import java.time.Instant;
 import java.util.ArrayList;
+import java.util.HexFormat;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 
 import org.springframework.stereotype.Service;
 import org.springframework.web.util.HtmlUtils;
@@ -19,29 +25,47 @@ import tools.jackson.databind.json.JsonMapper;
  * Tradução automática do português para o idioma da vaga pelo serviço gratuito MyMemory. Só roda quando a pessoa liga a
  * opção no perfil, porque o texto sai do servidor. Vai só texto de resumo e de experiência, nunca contato ou documento.
  * Falhou ou passou do limite diário do serviço: devolve null e o texto original continua, com aviso para a pessoa.
+ * O cache só poupa a cota diária do serviço quando a pessoa abre o mesmo currículo de novo: é pequeno (200 textos),
+ * dura 1 hora e a chave é um hash, então o texto original de ninguém fica guardado na memória do servidor.
  */
 @Service
 public class TranslationService {
 
     private static final int MAX_CHUNK = 450;
-    private static final int MAX_CACHE = 2000;
+    static final int MAX_CACHE = 200;
+    static final Duration CACHE_TTL = Duration.ofHours(1);
     private static final JsonMapper JSON = JsonMapper.builder().build();
 
-    private final BoundedHttpFetcher fetcher;
-    private final Map<String, String> cache = new ConcurrentHashMap<>();
+    private record Cached(String text, Instant expires) {
+    }
 
-    TranslationService(BoundedHttpFetcher fetcher) {
+    private final BoundedHttpFetcher fetcher;
+    private final Clock clock;
+    /** LRU: passou de {@link #MAX_CACHE}, sai o usado há mais tempo. Sempre acessado dentro de synchronized. */
+    private final Map<String, Cached> cache = new LinkedHashMap<>(16, 0.75f, true) {
+        @Override
+        protected boolean removeEldestEntry(Map.Entry<String, Cached> eldest) {
+            return size() > MAX_CACHE;
+        }
+    };
+
+    TranslationService(BoundedHttpFetcher fetcher, Clock clock) {
         this.fetcher = fetcher;
+        this.clock = clock;
     }
 
     public String translate(String text, String target) {
         if (text == null || text.isBlank()) {
             return text;
         }
-        String key = target + "|" + text;
-        String known = cache.get(key);
-        if (known != null) {
-            return known;
+        String key = key(target, text);
+        Instant now = clock.instant();
+        synchronized (cache) {
+            Cached known = cache.get(key);
+            if (known != null && known.expires().isAfter(now)) {
+                return known.text();
+            }
+            cache.remove(key);
         }
         StringBuilder out = new StringBuilder();
         for (String chunk : chunks(text)) {
@@ -51,11 +75,26 @@ public class TranslationService {
             }
             out.append(piece);
         }
-        if (cache.size() >= MAX_CACHE) {
-            cache.clear();
+        synchronized (cache) {
+            cache.values().removeIf(c -> !c.expires().isAfter(now));
+            cache.put(key, new Cached(out.toString(), now.plus(CACHE_TTL)));
         }
-        cache.put(key, out.toString());
         return out.toString();
+    }
+
+    int cacheSize() {
+        synchronized (cache) {
+            return cache.size();
+        }
+    }
+
+    private static String key(String target, String text) {
+        try {
+            MessageDigest sha = MessageDigest.getInstance("SHA-256");
+            return HexFormat.of().formatHex(sha.digest((target + "|" + text).getBytes(StandardCharsets.UTF_8)));
+        } catch (NoSuchAlgorithmException ex) {
+            throw new IllegalStateException(ex);
+        }
     }
 
     private String remote(String chunk, String target) {

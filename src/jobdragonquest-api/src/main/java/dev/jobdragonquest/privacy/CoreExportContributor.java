@@ -1,5 +1,7 @@
 package dev.jobdragonquest.privacy;
 
+import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 import org.springframework.core.annotation.Order;
@@ -51,10 +53,17 @@ class CoreExportContributor implements ExportContributor {
         out.table("concursos_documentos", "select c.* from contest_document c join contest k on k.id = c.contest_id where k.user_id = ?", u);
         out.table("concursos_mencoes", "select c.* from contest_match c join contest k on k.id = c.contest_id where k.user_id = ?", u);
         out.table("envio_automatico", "select * from envio_automatico where user_id = ?", u);
-        out.table("documentos", "select * from stored_document where user_id = ?", u);
+        // Sem a coluna data: o "select *" trazia todos os arquivos para a memória só para descartá-los na limpeza.
+        out.table("documentos", "select id, profile_id, application_id, kind, name, content_type, size_bytes, sha256, version, extracted_text, "
+                + "created_at from stored_document where user_id = ?", u);
         out.table("historico_de_atividade", "select action, entity_type, entity_id, details, created_at from audit_log where user_id = ? order by created_at", u);
-        jdbc.query("select id, name, data from stored_document where user_id = ? order by created_at", rs -> {
-            out.file(rs.getString("id").substring(0, 8) + "-" + rs.getString("name"), rs.getBytes("data"));
-        }, u);
+        // Um arquivo por consulta: o driver do PostgreSQL leria todas as linhas de uma vez, com todos os arquivos juntos.
+        List<Map<String, Object>> docs = jdbc.queryForList("select id, name from stored_document where user_id = ? order by created_at", u);
+        for (Map<String, Object> doc : docs) {
+            String name = String.valueOf(doc.get("id")).substring(0, 8) + "-" + doc.get("name");
+            jdbc.query("select data from stored_document where id = ? and user_id = ?", rs -> {
+                out.file(name, rs.getBinaryStream("data"));
+            }, doc.get("id"), u);
+        }
     }
 }
