@@ -5,6 +5,9 @@ spring:
     password: ""
 
 jobdragon:
+  # Os testes criam centenas de contas do mesmo IP; o limite real (5 por hora) tem teste próprio.
+  registration:
+    per-ip-per-hour: 100000
   security:
     # Segredo exclusivo dos testes (32 bytes aleatórios). Não é usado fora daqui.
     jwt-secret: "u5Vx3dQ8kq2m0yJ7cP1wT9rL4bN6hF2sA8eZ0gK3vXo="

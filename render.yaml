@@ -28,6 +28,9 @@ services:
         value: https://jobdragon.works
       - key: JOBDRAGON_PORT
         value: "8080"
+      # O Render põe um proxy na frente: sem isto, todo limite por IP enxerga o IP do proxy (um só para todo mundo).
+      - key: JOBDRAGON_FORWARD_HEADERS
+        value: native
       # Pagamentos e páginas legais (docs/comercial/pagamentos.md): valores colados à mão no painel do Render.
       - key: JOBDRAGON_URL_PUBLICA
         value: https://jobdragon.works

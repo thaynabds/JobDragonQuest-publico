@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.RestController;
 import dev.jobdragon.common.error.DomainException;
 import dev.jobdragon.common.security.CurrentUser;
 import dev.jobdragon.common.security.LoginRateLimiter;
+import dev.jobdragon.common.security.RegistrationIpLimiter;
 import dev.jobdragon.common.security.SecurityProperties;
 import dev.jobdragon.identity.AuthDtos.ChangeEmailRequest;
 import dev.jobdragon.identity.AuthDtos.ChangePasswordRequest;
@@ -46,12 +47,15 @@ class AuthController {
 
     private final AuthService auth;
     private final LoginRateLimiter rateLimiter;
+    private final RegistrationIpLimiter registrationsPerIp;
     private final SecurityProperties properties;
     private final CurrentUser currentUser;
 
-    AuthController(AuthService auth, LoginRateLimiter rateLimiter, SecurityProperties properties, CurrentUser currentUser) {
+    AuthController(AuthService auth, LoginRateLimiter rateLimiter, RegistrationIpLimiter registrationsPerIp, SecurityProperties properties,
+            CurrentUser currentUser) {
         this.auth = auth;
         this.rateLimiter = rateLimiter;
+        this.registrationsPerIp = registrationsPerIp;
         this.properties = properties;
         this.currentUser = currentUser;
     }
@@ -59,6 +63,9 @@ class AuthController {
     @PostMapping("/auth/register")
     ResponseEntity<TokenResponse> register(@Valid @RequestBody RegisterRequest body, HttpServletRequest request) {
         limit("register", request, body.email());
+        if (!registrationsPerIp.permitir(request.getRemoteAddr())) {
+            throw new DomainException(HttpStatus.TOO_MANY_REQUESTS, "rate_limited", "Muitas contas criadas daqui. Tente de novo mais tarde.");
+        }
         return withSession(HttpStatus.CREATED, auth.register(body));
     }
 

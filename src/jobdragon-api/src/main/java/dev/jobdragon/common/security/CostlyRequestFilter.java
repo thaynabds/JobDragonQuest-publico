@@ -3,11 +3,6 @@ package dev.jobdragon.common.security;
 import java.io.IOException;
 import java.time.Clock;
 import java.time.Duration;
-import java.time.Instant;
-import java.util.ArrayDeque;
-import java.util.Deque;
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Pattern;
 
 import org.springframework.http.HttpStatus;
@@ -30,15 +25,13 @@ public class CostlyRequestFilter extends OncePerRequestFilter {
 
     static final int MAX_POR_JANELA = 30;
     static final Duration JANELA = Duration.ofMinutes(10);
-    private static final int MAX_CHAVES = 50_000;
     static final Pattern CARAS = Pattern.compile("/api/v1/(jobs/from-link|documents/read(-link)?|(profiles|applications)/[^/]+/documents"
             + "|sources/[^/]+/run|contests/[^/]+/scan|applications/import(/.*)?)");
 
-    private final Clock clock;
-    private final Map<String, Deque<Instant>> chamadas = new ConcurrentHashMap<>();
+    private final SlidingWindowLimiter limiter;
 
     public CostlyRequestFilter(Clock clock) {
-        this.clock = clock;
+        this.limiter = new SlidingWindowLimiter(MAX_POR_JANELA, JANELA, clock);
     }
 
     @Override
@@ -60,28 +53,6 @@ public class CostlyRequestFilter extends OncePerRequestFilter {
     }
 
     boolean permitir(String chave) {
-        Instant agora = clock.instant();
-        Instant inicio = agora.minus(JANELA);
-        if (chamadas.size() > MAX_CHAVES) {
-            chamadas.entrySet().removeIf(e -> {
-                synchronized (e.getValue()) {
-                    return e.getValue().isEmpty() || e.getValue().peekLast().isBefore(inicio);
-                }
-            });
-            if (chamadas.size() > MAX_CHAVES && !chamadas.containsKey(chave)) {
-                return false;
-            }
-        }
-        Deque<Instant> janela = chamadas.computeIfAbsent(chave, k -> new ArrayDeque<>());
-        synchronized (janela) {
-            while (!janela.isEmpty() && janela.peekFirst().isBefore(inicio)) {
-                janela.pollFirst();
-            }
-            if (janela.size() >= MAX_POR_JANELA) {
-                return false;
-            }
-            janela.addLast(agora);
-            return true;
-        }
+        return limiter.permitir(chave);
     }
 }
