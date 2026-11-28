@@ -23,13 +23,14 @@ services:
       # E-mails que podem criar conta: definidos no painel do Render, fora do repositório.
       - key: JOBDRAGON_ALLOWED_EMAILS
         sync: false
+      # Domínio próprio (docs/comercial/deploy.md, seção Domínio). www redireciona para o domínio principal.
       - key: JOBDRAGON_ALLOWED_ORIGINS
-        value: https://jobdragon.onrender.com
+        value: https://jobdragon.works
       - key: JOBDRAGON_PORT
         value: "8080"
       # Pagamentos e páginas legais (docs/comercial/pagamentos.md): valores colados à mão no painel do Render.
       - key: JOBDRAGON_URL_PUBLICA
-        sync: false
+        value: https://jobdragon.works
       - key: JOBDRAGON_MP_ACCESS_TOKEN
         sync: false
       - key: JOBDRAGON_MP_WEBHOOK_SECRET
@@ -62,6 +63,9 @@ services:
     name: jobdragon
     runtime: static
     rootDir: src/jobdragon-web
+    domains:
+      - jobdragon.works
+      - www.jobdragon.works
     buildCommand: npm ci && npm run build
     staticPublishPath: dist
     autoDeploy: true
