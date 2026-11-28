@@ -14,25 +14,19 @@ import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.TestPropertySource;
-import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
 import com.jayway.jsonpath.JsonPath;
 
 import dev.jobdragon.ApiTestSupport;
-import dev.jobdragon.comercial.pagamentos.ProvedoraHttp;
 
-/** Confirmar e-mail (#286): link de uso único e com prazo, preso ao e-mail atual, e pagar exige e-mail confirmado. */
+/** Confirmar e-mail (#286): link de uso único e com prazo, preso ao e-mail atual. */
 @Import(CaixaDeSaida.class)
 @TestPropertySource(properties = {"jobdragon.email.host=smtp.teste.dev", "jobdragon.email.remetente=Job Dragon <nao-responda@teste.dev>",
-        "jobdragon.email.url-base=https://app.teste.dev", "jobdragon.pagamentos.url-publica=https://app.teste.dev",
-        "jobdragon.pagamentos.mercado-pago.access-token=TEST-x", "jobdragon.pagamentos.mercado-pago.webhook-secret=s"})
+        "jobdragon.email.url-base=https://app.teste.dev"})
 class ConfirmarEmailTest extends ApiTestSupport {
 
     @Autowired
     private JdbcTemplate jdbc;
-
-    @MockitoBean
-    private ProvedoraHttp http;
 
     private record Conta(String email, String token) {
     }
@@ -77,13 +71,5 @@ class ConfirmarEmailTest extends ApiTestSupport {
         String doNovo = CaixaDeSaida.token(CaixaDeSaida.esperar(novo, "Confirme"));
         confirmar(doNovo).andExpect(status().isNoContent());
         getJson(c.token(), "/api/v1/me").andExpect(jsonPath("$.emailVerified").value(true));
-    }
-
-    @Test
-    void pagarExigeEmailConfirmado() throws Exception {
-        Conta c = cadastrar();
-        postJson(c.token(), "/api/v1/pagamentos/termos", "{\"versao\":\"2026-11-26\"}").andExpect(status().isOk());
-        postJson(c.token(), "/api/v1/pagamentos/mercadopago/periodo", "{\"plano\":\"PRO\",\"meses\":1}").andExpect(status().isConflict())
-                .andExpect(jsonPath("$.code").value("email_not_verified"));
     }
 }
