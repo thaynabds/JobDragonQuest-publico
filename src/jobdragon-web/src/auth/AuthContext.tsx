@@ -3,12 +3,14 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { forgetSettings } from "../assistant/settings";
 import { onTokenChange, refreshSession, setAccessToken } from "../api/client";
 import { api } from "../api/endpoints";
-import type { Me } from "../api/types";
+import type { Me, TokenResponse } from "../api/types";
 
 interface Auth {
   user: Me | null;
   ready: boolean;
-  login: (email: string, password: string, rememberMe?: boolean) => Promise<void>;
+  /** Com 2FA ativo, devolve o desafio da segunda etapa em vez de entrar. */
+  login: (email: string, password: string, rememberMe?: boolean) => Promise<{ desafio: string } | null>;
+  completeTwoFactor: (desafio: string, codigo: string) => Promise<void>;
   register: (displayName: string, email: string, password: string, locale: string) => Promise<void>;
   logout: () => Promise<void>;
   reloadUser: () => Promise<void>;
@@ -53,6 +55,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       ready,
       login: async (email, password, rememberMe = true) => {
         const { data } = await api.login({ email, password, rememberMe });
+        if ("segundoFator" in data && data.segundoFator) {
+          return { desafio: data.desafio };
+        }
+        setAccessToken((data as TokenResponse).accessToken);
+        await loadMe();
+        return null;
+      },
+      completeTwoFactor: async (desafio, codigo) => {
+        const { data } = await api.twoFactorLogin(desafio, codigo);
         setAccessToken(data.accessToken);
         await loadMe();
       },

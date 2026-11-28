@@ -37,6 +37,11 @@ public class Equipe {
         if (!quem.getRole().atLeast(minimo)) {
             throw new DomainException(HttpStatus.FORBIDDEN, "forbidden", "Acesso negado");
         }
+        // Senha de equipe vazada não basta (#285): o painel da equipe exige a verificação em duas etapas ativa.
+        if (!quem.isTwoFactorEnabled()) {
+            throw new DomainException(HttpStatus.FORBIDDEN, "two_factor_required",
+                    "Ative a verificação em duas etapas em Configurações para usar o painel da equipe.");
+        }
         return quem;
     }
 

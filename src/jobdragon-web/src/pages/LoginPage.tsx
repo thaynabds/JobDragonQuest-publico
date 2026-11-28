@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 
+import { ApiError } from "../api/client";
 import { api } from "../api/endpoints";
 import { useAuth } from "../auth/AuthContext";
 import { LanguageSelect } from "../components/LanguageSelect";
@@ -9,7 +10,7 @@ import { useI18n } from "../i18n/I18nContext";
 
 export function LoginPage() {
   const { t, locale, errorMessage } = useI18n();
-  const { login, register } = useAuth();
+  const { login, register, completeTwoFactor } = useAuth();
   // /entrar?modo=cadastro abre direto no cadastro (botões "Testar grátis" da página de apresentação).
   const [mode, setMode] = useState<"login" | "register" | "recover">(() =>
     new URLSearchParams(window.location.search).get("modo") === "cadastro" ? "register" : "login",
@@ -22,6 +23,9 @@ export function LoginPage() {
   const [code, setCode] = useState("");
   const [info, setInfo] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // Segunda etapa do login quando a conta tem 2FA (#285): o desafio vale 5 minutos e só vira sessão com o código.
+  const [desafio, setDesafio] = useState<string | null>(null);
+  const [codigo2fa, setCodigo2fa] = useState("");
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
@@ -34,17 +38,56 @@ export function LoginPage() {
         setCode("");
         setPassword("");
         setInfo(t("auth.recovered"));
+      } else if (desafio) {
+        await completeTwoFactor(desafio, codigo2fa.trim());
       } else if (mode === "login") {
-        await login(email.trim(), password, remember);
+        const etapa = await login(email.trim(), password, remember);
+        if (etapa) {
+          setDesafio(etapa.desafio);
+          setPassword("");
+        }
       } else {
         await register(displayName.trim(), email.trim(), password, locale);
       }
     } catch (err) {
+      if (err instanceof ApiError && err.code === "invalid_challenge") {
+        setDesafio(null);
+        setCodigo2fa("");
+      }
       setError(errorMessage(err));
     } finally {
       setBusy(false);
     }
   };
+
+  if (desafio) {
+    return (
+      <div className="auth-page">
+        <form className="auth-card" onSubmit={(event) => void submit(event)} noValidate>
+          <h1>{t("twoFactor.loginTitle")}</h1>
+          <p className="muted small">{t("twoFactor.loginHint")}</p>
+          {error && <Notice tone="error">{error}</Notice>}
+          <Field label={t("twoFactor.codeOrBackup")}>
+            <input
+              value={codigo2fa}
+              onChange={(event) => setCodigo2fa(event.target.value)}
+              required
+              maxLength={32}
+              autoFocus
+              inputMode="text"
+              autoComplete="one-time-code"
+            />
+          </Field>
+          <Button type="submit" variant="primary" disabled={busy || codigo2fa.trim().length < 6}>
+            {t("twoFactor.verify")}
+          </Button>
+          <button type="button" className="link-button" onClick={() => { setDesafio(null); setCodigo2fa(""); setError(null); }}>
+            {t("twoFactor.back")}
+          </button>
+        </form>
+      </div>
+    );
+  }
 
   return (
     <div className="auth-page">

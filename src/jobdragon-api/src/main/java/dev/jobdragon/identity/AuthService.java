@@ -23,6 +23,7 @@ import dev.jobdragon.common.error.NotFoundException;
 import dev.jobdragon.common.security.SecurityProperties;
 import dev.jobdragon.identity.AuthDtos.ChangeEmailRequest;
 import dev.jobdragon.identity.AuthDtos.ChangePasswordRequest;
+import dev.jobdragon.identity.AuthDtos.LoginOutcome;
 import dev.jobdragon.identity.AuthDtos.LoginRequest;
 import dev.jobdragon.identity.AuthDtos.RecoverRequest;
 import dev.jobdragon.identity.AuthDtos.UpdateNameRequest;
@@ -55,11 +56,13 @@ public class AuthService {
     private final org.springframework.context.ApplicationEventPublisher events;
     private final SecureRandom random = new SecureRandom();
     private final java.util.Map<String, UnknownAttempts> unknownAttempts = new java.util.concurrent.ConcurrentHashMap<>();
+    private final TwoFactorService twoFactor;
 
     AuthService(UserAccountRepository users, RefreshTokenRepository refreshTokens, TokenService tokens,
             PasswordEncoder passwordEncoder, AuditService audit, SecurityProperties properties, Clock clock,
             RegistrationProperties registration, RecoveryCodeRepository recoveryCodes, PersonalTokenRepository personalTokens,
-            dev.jobdragon.privacy.PrivacyProperties privacy, org.springframework.context.ApplicationEventPublisher events) {
+            dev.jobdragon.privacy.PrivacyProperties privacy, org.springframework.context.ApplicationEventPublisher events, TwoFactorService twoFactor) {
+        this.twoFactor = twoFactor;
         this.personalTokens = personalTokens;
         this.privacy = privacy;
         this.events = events;
@@ -94,7 +97,7 @@ public class AuthService {
     }
 
     @Transactional(noRollbackFor = DomainException.class)
-    public Session login(LoginRequest request) {
+    public LoginOutcome login(LoginRequest request) {
         Instant now = clock.instant();
         Optional<UserAccount> found = users.findByEmail(normalizeEmail(request.email()));
         int limit = properties.login().lockoutAfterFailures();
@@ -127,9 +130,25 @@ public class AuthService {
                 throw unknownEmailFailure(normalizeEmail(request.email()), now, limit);
             }
         }
+        if (user.isTwoFactorEnabled()) {
+            // Senha certa, mas a sessão só sai com o código do app (#285).
+            audit.record(user.getId(), "auth.two_factor_challenge", "user", user.getId(), null);
+            return new LoginOutcome(null, twoFactor.criarDesafio(user, !Boolean.FALSE.equals(request.rememberMe())));
+        }
         user.registerSuccessfulLogin(now);
         audit.record(user.getId(), "auth.login", "user", user.getId(), null);
-        return openSession(user, UUID.randomUUID(), now);
+        return new LoginOutcome(openSession(user, UUID.randomUUID(), now), null);
+    }
+
+    /** Segunda etapa: troca o desafio e o código por uma sessão. Devolve também o "permanecer conectado" da primeira. */
+    @Transactional(noRollbackFor = DomainException.class)
+    public java.util.Map.Entry<Session, Boolean> completeTwoFactor(String challenge, String code) {
+        TwoFactorService.DesafioConcluido ok = twoFactor.concluirDesafio(challenge, code);
+        Instant now = clock.instant();
+        UserAccount user = ok.user();
+        user.registerSuccessfulLogin(now);
+        audit.record(user.getId(), "auth.login", "user", user.getId(), "com verificação em duas etapas");
+        return java.util.Map.entry(openSession(user, UUID.randomUUID(), now), ok.rememberMe());
     }
 
     /** Troca o refresh token por um novo par. Um token já usado revoga a família inteira (detecção de roubo). */

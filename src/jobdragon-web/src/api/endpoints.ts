@@ -55,7 +55,7 @@ import type {
   TransitionResult,
   SystemVersion,
 } from "./types";
-import type { Contest, ContestInput } from "./types";
+import type { Contest, ContestInput, TwoFactorChallenge, TwoFactorSetup, TwoFactorStatus } from "./types";
 
 const id = (value: string) => encodeURIComponent(value);
 
@@ -79,11 +79,19 @@ export const api = {
       anonymous: true,
     }),
   login: (body: { email: string; password: string; rememberMe: boolean }) =>
-    request<TokenResponse>("/api/v1/auth/login", {
+    request<TokenResponse | TwoFactorChallenge>("/api/v1/auth/login", {
       method: "POST",
       body,
       anonymous: true,
     }),
+  twoFactorLogin: (desafio: string, codigo: string) =>
+    request<TokenResponse>("/api/v1/auth/2fa", { method: "POST", body: { desafio, codigo }, anonymous: true }),
+  twoFactorStatus: () => request<TwoFactorStatus>("/api/v1/me/2fa"),
+  twoFactorStart: (senha: string) => request<TwoFactorSetup>("/api/v1/me/2fa/iniciar", { method: "POST", body: { senha } }),
+  twoFactorEnable: (codigo: string) => request<{ codigos: string[] }>("/api/v1/me/2fa/ativar", { method: "POST", body: { codigo } }),
+  twoFactorDisable: (senha: string, codigo: string) => request<void>("/api/v1/me/2fa/desativar", { method: "POST", body: { senha, codigo } }),
+  twoFactorRenewCodes: (senha: string, codigo: string) =>
+    request<{ codigos: string[] }>("/api/v1/me/2fa/codigos", { method: "POST", body: { senha, codigo } }),
   logout: () => request<void>("/api/v1/auth/logout", { method: "POST", anonymous: true }),
   me: () => request<Me>("/api/v1/me"),
 

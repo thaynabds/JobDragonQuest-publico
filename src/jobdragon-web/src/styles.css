@@ -1317,3 +1317,7 @@ body.aw-themed .bell-panel {
   height: 12px;
   accent-color: var(--primary);
 }
+
+/* Verificação em duas etapas (#285) */
+.totp-key { font-size: 1.1rem; letter-spacing: 0.08em; word-break: break-all; }
+.backup-codes { columns: 2; list-style: none; padding: 0; font-size: 1rem; }

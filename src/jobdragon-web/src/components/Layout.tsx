@@ -96,6 +96,13 @@ export function Layout() {
             </span>
           </div>
         )}
+        {user?.twoFactorRequired && !user.twoFactorEnabled && (
+          <div className="notice notice-info" role="status">
+            <span>
+              {t("twoFactor.requiredBanner")} <NavLink to="/configuracoes">{t("twoFactor.start")}</NavLink>
+            </span>
+          </div>
+        )}
         <Outlet />
       </main>
     </div>
