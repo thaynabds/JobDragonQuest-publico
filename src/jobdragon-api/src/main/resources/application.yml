@@ -61,6 +61,9 @@ jobdragon:
     refresh-token-ttl: P14D
     # Marque false só em desenvolvimento local sem HTTPS.
     secure-cookies: ${JOBDRAGON_SECURE_COOKIES:true}
+    # Chave própria (Base64, 32 bytes) que cifra o segredo do 2FA no banco: openssl rand -base64 32. Sem ela, é derivada do
+    # segredo do JWT, e trocar o JWT obriga quem tem 2FA a configurar de novo.
+    totp-key: ${JOBDRAGON_TOTP_KEY:}
     allowed-origins: ${JOBDRAGON_ALLOWED_ORIGINS:http://127.0.0.1:5173,http://localhost:5173}
     login:
       max-attempts-per-window: 10
@@ -102,6 +105,8 @@ jobdragon:
       cidade: ${JOBDRAGON_LEGAL_CIDADE:}
       versao: ${JOBDRAGON_TERMOS_VERSAO:2026-11-26}
   registration:
+    # Contas novas por IP por hora (o mesmo IP com e-mails diferentes não cria contas sem parar).
+    per-ip-per-hour: ${JOBDRAGON_CADASTROS_POR_IP_HORA:5}
     # Num servidor público, só estes e-mails podem criar conta (separados por vírgula). Vazio: qualquer um (uso local).
     allowed-emails: ${JOBDRAGON_ALLOWED_EMAILS:}
   notifications:

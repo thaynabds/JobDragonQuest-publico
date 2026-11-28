@@ -25,7 +25,10 @@ import dev.jobdragon.common.security.SecurityProperties;
 import dev.jobdragon.identity.AuthDtos.ChangeEmailRequest;
 import dev.jobdragon.identity.AuthDtos.ChangePasswordRequest;
 import dev.jobdragon.identity.AuthDtos.CurrentPasswordRequest;
+import dev.jobdragon.identity.AuthDtos.LoginOutcome;
 import dev.jobdragon.identity.AuthDtos.LoginRequest;
+import dev.jobdragon.identity.AuthDtos.TwoFactorChallengeResponse;
+import dev.jobdragon.identity.AuthDtos.TwoFactorLoginRequest;
 import dev.jobdragon.identity.AuthDtos.RecoverRequest;
 import dev.jobdragon.identity.AuthDtos.RecoveryCodes;
 import dev.jobdragon.identity.AuthDtos.RecoveryStatus;
@@ -70,9 +73,25 @@ class AuthController {
     }
 
     @PostMapping("/auth/login")
-    ResponseEntity<TokenResponse> login(@Valid @RequestBody LoginRequest body, HttpServletRequest request) {
+    ResponseEntity<?> login(@Valid @RequestBody LoginRequest body, HttpServletRequest request) {
         limit("login", request, body.email());
-        return withSession(HttpStatus.OK, auth.login(body), !Boolean.FALSE.equals(body.rememberMe()));
+        LoginOutcome outcome = auth.login(body);
+        if (outcome.challenge() != null) {
+            // Sem cookie e sem token: só o desafio da segunda etapa.
+            return ResponseEntity.ok().header(HttpHeaders.CACHE_CONTROL, "no-store")
+                    .body(new TwoFactorChallengeResponse(true, outcome.challenge(), TwoFactorService.VALIDADE_DESAFIO.toSeconds()));
+        }
+        return withSession(HttpStatus.OK, outcome.session(), !Boolean.FALSE.equals(body.rememberMe()));
+    }
+
+    /** Segunda etapa do login com 2FA: o desafio da primeira e o código do app (ou um código de reserva). */
+    @PostMapping("/auth/2fa")
+    ResponseEntity<TokenResponse> loginTwoFactor(@Valid @RequestBody TwoFactorLoginRequest body,
+            @RequestHeader(name = HttpHeaders.ORIGIN, required = false) String origin, HttpServletRequest request) {
+        checkOrigin(origin);
+        limit("2fa", request, "desafio");
+        var done = auth.completeTwoFactor(body.desafio(), body.codigo());
+        return withSession(HttpStatus.OK, done.getKey(), done.getValue());
     }
 
     @PostMapping("/auth/refresh")

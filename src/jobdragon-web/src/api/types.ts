@@ -86,6 +86,28 @@ export interface Me {
   status?: string;
   suspensionReason?: string | null;
   suspendedUntil?: string | null;
+  /** Verificação em duas etapas ativa (#285). */
+  twoFactorEnabled?: boolean;
+  /** Conta da equipe: precisa de 2FA para usar o painel da equipe. */
+  twoFactorRequired?: boolean;
+}
+
+/** Primeira etapa do login quando a conta tem 2FA: sem sessão, só o desafio. */
+export interface TwoFactorChallenge {
+  segundoFator: true;
+  desafio: string;
+  expiraEm: number;
+}
+
+export interface TwoFactorStatus {
+  ativo: boolean;
+  obrigatorio: boolean;
+  codigosRestantes: number;
+}
+
+export interface TwoFactorSetup {
+  chave: string;
+  uri: string;
 }
 
 export interface Skill {

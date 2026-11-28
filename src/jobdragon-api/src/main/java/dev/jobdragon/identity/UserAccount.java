@@ -67,6 +67,16 @@ public class UserAccount extends AssignedIdEntity {
     @Column(name = "storage_quota_bytes")
     private Long storageQuotaBytes;
 
+    /** Segredo do TOTP cifrado ({@link TotpCipher}). Preenchido e sem {@code totpEnabledAt}: configuração em andamento. */
+    @Column(name = "totp_secret", length = 200)
+    private String totpSecret;
+
+    @Column(name = "totp_enabled_at")
+    private Instant totpEnabledAt;
+
+    @Column(name = "totp_last_step")
+    private Long totpLastStep;
+
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 
@@ -224,6 +234,48 @@ public class UserAccount extends AssignedIdEntity {
 
     public Role getRole() {
         return role;
+    }
+
+    /** 2FA ativo: o login pede o código do app autenticador. */
+    public boolean isTwoFactorEnabled() {
+        return totpEnabledAt != null && totpSecret != null;
+    }
+
+    /** Papéis da equipe precisam de 2FA para usar o painel da equipe (#285). */
+    public boolean requiresTwoFactor() {
+        return role.atLeast(Role.SUPPORT);
+    }
+
+    String getTotpSecret() {
+        return totpSecret;
+    }
+
+    Long getTotpLastStep() {
+        return totpLastStep;
+    }
+
+    void startTwoFactor(String encryptedSecret, Instant now) {
+        this.totpSecret = encryptedSecret;
+        this.totpEnabledAt = null;
+        this.totpLastStep = null;
+        this.updatedAt = now;
+    }
+
+    void enableTwoFactor(long step, Instant now) {
+        this.totpEnabledAt = now;
+        this.totpLastStep = step;
+        this.updatedAt = now;
+    }
+
+    void useTotpStep(long step) {
+        this.totpLastStep = step;
+    }
+
+    void disableTwoFactor(Instant now) {
+        this.totpSecret = null;
+        this.totpEnabledAt = null;
+        this.totpLastStep = null;
+        this.updatedAt = now;
     }
 
     public AccountStatus getStatus() {
