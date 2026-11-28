@@ -19,11 +19,13 @@ fi
 email="$(printf '%s' "$email" | tr '[:upper:]' '[:lower:]' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
 
 env_file="${JOBDRAGON_ENV_FILE:-$root/.env}"
+# Lê só as variáveis do banco, sem executar o arquivo: o api.env do servidor é formato systemd e pode ter valores
+# que o bash não aceita como script (ex.: "Job Dragon <nao-responda@...>").
 if [[ -f "$env_file" ]]; then
-  set -a
-  # shellcheck disable=SC1090
-  . "$env_file"
-  set +a
+  while IFS= read -r linha; do
+    [[ "$linha" =~ ^(JOBDRAGON_DB_URL|JOBDRAGON_DB_USER|JOBDRAGON_DB_PASSWORD)=(.*)$ ]] || continue
+    printf -v "${BASH_REMATCH[1]}" '%s' "${BASH_REMATCH[2]}"
+  done < "$env_file"
 fi
 url="${JOBDRAGON_DB_URL:?Defina JOBDRAGON_DB_URL no .env}"
 if [[ ! "$url" =~ ^jdbc:postgresql://([^:/]+):?([0-9]*)/([A-Za-z0-9_]+)$ ]]; then
