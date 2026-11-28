@@ -1,6 +1,8 @@
 // Nenhuma tela pode ter rolagem horizontal da página, do celular pequeno ao monitor largo (issue de responsividade).
 import { expect, test, type Page } from "@playwright/test";
 
+import { aceitarTermosSeHouver } from "./termos";
+
 const LARGURAS = [320, 375, 768, 1024, 1440];
 
 /**
@@ -74,6 +76,7 @@ test("todas as telas cabem em todas as larguras", async ({ page }) => {
   await page.getByLabel("Seu nome").fill("Pessoa Responsiva");
   await page.getByLabel("E-mail").fill(`resp-${Date.now()}@teste.dev`);
   await page.locator('input[autocomplete="new-password"]').fill("senha-forte-de-teste-123");
+  await aceitarTermosSeHouver(page);
   await page.getByRole("button", { name: "Criar conta" }).click();
   await expect(page.getByRole("heading", { name: "Visão geral" })).toBeVisible();
 
