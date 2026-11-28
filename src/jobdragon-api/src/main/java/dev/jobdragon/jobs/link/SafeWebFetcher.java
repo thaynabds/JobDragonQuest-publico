@@ -7,13 +7,19 @@ import java.net.Inet6Address;
 import java.net.InetAddress;
 import java.net.URI;
 import java.net.UnknownHostException;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
-import java.time.Duration;
 import java.util.Locale;
 
+import org.apache.hc.client5.http.DnsResolver;
+import org.apache.hc.client5.http.classic.methods.HttpGet;
+import org.apache.hc.client5.http.config.ConnectionConfig;
+import org.apache.hc.client5.http.config.RequestConfig;
+import org.apache.hc.client5.http.impl.classic.CloseableHttpClient;
+import org.apache.hc.client5.http.impl.classic.HttpClients;
+import org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManagerBuilder;
+import org.apache.hc.core5.http.Header;
+import org.apache.hc.core5.http.HttpEntity;
+import org.apache.hc.core5.util.Timeout;
 import org.springframework.stereotype.Component;
 
 import dev.jobdragon.common.error.DomainException;
@@ -23,24 +29,52 @@ import dev.jobdragon.common.error.DomainException;
  *
  * <ul>
  *   <li>Só http e https, nas portas padrão (80 e 443), sem usuário e senha no link.</li>
- *   <li>Todos os endereços do host são resolvidos antes; qualquer um interno (loopback, rede local, link-local,
- *       CGNAT, multicast, IPv6 privado, "qualquer endereço") faz recusar.</li>
+ *   <li>Todos os endereços do host são resolvidos; qualquer um interno (loopback, rede local, link-local, CGNAT,
+ *       multicast, IPv6 privado, "qualquer endereço") faz recusar.</li>
+ *   <li>A conexão usa exatamente os IPs que passaram na checagem: o resolvedor de DNS do cliente é o mesmo que
+ *       confere. Um domínio que responde IP público na checagem e IP interno na conexão (DNS rebinding) não passa.</li>
  *   <li>Redirecionamento não é seguido automaticamente: cada salto passa pela mesma checagem, até 3.</li>
- *   <li>Até 2 MiB e 15 segundos por página.</li>
+ *   <li>Até 2 MiB e 15 segundos sem dados por página; sem cookies, sem proxy do ambiente, sem novas tentativas.</li>
  * </ul>
- * Risco que fica: entre a checagem e a conexão o DNS pode mudar (DNS rebinding). A API roda no computador da própria
- * pessoa e devolve o conteúdo só para ela, o que limita o impacto.
  */
 @Component
 public class SafeWebFetcher {
 
     static final int MAX_BYTES = 2 * 1024 * 1024;
     static final int MAX_REDIRECTS = 3;
-    private static final Duration TIMEOUT = Duration.ofSeconds(15);
 
-    private final HttpClient client = HttpClient.newBuilder()
-            .connectTimeout(Duration.ofSeconds(10))
-            .followRedirects(HttpClient.Redirect.NEVER)
+    /** Resolve e recusa na mesma chamada: o que o cliente HTTP recebe é só endereço público. */
+    static final DnsResolver PUBLIC_DNS = new DnsResolver() {
+        @Override
+        public InetAddress[] resolve(String host) throws UnknownHostException {
+            InetAddress[] addresses = InetAddress.getAllByName(host);
+            for (InetAddress address : addresses) {
+                if (isInternal(address)) {
+                    throw new UnknownHostException("endereço interno recusado");
+                }
+            }
+            return addresses;
+        }
+
+        @Override
+        public String resolveCanonicalHostname(String host) {
+            return host;
+        }
+    };
+
+    private final CloseableHttpClient client = HttpClients.custom()
+            .setConnectionManager(PoolingHttpClientConnectionManagerBuilder.create()
+                    .setDnsResolver(PUBLIC_DNS)
+                    .setDefaultConnectionConfig(ConnectionConfig.custom()
+                            .setConnectTimeout(Timeout.ofSeconds(10))
+                            .setSocketTimeout(Timeout.ofSeconds(15))
+                            .build())
+                    .build())
+            .setDefaultRequestConfig(RequestConfig.custom().setResponseTimeout(Timeout.ofSeconds(15)).build())
+            .disableRedirectHandling()
+            .disableAutomaticRetries()
+            .disableCookieManagement()
+            .disableAuthCaching()
             .build();
 
     public String fetchHtml(URI start) {
@@ -52,41 +86,53 @@ public class SafeWebFetcher {
         return fetch(start, maxBytes, "text/html,application/pdf,text/plain");
     }
 
+    private record Resposta(int status, String location, byte[] body) {
+    }
+
     private byte[] fetch(URI start, int maxBytes, String accept) {
         URI current = start;
         for (int hop = 0; hop <= MAX_REDIRECTS; hop++) {
             checkDestination(current);
-            HttpRequest request = HttpRequest.newBuilder(current)
-                    .timeout(TIMEOUT)
-                    .header("Accept", accept)
-                    .header("User-Agent", "Job Dragon (leitura de vaga a pedido da pessoa)")
-                    .GET()
-                    .build();
+            HttpGet get = new HttpGet(current);
+            get.setHeader("Accept", accept);
+            get.setHeader("User-Agent", "Job Dragon (leitura de vaga a pedido da pessoa)");
+            Resposta resposta;
             try {
-                HttpResponse<InputStream> response = client.send(request, HttpResponse.BodyHandlers.ofInputStream());
-                try (InputStream body = response.body()) {
-                    int status = response.statusCode();
+                resposta = client.execute(get, response -> {
+                    int status = response.getCode();
                     if (status >= 300 && status < 400) {
-                        String location = response.headers().firstValue("Location")
-                                .orElseThrow(() -> DomainException.badRequest("link_unreadable", "A página redirecionou sem destino."));
-                        current = current.resolve(location);
-                        continue;
+                        Header location = response.getFirstHeader("Location");
+                        return new Resposta(status, location == null ? null : location.getValue(), null);
                     }
                     if (status < 200 || status >= 300) {
-                        throw DomainException.badRequest("link_unreadable", "A página respondeu com status " + status + ".");
+                        return new Resposta(status, null, null);
                     }
-                    byte[] bytes = body.readNBytes(maxBytes + 1);
-                    if (bytes.length > maxBytes) {
-                        throw DomainException.badRequest("link_too_large", "O conteúdo é grande demais.");
+                    HttpEntity entity = response.getEntity();
+                    if (entity == null) {
+                        return new Resposta(status, null, new byte[0]);
                     }
-                    return bytes;
-                }
+                    try (InputStream body = entity.getContent()) {
+                        return new Resposta(status, null, body.readNBytes(maxBytes + 1));
+                    }
+                });
             } catch (IOException ex) {
+                // Inclui o endereço interno recusado pelo resolvedor: a mesma mensagem, sem dizer o que foi bloqueado.
                 throw DomainException.badRequest("link_unreadable", "Não foi possível abrir a página.");
-            } catch (InterruptedException ex) {
-                Thread.currentThread().interrupt();
-                throw DomainException.badRequest("link_unreadable", "Leitura interrompida.");
             }
+            if (resposta.status() >= 300 && resposta.status() < 400) {
+                if (resposta.location() == null) {
+                    throw DomainException.badRequest("link_unreadable", "A página redirecionou sem destino.");
+                }
+                current = current.resolve(resposta.location());
+                continue;
+            }
+            if (resposta.body() == null) {
+                throw DomainException.badRequest("link_unreadable", "A página respondeu com status " + resposta.status() + ".");
+            }
+            if (resposta.body().length > maxBytes) {
+                throw DomainException.badRequest("link_too_large", "O conteúdo é grande demais.");
+            }
+            return resposta.body();
         }
         throw DomainException.badRequest("link_unreadable", "Redirecionamentos demais.");
     }
@@ -111,6 +157,14 @@ public class SafeWebFetcher {
         }
     }
 
+    private static boolean embeddedInternal(byte a, byte b, byte c, byte d) {
+        try {
+            return isInternal(InetAddress.getByAddress(new byte[] {a, b, c, d}));
+        } catch (UnknownHostException ex) {
+            return true;
+        }
+    }
+
     /** Endereço que não é da internet pública. */
     static boolean isInternal(InetAddress address) {
         if (address.isLoopbackAddress() || address.isAnyLocalAddress() || address.isLinkLocalAddress()
@@ -131,17 +185,20 @@ public class SafeWebFetcher {
             if ((first & 0xfe) == 0xfc) { // fc00::/7, IPv6 privado
                 return true;
             }
-            // IPv4 embutido em IPv6 (::ffff:a.b.c.d): checa o IPv4.
-            boolean mapped = true;
+            // IPv4 embutido em IPv6: ::ffff:a.b.c.d (mapeado), ::a.b.c.d (compatível), 64:ff9b::a.b.c.d (NAT64) e
+            // 2002:aabb:ccdd:: (6to4). Em todos, quem decide é o IPv4 de dentro (ex.: 64:ff9b::a9fe:a9fe = metadados).
+            boolean zeros10 = true;
             for (int i = 0; i < 10; i++) {
-                mapped &= b[i] == 0;
+                zeros10 &= b[i] == 0;
             }
-            if (mapped && (b[10] & 0xff) == 0xff && (b[11] & 0xff) == 0xff) {
-                try {
-                    return isInternal(InetAddress.getByAddress(new byte[] {b[12], b[13], b[14], b[15]}));
-                } catch (UnknownHostException ex) {
-                    return true;
-                }
+            boolean mapped = zeros10 && (b[10] & 0xff) == 0xff && (b[11] & 0xff) == 0xff;
+            boolean compatible = zeros10 && b[10] == 0 && b[11] == 0;
+            boolean nat64 = (b[0] & 0xff) == 0x00 && (b[1] & 0xff) == 0x64 && (b[2] & 0xff) == 0xff && (b[3] & 0xff) == 0x9b;
+            if (mapped || compatible || nat64) {
+                return embeddedInternal(b[12], b[13], b[14], b[15]);
+            }
+            if ((b[0] & 0xff) == 0x20 && (b[1] & 0xff) == 0x02) {
+                return embeddedInternal(b[2], b[3], b[4], b[5]);
             }
         }
         return false;
