@@ -71,25 +71,7 @@ No Cloudflare Pages, o equivalente é um arquivo `_redirects` com `/api/* https:
 
 ### Domínio: jobdragon.works
 
-O painel (site estático) responde em `https://jobdragon.works` e encaminha `/api/*` para a API, então só o painel precisa do domínio. O `render.yaml` já declara `jobdragon.works` e `www.jobdragon.works` no site estático e usa o domínio em `JOBDRAGON_ALLOWED_ORIGINS` e `JOBDRAGON_URL_PUBLICA`.
-
-Ordem certa:
-
-1. Suba os serviços no Render pelo Blueprint (`render.yaml`). Em **Settings → Custom Domains** do site estático, confira que os dois domínios aparecem e anote o IP e o endereço `.onrender.com` que o Render mostrar.
-2. Na Squarespace (**Domains → jobdragon.works → DNS → Custom records**), apague os registros padrão de site da Squarespace e crie:
-
-| Tipo | Host | Valor | Para quê |
-|---|---|---|---|
-| A | `@` | o IP que o Render mostrar (hoje `216.24.57.1`) | domínio principal no Render |
-| CNAME | `www` | o endereço do site no Render (ex.: `jobdragon.onrender.com`) | www, que o Render redireciona |
-| CAA | `@` | `0 issue "letsencrypt.org"` | só as autoridades do Render emitem certificado |
-| CAA | `@` | `0 issue "pki.goog; cansignhttpexchanges=yes"` | idem (Google Trust Services) |
-| TXT | `@` | `v=spf1 -all` | ninguém envia e-mail como @jobdragon.works |
-| TXT | `_dmarc` | `v=DMARC1; p=reject; adkim=s; aspf=s` | provedores recusam e-mail falso com o domínio |
-
-   Não crie registro AAAA (o Render usa IPv4). Se um dia o domínio for **enviar** e-mail, troque o SPF e o DMARC pelos que o serviço de e-mail indicar.
-3. Volte ao Render e clique em **Verify** nos dois domínios. O certificado HTTPS sai sozinho em alguns minutos.
-4. No Paddle, aprove o domínio do site (exigência da conta de produção) e use `https://jobdragon.works/pagar` como link de pagamento padrão. No Mercado Pago e no Paddle, os avisos vão para `https://jobdragon.works/api/v1/publico/pagamentos/...` (ver `pagamentos.md`).
+O domínio está no **Cloudflare**. O caminho recomendado é o servidor próprio descrito em [servidor-producao.md](servidor-producao.md): Nginx com Certificado de Origem do Cloudflare e Authenticated Origin Pulls, firewall que só aceita o Cloudflare, backup cifrado e DNS/SPF/DMARC no painel do Cloudflare. O `render.yaml` continua como alternativa gratuita; nesse caso, aponte o `CNAME` do Cloudflare para o endereço `.onrender.com` e mantenha o SSL em Full (strict).
 
 ### O que não foi testado aqui
 
