@@ -10,7 +10,7 @@ Nenhum número de cartão passa pelo Job Dragon. Chaves e segredos ficam **só**
 
 | Variável | O que é | Onde pegar |
 |---|---|---|
-| `JOBDRAGON_URL_PUBLICA` | Endereço do painel: `https://jobdragon.works` (já no `render.yaml`) | — |
+| `JOBDRAGON_URL_PUBLICA` | Endereço do painel: `https://jobdragon.works` (o `instalar.sh` do servidor já preenche) | — |
 | `JOBDRAGON_MP_ACCESS_TOKEN` | Access token de produção (ou `TEST-…` para testar) | Mercado Pago Developers → sua aplicação → Credenciais |
 | `JOBDRAGON_MP_WEBHOOK_SECRET` | Assinatura secreta dos avisos | Mercado Pago Developers → Webhooks |
 | `JOBDRAGON_PADDLE_API_KEY` | Chave de API (secreta) | Paddle → Developer tools → Authentication |
