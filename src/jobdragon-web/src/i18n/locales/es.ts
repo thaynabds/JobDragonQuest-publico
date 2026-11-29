@@ -376,6 +376,7 @@ export const es: Messages = {
   "notif.type.NO_UPDATE": "Sin actualización",
   "notif.type.NEW_JOBS": "Vacantes nuevas",
   "notif.type.TEST": "Aviso de prueba",
+  "notif.type.PLAN_REMINDER": "Pago y plan",
   "notif.msg.STAGE_CHANGED": "{who}: la etapa cambió a {state}",
   "notif.msg.ACTION_REQUIRED": "{who}: la postulación espera una acción tuya",
   "notif.msg.TECH_TEST": "Prueba técnica pendiente: {who}",

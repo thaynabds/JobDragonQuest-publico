@@ -45,10 +45,15 @@ class PagamentosController {
     private final CurrentUser currentUser;
     private final AuditService audit;
     private final dev.jobdragon.email.EmailService emailService;
+    private final MotivoCancelamento motivos;
+    private final dev.jobdragon.comercial.lembretes.LembretesService lembretes;
 
     PagamentosController(MercadoPagoService mercadoPago, PaddleService paddle, TermosService termos, PlanosService planos, PagamentosProperties props,
-            UserAccountRepository users, CurrentUser currentUser, AuditService audit, dev.jobdragon.email.EmailService emailService) {
+            UserAccountRepository users, CurrentUser currentUser, AuditService audit, dev.jobdragon.email.EmailService emailService,
+            MotivoCancelamento motivos, dev.jobdragon.comercial.lembretes.LembretesService lembretes) {
         this.emailService = emailService;
+        this.motivos = motivos;
+        this.lembretes = lembretes;
         this.mercadoPago = mercadoPago;
         this.paddle = paddle;
         this.termos = termos;
@@ -111,9 +116,15 @@ class PagamentosController {
         return new Transacao(paddle.checkout(comprador(), escolha.plano()));
     }
 
-    /** Cancela a renovação. O plano continua até o fim do período já pago. */
+    record Cancelado(java.time.Instant validoAte) {
+    }
+
+    /**
+     * Cancela a renovação. O plano continua até o fim do período já pago: a resposta diz até quando, e a pessoa recebe o
+     * mesmo aviso por e-mail e no painel. O motivo é opcional.
+     */
     @PostMapping("/api/v1/pagamentos/cancelar")
-    void cancelar() {
+    Cancelado cancelar(@Valid @RequestBody(required = false) MotivoCancelamento.Resposta resposta) {
         UUID userId = currentUser.requireSession();
         Assinatura assinatura = planos.recorrente(userId)
                 .orElseThrow(() -> DomainException.conflict("no_subscription", "Você não tem assinatura com renovação automática."));
@@ -122,7 +133,12 @@ class PagamentosController {
         } else {
             mercadoPago.cancelar(assinatura.getAssinaturaExterna());
         }
-        audit.recordIndependently(userId, "pagamento.cancelamento_pedido", String.valueOf(assinatura.getProvedor()));
+        java.time.Instant validoAte = planos.cancelarRenovacao(userId);
+        motivos.registrar(userId, resposta);
+        audit.recordIndependently(userId, "pagamento.cancelamento_pedido", String.valueOf(assinatura.getProvedor())
+                + (resposta == null || resposta.motivo() == null ? "" : ":" + resposta.motivo()));
+        lembretes.avisarCancelamento(userId, validoAte);
+        return new Cancelado(validoAte);
     }
 
     // ---- Rotas públicas ----

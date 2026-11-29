@@ -55,6 +55,10 @@ public class Assinatura extends AssignedIdEntity {
     @Column(name = "assinatura_externa", length = 120)
     private String assinaturaExterna;
 
+    /** Quando a pessoa cancelou a renovação. O plano segue até {@code fim}; uma assinatura nova limpa este campo. */
+    @Column(name = "renovacao_cancelada_em")
+    private Instant renovacaoCanceladaEm;
+
     @Column(name = "criada_em", nullable = false)
     private Instant criadaEm;
 
@@ -102,12 +106,29 @@ public class Assinatura extends AssignedIdEntity {
         this.origem = Origem.PAGA;
         this.provedor = provedor;
         if (assinaturaExterna != null) {
+            if (!assinaturaExterna.equals(this.assinaturaExterna)) {
+                this.renovacaoCanceladaEm = null;
+            }
             this.assinaturaExterna = assinaturaExterna;
         }
         this.fim = fim;
         this.motivo = null;
         this.concedidaPor = null;
         this.atualizadaEm = agora;
+    }
+
+    void cancelarRenovacao(Instant agora) {
+        this.renovacaoCanceladaEm = agora;
+        this.atualizadaEm = agora;
+    }
+
+    /** Vai cobrar sozinha no fim do período: paga, com assinatura na provedora e sem cancelamento pedido. */
+    public boolean renovaSozinha() {
+        return origem == Origem.PAGA && assinaturaExterna != null && renovacaoCanceladaEm == null;
+    }
+
+    public Instant getRenovacaoCanceladaEm() {
+        return renovacaoCanceladaEm;
     }
 
     /** Valendo agora: sem fim, ou com fim no futuro. */

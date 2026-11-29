@@ -12,5 +12,7 @@ public enum NotificationType {
     SOURCE_TO_CHECK,
     NO_UPDATE,
     NEW_JOBS,
+    /** Aviso de pagamento ou de fim do plano (gerado pela parte comercial; o painel leva para /plano). */
+    PLAN_REMINDER,
     TEST
 }

@@ -54,6 +54,9 @@ export function notificationLink(n: NotificationItem): string | null {
   if (n.applicationId) {
     return `/candidaturas/${encodeURIComponent(n.applicationId)}`;
   }
+  if (n.type === "PLAN_REMINDER") {
+    return "/plano";
+  }
   if (n.type === "NEW_JOBS" && n.sourceId) {
     return `/vagas?sourceId=${encodeURIComponent(n.sourceId)}`;
   }
