@@ -29,6 +29,7 @@ jobdragon logs        # logs ao vivo (Ctrl+C sai)
 jobdragon reiniciar   # reinicia a API
 jobdragon config      # edita o api.env e reinicia
 jobdragon versao      # versão no ar e anteriores
+sudo jobdragon-configurar   # dados da vendedora e chaves de pagamento, sem abrir editor
 ```
 
 Publicar versão nova (no seu computador, na raiz do repositório):

@@ -171,6 +171,7 @@ passo "Scripts de backup e comando do dia a dia"
 install -m 750 "$aqui/backup.sh" /usr/local/sbin/jobdragon-backup
 install -m 750 "$aqui/restaurar.sh" /usr/local/sbin/jobdragon-restaurar
 install -m 755 "$aqui/jobdragon.sh" /usr/local/bin/jobdragon
+install -m 750 "$aqui/configurar.sh" /usr/local/sbin/jobdragon-configurar
 
 passo "Mapa do servidor (/srv)"
 install -d -m 755 /srv/jobdragon
