@@ -22,7 +22,8 @@ export function LoginPage() {
   const [mode, setMode] = useState<"login" | "register" | "recover">(() =>
     new URLSearchParams(window.location.search).get("modo") === "cadastro" ? "register" : "login",
   );
-  const [displayName, setDisplayName] = useState("");
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -68,7 +69,7 @@ export function LoginPage() {
           setPassword("");
         }
       } else {
-        await register(displayName.trim(), email.trim(), password, locale, termos ?? undefined);
+        await register(firstName.trim(), lastName.trim(), email.trim(), password, locale, termos ?? undefined);
       }
     } catch (err) {
       if (err instanceof ApiError && err.code === "invalid_challenge") {
@@ -146,9 +147,14 @@ export function LoginPage() {
         )}
         {error && <Notice tone="error">{error}</Notice>}
         {mode === "register" && (
-          <Field label={t("auth.displayName")}>
-            <input value={displayName} onChange={(event) => setDisplayName(event.target.value)} required maxLength={120} autoComplete="name" />
-          </Field>
+          <>
+            <Field label={t("auth.firstName")}>
+              <input value={firstName} onChange={(event) => setFirstName(event.target.value)} required maxLength={60} autoComplete="given-name" />
+            </Field>
+            <Field label={t("auth.lastName")}>
+              <input value={lastName} onChange={(event) => setLastName(event.target.value)} required maxLength={59} autoComplete="family-name" />
+            </Field>
+          </>
         )}
         <Field label={t("auth.email")}>
           <input type="email" value={email} onChange={(event) => setEmail(event.target.value)} required maxLength={254} autoComplete="email" />

@@ -31,6 +31,13 @@ public class UserAccount extends AssignedIdEntity {
     @Column(name = "display_name", nullable = false, length = 120)
     private String displayName;
 
+    /** Nome e sobrenome como a pessoa digitou (#303). Vazios em contas antigas; display_name segue sendo o nome completo. */
+    @Column(name = "first_name", length = 60)
+    private String firstName;
+
+    @Column(name = "last_name", length = 59)
+    private String lastName;
+
     @Enumerated(EnumType.STRING)
     @JdbcTypeCode(SqlTypes.VARCHAR)
     @Column(nullable = false, length = 20)
@@ -180,7 +187,33 @@ public class UserAccount extends AssignedIdEntity {
 
     void rename(String newName, Instant now) {
         this.displayName = newName;
+        this.firstName = null;
+        this.lastName = null;
         this.updatedAt = now;
+    }
+
+    /** Nome e sobrenome separados; o nome completo vira "nome sobrenome". */
+    void rename(String first, String last, Instant now) {
+        this.firstName = first;
+        this.lastName = last;
+        this.displayName = first + " " + last;
+        this.updatedAt = now;
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    /** Como chamar a pessoa: o nome digitado (inteiro, ex.: "Ana Paula") ou, em conta antiga, a primeira palavra. */
+    public String getGreetingName() {
+        if (firstName != null && !firstName.isBlank()) {
+            return firstName;
+        }
+        return displayName == null || displayName.isBlank() ? "" : displayName.strip().split("\\s+")[0];
     }
 
     void changeEmail(String newEmail, Instant now) {

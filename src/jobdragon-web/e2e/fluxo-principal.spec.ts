@@ -9,7 +9,8 @@ const SENHA = "senha-forte-de-teste-123";
 async function criarConta(page: Page, nome: string) {
   await page.goto("/entrar");
   await page.getByRole("button", { name: "Não tem conta? Crie uma." }).click();
-  await page.getByLabel("Seu nome").fill(nome);
+  await page.getByLabel("Nome", { exact: true }).fill(nome);
+  await page.getByLabel("Sobrenome", { exact: true }).fill("E2E");
   await page.getByLabel("E-mail").fill(`e2e-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@teste.dev`);
   await page.locator("input[autocomplete=\"new-password\"]").fill(SENHA);
   await aceitarTermosSeHouver(page);

@@ -13,7 +13,10 @@ export function AccountSection() {
   const { t, errorMessage } = useI18n();
   const { user, reloadUser, logout } = useAuth();
   const [deletePassword, setDeletePassword] = useState("");
-  const [name, setName] = useState(user?.displayName ?? "");
+  // Conta antiga só tem o nome completo: sugere a primeira palavra como nome e o resto como sobrenome.
+  const partes = (user?.displayName ?? "").trim().split(/\s+/);
+  const [firstName, setFirstName] = useState(user?.firstName ?? partes[0] ?? "");
+  const [lastName, setLastName] = useState(user?.lastName ?? partes.slice(1).join(" "));
   const [email, setEmail] = useState(user?.email ?? "");
   const [emailPassword, setEmailPassword] = useState("");
   const [current, setCurrent] = useState("");
@@ -47,15 +50,18 @@ export function AccountSection() {
         aria-label={t("account.name")}
         onSubmit={(e) =>
           run(e, async () => {
-            await api.updateName(name.trim());
+            await api.updateName(firstName.trim(), lastName.trim());
             await reloadUser();
           })
         }
       >
-        <Field label={t("account.name")}>
-          <input value={name} required maxLength={120} autoComplete="name" onChange={(e) => setName(e.target.value)} />
+        <Field label={t("auth.firstName")}>
+          <input value={firstName} required maxLength={60} autoComplete="given-name" onChange={(e) => setFirstName(e.target.value)} />
         </Field>
-        <Button type="submit" disabled={busy || !name.trim()}>
+        <Field label={t("auth.lastName")}>
+          <input value={lastName} required maxLength={59} autoComplete="family-name" onChange={(e) => setLastName(e.target.value)} />
+        </Field>
+        <Button type="submit" disabled={busy || !firstName.trim() || !lastName.trim()}>
           {t("account.saveName")}
         </Button>
       </form>

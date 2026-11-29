@@ -95,9 +95,13 @@ public class AuthService {
         }
         Instant now = clock.instant();
         // saveAndFlush: quem escuta o cadastro grava por SQL direto (aceite dos Termos) e precisa da conta já no banco.
-        UserAccount user = users.saveAndFlush(new UserAccount(email, passwordEncoder.encode(request.password()),
-                request.displayName().strip(), request.locale() == null ? "pt-BR" : request.locale(),
-                validTimeZone(request.timeZone()), now));
+        Nome nome = Nome.de(request.firstName(), request.lastName(), request.displayName());
+        UserAccount novo = new UserAccount(email, passwordEncoder.encode(request.password()), nome.completo(),
+                request.locale() == null ? "pt-BR" : request.locale(), validTimeZone(request.timeZone()), now);
+        if (nome.separado()) {
+            novo.rename(nome.primeiro(), nome.ultimo(), now);
+        }
+        UserAccount user = users.saveAndFlush(novo);
         audit.record(user.getId(), "user.registered", "user", user.getId(), null);
         enviarConfirmacaoOuDispensar(user, now);
         // Na mesma transação: quem escuta (aceite dos Termos, teste grátis) pode recusar e desfazer o cadastro.
@@ -193,7 +197,12 @@ public class AuthService {
     @Transactional
     public UserAccount rename(UUID userId, UpdateNameRequest request) {
         UserAccount user = get(userId);
-        user.rename(request.displayName().strip(), clock.instant());
+        Nome nome = Nome.de(request.firstName(), request.lastName(), request.displayName());
+        if (nome.separado()) {
+            user.rename(nome.primeiro(), nome.ultimo(), clock.instant());
+        } else {
+            user.rename(nome.completo(), clock.instant());
+        }
         audit.record(userId, "user.name_changed", "user", userId, null);
         return user;
     }
@@ -282,7 +291,7 @@ public class AuthService {
         user.changePassword(passwordEncoder.encode(request.newPassword()), now);
         refreshTokens.revokeAllOfUser(userId, now);
         audit.record(userId, "user.password_changed", "user", userId, null);
-        email.senhaAlterada(user.getEmail(), user.getDisplayName(), user.getLocale());
+        email.senhaAlterada(user.getEmail(), user.getGreetingName(), user.getLocale());
         return openSession(user, UUID.randomUUID(), now);
     }
 
@@ -293,7 +302,7 @@ public class AuthService {
             return;
         }
         String token = emailTokens.criar(user.getId(), user.getEmail(), EmailTokenService.Tipo.CONFIRMAR);
-        email.confirmarEmail(user.getEmail(), user.getDisplayName(), user.getLocale(), token);
+        email.confirmarEmail(user.getEmail(), user.getGreetingName(), user.getLocale(), token);
     }
 
     /** Link de confirmação aberto. Só vale para o e-mail atual da conta (trocou depois do envio: não vale). */
@@ -340,7 +349,7 @@ public class AuthService {
                 .filter(user -> emailTokens.ultimo(user.getId(), EmailTokenService.Tipo.REDEFINIR).filter(t -> t.isAfter(agora.minusSeconds(60))).isEmpty())
                 .ifPresent(user -> {
             String token = emailTokens.criar(user.getId(), user.getEmail(), EmailTokenService.Tipo.REDEFINIR);
-            email.redefinirSenha(user.getEmail(), user.getDisplayName(), user.getLocale(), token);
+            email.redefinirSenha(user.getEmail(), user.getGreetingName(), user.getLocale(), token);
             audit.record(user.getId(), "user.password_reset_requested", "user", user.getId(), null);
         });
     }
@@ -362,7 +371,7 @@ public class AuthService {
         user.markEmailVerified(agora);
         refreshTokens.revokeAllOfUser(user.getId(), agora);
         audit.record(user.getId(), "user.password_reset", "user", user.getId(), null);
-        email.senhaAlterada(user.getEmail(), user.getDisplayName(), user.getLocale());
+        email.senhaAlterada(user.getEmail(), user.getGreetingName(), user.getLocale());
     }
 
     private static DomainException linkInvalido() {

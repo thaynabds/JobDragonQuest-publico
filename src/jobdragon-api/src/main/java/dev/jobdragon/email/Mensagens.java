@@ -19,7 +19,8 @@ final class Mensagens {
     static Email montar(Tipo tipo, String locale, String para, String nome, String link) {
         String l = locale == null ? "pt-BR" : locale;
         String[] t = textos(tipo, l.startsWith("pt") ? 0 : l.startsWith("es") ? 2 : 1);
-        String primeiroNome = nome == null || nome.isBlank() ? "" : nome.strip().split("\\s+")[0];
+        // Quem chama já passa como cumprimentar (nome digitado inteiro, ex.: "Ana Paula"); aqui não corta de novo.
+        String primeiroNome = nome == null || nome.isBlank() ? "" : nome.strip();
         String saudacao = primeiroNome.isEmpty() ? t[1].replaceAll(",? ?\\{nome\\}", "") : t[1].replace("{nome}", primeiroNome);
         StringBuilder texto = new StringBuilder(saudacao).append("\n\n").append(t[2]).append("\n\n");
         if (link != null) {

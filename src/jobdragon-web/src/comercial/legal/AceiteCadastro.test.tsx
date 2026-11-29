@@ -27,7 +27,8 @@ describe("aceite dos Termos no cadastro", () => {
       </I18nProvider>,
     );
     await userEvent.click(screen.getByRole("button", { name: /não tem conta/i }));
-    await userEvent.type(screen.getByLabelText(/seu nome/i), "Pessoa");
+    await userEvent.type(screen.getByLabelText(/^nome/i), "Ana Paula");
+    await userEvent.type(screen.getByLabelText(/^sobrenome/i), "Souza");
     await userEvent.type(screen.getByLabelText(/e-mail/i), "p@teste.dev");
     await userEvent.type(screen.getByLabelText(/^senha/i), "senha-forte-1234");
     const enviar = () => screen.getAllByRole("button").find((b) => b.getAttribute("type") === "submit") as HTMLButtonElement;
@@ -37,6 +38,6 @@ describe("aceite dos Termos no cadastro", () => {
     await userEvent.click(caixa);
     expect(enviar().disabled).toBe(false);
     await userEvent.click(enviar());
-    await waitFor(() => expect(auth.register).toHaveBeenCalledWith("Pessoa", "p@teste.dev", "senha-forte-1234", "pt-BR", "2026-11-26"));
+    await waitFor(() => expect(auth.register).toHaveBeenCalledWith("Ana Paula", "Souza", "p@teste.dev", "senha-forte-1234", "pt-BR", "2026-11-26"));
   });
 });

@@ -16,7 +16,10 @@ public final class AuthDtos {
             @NotBlank @Email @Size(max = 254) String email,
             // Mínimo de 12 caracteres (NIST SP 800-63B). O máximo evita abuso do custo do Argon2.
             @NotBlank @Size(min = 12, max = 128) String password,
-            @NotBlank @Size(max = 120) String displayName,
+            // Nome completo (clientes antigos). Quem manda nome e sobrenome separados (#303) pode deixar vazio.
+            @Size(max = 120) String displayName,
+            @Size(max = 60) String firstName,
+            @Size(max = 59) String lastName,
             @Pattern(regexp = "[a-z]{2,3}(-[A-Z]{2})?") String locale,
             @Size(max = 64) String timeZone,
             // Versão dos Termos e da Política que a pessoa marcou como aceitos no cadastro (versão hospedada).
@@ -44,7 +47,12 @@ public final class AuthDtos {
     public record RecoveryStatus(long remaining) {
     }
 
-    public record UpdateNameRequest(@NotBlank @Size(max = 120) String displayName) {
+    public record UpdateNameRequest(@Size(max = 120) String displayName, @Size(max = 60) String firstName,
+            @Size(max = 59) String lastName) {
+
+        public UpdateNameRequest(String displayName) {
+            this(displayName, null, null);
+        }
     }
 
     public record ChangeEmailRequest(
@@ -61,14 +69,15 @@ public final class AuthDtos {
     }
 
     /** {@code status} já considera a suspensão vencida; motivo e prazo aparecem só para a própria pessoa (#263). */
-    public record MeResponse(UUID id, String email, String displayName, String role, String locale, String timeZone,
+    public record MeResponse(UUID id, String email, String displayName, String firstName, String lastName, String role, String locale, String timeZone,
             String status, String suspensionReason, java.time.Instant suspendedUntil, boolean twoFactorEnabled, boolean twoFactorRequired,
             boolean emailVerified) {
 
         static MeResponse of(UserAccount user) {
             AccountStatus status = user.effectiveStatus(java.time.Instant.now());
             boolean restricted = status != AccountStatus.ACTIVE;
-            return new MeResponse(user.getId(), user.getEmail(), user.getDisplayName(), user.getRole().name(),
+            return new MeResponse(user.getId(), user.getEmail(), user.getDisplayName(), user.getFirstName(), user.getLastName(),
+                    user.getRole().name(),
                     user.getLocale(), user.getTimeZone(), status.name(), restricted ? user.getSuspensionReason() : null,
                     restricted ? user.getSuspendedUntil() : null, user.isTwoFactorEnabled(), user.requiresTwoFactor(), user.isEmailVerified());
         }

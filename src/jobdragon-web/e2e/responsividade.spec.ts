@@ -73,7 +73,8 @@ test("todas as telas cabem em todas as larguras", async ({ page }) => {
 
   // Cadastro antes de tudo que exige sessão (menu, avisos, dados).
   await page.getByRole("button", { name: "Não tem conta? Crie uma." }).click();
-  await page.getByLabel("Seu nome").fill("Pessoa Responsiva");
+  await page.getByLabel("Nome", { exact: true }).fill("Pessoa Responsiva");
+  await page.getByLabel("Sobrenome", { exact: true }).fill("E2E");
   await page.getByLabel("E-mail").fill(`resp-${Date.now()}@teste.dev`);
   await page.locator('input[autocomplete="new-password"]').fill("senha-forte-de-teste-123");
   await aceitarTermosSeHouver(page);

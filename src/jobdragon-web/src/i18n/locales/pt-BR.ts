@@ -41,6 +41,8 @@ export const ptBR = {
   "auth.password": "Senha",
   "auth.passwordHint": "Mínimo de 12 caracteres.",
   "auth.displayName": "Seu nome",
+  "auth.firstName": "Nome",
+  "auth.lastName": "Sobrenome",
   "auth.login": "Entrar",
   "auth.register": "Criar conta",
   "auth.toRegister": "Não tem conta? Crie uma.",
