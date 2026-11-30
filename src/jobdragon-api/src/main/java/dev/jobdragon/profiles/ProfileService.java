@@ -44,11 +44,29 @@ public class ProfileService {
 
     private final Limites limites;
 
-    ProfileService(ProfileRepository repository, AuditService audit, Clock clock, Limites limites) {
+    ProfileService(ProfileRepository repository, AuditService audit, Clock clock, Limites limites,
+            org.springframework.jdbc.core.JdbcTemplate jdbc) {
+        this.jdbc = jdbc;
         this.limites = limites;
         this.repository = repository;
         this.audit = audit;
         this.clock = clock;
+    }
+
+    private final org.springframework.jdbc.core.JdbcTemplate jdbc;
+
+    /** O comprovante de deficiência precisa ser um laudo guardado nos Documentos da própria conta. */
+    private void conferirComprovante(UUID userId, ProfileRequest request) {
+        UUID doc = request.options() == null ? null : request.options().disabilityProofDocumentId();
+        if (doc == null) {
+            return;
+        }
+        Integer n = jdbc.queryForObject("select count(*) from stored_document where id = ? and user_id = ? and kind = 'MEDICAL_REPORT'",
+                Integer.class, doc, userId);
+        if (n == null || n == 0) {
+            throw dev.jobdragon.common.error.DomainException.badRequest("invalid_document",
+                    "O comprovante precisa ser um laudo enviado nos Documentos desta conta.");
+        }
     }
 
     @Transactional(readOnly = true)
@@ -83,6 +101,7 @@ public class ProfileService {
 
     @Transactional
     public ProfileResponse create(UUID userId, ProfileRequest request) {
+        conferirComprovante(userId, request);
         long atuais = repository.countByUserId(userId);
         limites.get().perfilNovo(userId, atuais);
         if (atuais >= MAX_PROFILES_PER_USER) {
@@ -119,6 +138,7 @@ public class ProfileService {
 
     @Transactional
     public ProfileResponse update(UUID userId, UUID profileId, ProfileRequest request) {
+        conferirComprovante(userId, request);
         Profile profile = load(userId, profileId);
         if (request.version() == null || request.version() != profile.getVersion()) {
             throw DomainException.conflict("stale_version", "O perfil mudou desde que foi aberto. Recarregue antes de salvar.");

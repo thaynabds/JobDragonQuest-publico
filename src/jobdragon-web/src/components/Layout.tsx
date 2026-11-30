@@ -21,6 +21,7 @@ const NAV = [
   { to: "/candidaturas", key: "nav.board" },
   { to: "/revisao", key: "nav.review" },
   { to: "/vagas", key: "nav.jobs" },
+  { to: "/candidatura-automatica", key: "nav.autoApply" },
   { to: "/fontes", key: "nav.sources" },
   { to: "/perfis", key: "nav.profiles" },
   { to: "/carreira", key: "nav.career" },

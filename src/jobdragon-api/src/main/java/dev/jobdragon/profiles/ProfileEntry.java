@@ -101,7 +101,7 @@ public class ProfileEntry {
 
     private Integer hours;
 
-    @Column(length = 500)
+    @Column(columnDefinition = "text")
     private String skills;
 
     protected ProfileEntry() {

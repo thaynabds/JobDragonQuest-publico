@@ -119,7 +119,7 @@ public final class ProfileDtos {
             @Size(max = 120) String credentialId,
             LocalDate expirationDate,
             @Min(0) @Max(100000) Integer hours,
-            @Size(max = 500) String skills,
+            @Size(max = 20000) String skills,
             Boolean showInResume,
             @Size(max = 50) List<@NotBlank @Size(max = 2048) String> extraUrls) {
     }

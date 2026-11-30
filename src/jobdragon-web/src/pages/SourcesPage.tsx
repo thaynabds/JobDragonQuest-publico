@@ -2,7 +2,7 @@ import { useMemo, useState, type FormEvent } from "react";
 
 import { api } from "../api/endpoints";
 import type { CatalogEntry, ProfileSummary, Source, SourceInput, SourceKind, SourceRun } from "../api/types";
-import { Badge, Button, Card, Empty, ExternalLink, Field, Loading, Notice } from "../components/ui";
+import { Badge, Button, Card, Empty, ExternalLink, Field, InfoTip, Loading, Notice } from "../components/ui";
 import { FrequencyInput, frequencyText } from "../components/FrequencyInput";
 import { useI18n } from "../i18n/I18nContext";
 import type { MessageKey } from "../i18n/messages";
@@ -90,6 +90,31 @@ export function SourcesPage() {
       setNotice({ tone: "error", text: errorMessage(err) });
     }
   };
+
+  /** Coleta (automáticas) e conferência (assistidas) das selecionadas, uma de cada vez para não sobrecarregar os sites. */
+  const runSelected = () =>
+    run(async () => {
+      const escolhidas = (sources.data ?? []).filter((s) => selected.includes(s.id));
+      let coletadas = 0;
+      let conferidas = 0;
+      let falhas = 0;
+      for (const source of escolhidas) {
+        try {
+          if (source.collectionMode === "AUTOMATIC") {
+            if (!source.running) {
+              await api.runSource(source.id);
+              coletadas++;
+            }
+          } else {
+            await api.checkSource(source.id, { jobsRegistered: 0, note: null });
+            conferidas++;
+          }
+        } catch {
+          falhas++;
+        }
+      }
+      return t("sources.bulkRunDone", { collected: coletadas, checked: conferidas, failed: falhas });
+    });
 
   const frequencyLabel = (minutes: number) => frequencyText(minutes, t);
   const toggle = (id: string) => setSelected((current) => (current.includes(id) ? current.filter((x) => x !== id) : [...current, id]));
@@ -192,12 +217,17 @@ export function SourcesPage() {
         {selected.length > 0 && (
           <div className="bulk-bar" role="region" aria-label={t("sources.selected", { count: selected.length })}>
             <strong>{t("sources.selected", { count: selected.length })}</strong>
+            <Button variant="primary" disabled={busy} onClick={() => void runSelected()}>{t("sources.runSelected")}</Button>
+            <InfoTip text={t("help.sources.runSelected")} />
             <Button onClick={() => void bulk({ sourceIds: selected, enabled: false }, t("common.saved"))}>{t("sources.pause")}</Button>
+            <InfoTip text={t("help.sources.pause")} />
             <Button onClick={() => void bulk({ sourceIds: selected, enabled: true }, t("common.saved"))}>{t("sources.resume")}</Button>
+            <InfoTip text={t("help.sources.resume")} />
             <FrequencyInput value={bulkFrequency} onChange={setBulkFrequency} label={t("sources.frequency")} />
             <Button onClick={() => void bulk({ sourceIds: selected, frequencyMinutes: bulkFrequency }, t("common.saved"))}>
               {t("sources.setFrequency")}
             </Button>
+            <InfoTip text={t("help.sources.setFrequency")} />
             <select aria-label={t("sources.chooseProfile")} value={bulkProfile} onChange={(e) => setBulkProfile(e.target.value)}>
               <option value="">{t("sources.chooseProfile")}</option>
               {(profiles.data ?? []).map((profile) => (
@@ -209,9 +239,11 @@ export function SourcesPage() {
             <Button disabled={!bulkProfile} onClick={() => void bulk({ sourceIds: selected, addProfileIds: [bulkProfile] }, t("common.saved"))}>
               {t("sources.addProfile")}
             </Button>
+            <InfoTip text={t("help.sources.addProfile")} />
             <Button disabled={!bulkProfile} onClick={() => void bulk({ sourceIds: selected, removeProfileIds: [bulkProfile] }, t("common.saved"))}>
               {t("sources.removeProfile")}
             </Button>
+            <InfoTip text={t("help.sources.removeProfile")} />
           </div>
         )}
         {sources.error ? <Notice tone="error">{errorMessage(sources.error)}</Notice> : null}
@@ -306,9 +338,11 @@ export function SourcesPage() {
                           {t("sources.check")}
                         </Button>
                       )}
+                      <InfoTip text={source.collectionMode === "AUTOMATIC" ? t("help.sources.run") : t("help.sources.check")} />
                       <Button variant="ghost" onClick={() => void showHistory(source)}>
                         {t("sources.history")}
                       </Button>
+                      <InfoTip text={t("help.sources.history")} />
                       <Button
                         variant="ghost"
                         onClick={() => {
@@ -323,6 +357,7 @@ export function SourcesPage() {
                       >
                         {t("common.delete")}
                       </Button>
+                      <InfoTip text={t("help.sources.delete")} />
                     </td>
                   </tr>
                 ))}

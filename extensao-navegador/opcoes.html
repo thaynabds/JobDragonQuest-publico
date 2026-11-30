@@ -9,7 +9,7 @@
     <main>
       <h1>Configurar a extensão</h1>
       <form id="opcoes">
-        <label>Endereço do Job Dragon <input id="api" value="http://127.0.0.1:8080" required /></label>
+        <label>Endereço do Job Dragon <input id="api" value="https://jobdragon.works" required /></label>
         <label
           >Token pessoal (crie em Configurações → Integrações e tokens de acesso)
           <input id="token" type="password" autocomplete="off" required />
@@ -17,7 +17,13 @@
         <button type="submit">Salvar</button>
       </form>
       <p id="situacao" role="status" aria-live="polite"></p>
-      <p class="nota">O token fica só neste navegador, no armazenamento local da extensão. A extensão só conversa com a API no seu computador.</p>
+      <h2>Candidatura em um clique</h2>
+      <p>Para preencher e enviar candidaturas nos sites das empresas (Greenhouse, Lever, Gupy, LinkedIn...), o navegador
+        precisa deixar a extensão agir nesses sites. Ela só age na aba que o painel do Job Dragon abriu para se candidatar.</p>
+      <button type="button" id="liberar-sites">Permitir candidatura em um clique</button>
+      <p id="situacao-sites" role="status" aria-live="polite"></p>
+      <p class="nota">O token fica só neste navegador, no armazenamento local da extensão. A extensão só conversa com o
+        endereço do Job Dragon que você configurou e nunca preenche senha, documento, deficiência, raça, gênero ou consentimentos.</p>
     </main>
     <script type="module" src="opcoes.js"></script>
   </body>

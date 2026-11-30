@@ -15,6 +15,7 @@ import { BoardPage } from "./pages/BoardPage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { JobDetailPage } from "./pages/JobDetailPage";
 import { JobsPage } from "./pages/JobsPage";
+import { CandidaturaAutomaticaPage } from "./pages/CandidaturaAutomaticaPage";
 import { LoginPage } from "./pages/LoginPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { ProfileEditorPage } from "./pages/ProfileEditorPage";
@@ -67,6 +68,7 @@ function Routed() {
         <Route path="candidaturas/:id" element={<ApplicationDetailPage />} />
         <Route path="vagas" element={<JobsPage />} />
         <Route path="vagas/:id" element={<JobDetailPage />} />
+        <Route path="candidatura-automatica" element={<CandidaturaAutomaticaPage />} />
         <Route path="fontes" element={<SourcesPage />} />
         <Route path="perfis" element={<ProfilesPage />} />
         <Route path="perfis/:id" element={<ProfileEditorPage />} />
