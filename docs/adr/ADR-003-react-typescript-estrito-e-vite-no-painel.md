@@ -9,7 +9,7 @@ O painel precisa ser acessível, traduzível e fácil de manter por uma pessoa.
 
 ## Decisão
 
-React 19 com TypeScript `strict` e Vite. Internacionalização própria (`src/jobdragonquest-web/src/i18n`, pt, en e es, com script que cria idiomas novos), sem biblioteca externa.
+React 19 com TypeScript `strict` e Vite. Internacionalização própria (`src/jobdragon-web/src/i18n`, pt, en e es, com script que cria idiomas novos), sem biblioteca externa.
 
 ## Alternativas consideradas
 

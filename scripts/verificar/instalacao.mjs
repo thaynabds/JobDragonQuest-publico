@@ -6,8 +6,8 @@ import { join } from "node:path";
 
 import { check, finish, ROOT, run } from "./lib.mjs";
 
-const SDK = join(ROOT, "src", "jobdragonquest-mcp", "node_modules", "@modelcontextprotocol", "sdk", "dist", "esm");
-const API = process.env.JOBDRAGONQUEST_API_URL || "http://127.0.0.1:8080";
+const SDK = join(ROOT, "src", "jobdragon-mcp", "node_modules", "@modelcontextprotocol", "sdk", "dist", "esm");
+const API = process.env.JOBDRAGON_API_URL || "http://127.0.0.1:8080";
 const mode = (path) => statSync(path).mode & 0o777;
 
 for (const script of ["instalar.sh", "conectar-congo.sh", "iniciar.sh", "configurar-local.sh"]) {
@@ -42,18 +42,18 @@ const session = (await call("POST", "/api/v1/auth/register", null, {
 const token = (await call("POST", "/api/v1/tokens", session, { name: "Instalação", days: 1 })).body?.value ?? "";
 check("token real criado para o teste", /^jdq_/.test(token));
 
-const dir = mkdtempSync(join(tmpdir(), "jobdragonquest-instalacao-"));
+const dir = mkdtempSync(join(tmpdir(), "jobdragon-instalacao-"));
 try {
   const config = join(dir, "cliente", "mcp.json");
   const tokenFile = join(dir, "segredos", "mcp-token");
   mkdirSync(join(dir, "cliente"));
   writeFileSync(config, JSON.stringify({ mcpServers: { outro: { command: "outro" } } }));
-  const env = { ...process.env, JOBDRAGONQUEST_TOKEN: token };
+  const env = { ...process.env, JOBDRAGON_TOKEN: token };
   const connected = run(process.execPath, ["scripts/conectar-mcp.mjs", "--cliente", "cursor", "--config", config, "--token-arquivo", tokenFile], { env });
   check("conectar-mcp grava a configuração do cliente", connected.status === 0 && connected.stdout.includes("MCP_CONECTADO_OK"), connected.stderr);
   const saved = existsSync(config) ? JSON.parse(readFileSync(config, "utf8")) : {};
   check("mantém os outros servidores do cliente", saved.mcpServers?.outro?.command === "outro");
-  check("configuração aponta para o arquivo do token", saved.mcpServers?.jobdragonquest?.env?.JOBDRAGONQUEST_TOKEN_FILE === tokenFile);
+  check("configuração aponta para o arquivo do token", saved.mcpServers?.jobdragon?.env?.JOBDRAGON_TOKEN_FILE === tokenFile);
   check("o token não aparece na configuração do cliente nem na saída", !readFileSync(config, "utf8").includes(token) && !connected.stdout.includes(token));
   check("arquivo do token e configuração com permissão 600", existsSync(tokenFile) && mode(tokenFile) === 0o600 && mode(config) === 0o600);
   check("cópia de segurança da configuração anterior", existsSync(`${config}.bak`));
@@ -64,20 +64,20 @@ try {
   check("JSON inválido do cliente não é sobrescrito", refused.status === 1 && readFileSync(broken, "utf8") === "{ isto não é json");
   const remote = run(process.execPath, ["scripts/conectar-mcp.mjs", "--cliente", "json", "--api", "http://evil.example.com", "--token-arquivo", tokenFile], { env });
   check("recusa API remota sem HTTPS", remote.status === 1);
-  const badToken = run(process.execPath, ["scripts/conectar-mcp.mjs", "--cliente", "json", "--token-arquivo", tokenFile], { env: { ...process.env, JOBDRAGONQUEST_TOKEN: "jdq_curto" } });
+  const badToken = run(process.execPath, ["scripts/conectar-mcp.mjs", "--cliente", "json", "--token-arquivo", tokenFile], { env: { ...process.env, JOBDRAGON_TOKEN: "jdq_curto" } });
   check("recusa token malformado", badToken.status === 1);
   const json = run(process.execPath, ["scripts/conectar-mcp.mjs", "--cliente", "json", "--token-arquivo", tokenFile], { env });
-  check("modo json mostra o bloco sem o token", json.status === 0 && json.stdout.includes("JOBDRAGONQUEST_TOKEN_FILE") && !json.stdout.includes(token));
+  check("modo json mostra o bloco sem o token", json.status === 0 && json.stdout.includes("JOBDRAGON_TOKEN_FILE") && !json.stdout.includes(token));
 
   // Issue #119: token colado com marcadores de colagem do terminal e com espaços precisa ser aceito.
   const pasted = run(process.execPath, ["scripts/conectar-mcp.mjs", "--cliente", "json", "--token-arquivo", tokenFile],
-    { env: { ...process.env, JOBDRAGONQUEST_TOKEN: `\u001b[200~ ${token} \u001b[201~` } });
+    { env: { ...process.env, JOBDRAGON_TOKEN: `\u001b[200~ ${token} \u001b[201~` } });
   check("aceita token colado com marcadores de colagem e espaços", pasted.status === 0 && readFileSync(tokenFile, "utf8").trim() === token, pasted.stderr);
   const shortToken = run(process.execPath, ["scripts/conectar-mcp.mjs", "--cliente", "json", "--token-arquivo", tokenFile],
-    { env: { ...process.env, JOBDRAGONQUEST_TOKEN: "jdq_curto" } });
+    { env: { ...process.env, JOBDRAGON_TOKEN: "jdq_curto" } });
   check("erro de token explica o problema sem mostrar o valor", shortToken.status === 1 && shortToken.stderr.includes("deveria ter 47") && !shortToken.stderr.includes("jdq_curto"));
   const revoked = run(process.execPath, ["scripts/conectar-mcp.mjs", "--cliente", "json", "--token-arquivo", join(dir, "outro-token")],
-    { env: { ...process.env, JOBDRAGONQUEST_TOKEN: "jdq_" + "Z".repeat(43) } });
+    { env: { ...process.env, JOBDRAGON_TOKEN: "jdq_" + "Z".repeat(43) } });
   check("token que a API recusa não é salvo", revoked.status === 1 && revoked.stderr.includes("recusou o token") && !existsSync(join(dir, "outro-token")));
 
   // Claude Code falso: grava os argumentos e falha no "mcp get" quando pedido, para provar os dois caminhos.
@@ -96,25 +96,25 @@ process.exit(0);
   const recorded = existsSync(log) ? JSON.parse(readFileSync(log, "utf8")) : [];
   const registered = recorded[5] ? JSON.parse(recorded[5]) : {};
   check("Claude Code registrado com add-json, nome antes da configuração", code.status === 0 && code.stdout.includes("MCP_CONECTADO_OK")
-    && JSON.stringify(recorded.slice(0, 5)) === JSON.stringify(["mcp", "add-json", "--scope", "user", "jobdragonquest"]), code.stderr);
-  check("configuração do Claude Code aponta para o arquivo do token, sem o token", registered.env?.JOBDRAGONQUEST_TOKEN_FILE === tokenFile
+    && JSON.stringify(recorded.slice(0, 5)) === JSON.stringify(["mcp", "add-json", "--scope", "user", "jobdragon"]), code.stderr);
+  check("configuração do Claude Code aponta para o arquivo do token, sem o token", registered.env?.JOBDRAGON_TOKEN_FILE === tokenFile
     && !recorded.join(" ").includes(token));
   const failed = run(process.execPath, ["scripts/conectar-mcp.mjs", "--cliente", "claude-code", "--token-arquivo", tokenFile],
     { env: { ...fakeEnv, FAKE_CLAUDE_FAIL: "1" } });
   check("falha no registro não diz que conectou", failed.status === 1 && !failed.stdout.includes("MCP_CONECTADO_OK")
-    && failed.stderr.includes("claude mcp add-json --scope user jobdragonquest '{"));
+    && failed.stderr.includes("claude mcp add-json --scope user jobdragon '{"));
 
   // Sobe o servidor MCP exatamente como o cliente de IA subiria, pela entrada gravada.
-  const entry = saved.mcpServers?.jobdragonquest;
+  const entry = saved.mcpServers?.jobdragon;
   const { Client } = await import(join(SDK, "client", "index.js"));
   const { StdioClientTransport } = await import(join(SDK, "client", "stdio.js"));
   const client = new Client({ name: "verificacao-instalacao", version: "1.0.0" });
   try {
     await client.connect(new StdioClientTransport({ command: entry.command, args: entry.args, env: { PATH: process.env.PATH ?? "", ...entry.env }, stderr: "pipe" }));
-    const result = await client.callTool({ name: "jobdragonquest_resumo", arguments: {} });
-    check("o cliente de IA usa o JobDragonQuest real com a configuração gerada", !result.isError && JSON.stringify(result.content).includes("jobsFound"));
+    const result = await client.callTool({ name: "jobdragon_resumo", arguments: {} });
+    check("o cliente de IA usa o Job Dragon real com a configuração gerada", !result.isError && JSON.stringify(result.content).includes("jobsFound"));
   } catch (error) {
-    check("o cliente de IA usa o JobDragonQuest real com a configuração gerada", false, String(error));
+    check("o cliente de IA usa o Job Dragon real com a configuração gerada", false, String(error));
   } finally {
     await client.close().catch(() => undefined);
   }
@@ -123,11 +123,11 @@ process.exit(0);
   const congo = join(dir, "congo");
   mkdirSync(join(congo, "plugins"), { recursive: true });
   mkdirSync(join(congo, "src", "congo_discord"), { recursive: true });
-  const congoConfig = join(dir, "jobdragonquest-config", "congo.env");
-  const congoEnv = { ...process.env, JOBDRAGONQUEST_TOKEN: token, JOBDRAGONQUEST_DISCORD_USER_ID: "123456789012345678", JOBDRAGONQUEST_CONGO_CONFIG: congoConfig };
+  const congoConfig = join(dir, "jobdragon-config", "congo.env");
+  const congoEnv = { ...process.env, JOBDRAGON_TOKEN: token, JOBDRAGON_DISCORD_USER_ID: "123456789012345678", JOBDRAGON_CONGO_CONFIG: congoConfig };
   const linked = run("bash", ["scripts/conectar-congo.sh", "--congo", congo, "--sem-reiniciar"], { env: congoEnv, input: "" });
   check("conectar-congo instala o plugin e grava a configuração", linked.status === 0 && linked.stdout.includes("CONGO_CONECTADO_OK"), linked.stderr);
-  check("plugin copiado para a pasta plugins do Congo", existsSync(join(congo, "plugins", "jobdragonquest.py")));
+  check("plugin copiado para a pasta plugins do Congo", existsSync(join(congo, "plugins", "jobdragon.py")));
   check("configuração do Congo com permissão 600", existsSync(congoConfig) && mode(congoConfig) === 0o600);
   check("o token não aparece na saída do conectar-congo", !linked.stdout.includes(token));
   const noCongo = run("bash", ["scripts/conectar-congo.sh", "--congo", join(dir, "nao-existe"), "--sem-reiniciar"], { env: congoEnv, input: "" });

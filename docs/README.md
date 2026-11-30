@@ -1,4 +1,4 @@
-# Documentação do JobDragonQuest
+# Documentação do Job Dragon
 
 Índice dos documentos de engenharia. Versão documentada: a da tag mais recente (ver [CHANGELOG](../CHANGELOG.md)).
 
@@ -15,13 +15,12 @@
 | [api.md](api.md) | API REST v1: rotas, formatos e o formato padrão de erro |
 | [integracoes.md](integracoes.md) | Integrações possíveis e o que os termos de uso permitem |
 | [seguranca.md](seguranca.md) | Modelo de ameaças e defesas |
-| [deploy.md](deploy.md) | Deploy opcional |
 | [runbook.md](runbook.md) | Operação e problemas comuns |
 | [acessibilidade.md](acessibilidade.md) | Checklist de acessibilidade (WCAG 2.2 AA) |
 | [roadmap.md](roadmap.md) | Situação de cada critério e próximas entregas |
 | [governanca.md](governanca.md) | Repositório principal × espelho público, Git Flow e como auditar o processo |
 | [historico-issues-prs.md](historico-issues-prs.md) | Histórico exportado de issues e PRs do repositório principal |
-| [resumo-jobdragonquest.pdf](resumo-jobdragonquest.pdf) | Resumo do projeto em PDF |
+| [resumo-jobdragon.pdf](resumo-jobdragon.pdf) | Resumo do projeto em PDF |
 
 Fora desta pasta: [README](../README.md) (também em [inglês](../README.en.md) e [espanhol](../README.es.md)),
 [CONTRIBUTING](../CONTRIBUTING.md), [SECURITY](../SECURITY.md), [CHANGELOG](../CHANGELOG.md) e [LICENSE](../LICENSE).

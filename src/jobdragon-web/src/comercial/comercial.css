@@ -1,0 +1,58 @@
+/* Telas comerciais (#263). Sem estilo inline: a CSP de produção não permite. */
+.cm-mensagens {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.cm-mensagem {
+  max-width: 80ch;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.cm-mensagem.da-equipe {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.cm-texto {
+  margin: 6px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.cm-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: end;
+  margin-bottom: 16px;
+}
+
+.cm-acoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.cm-acoes form {
+  display: grid;
+  gap: 8px;
+}
+
+.cm-abas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+/* Termos, Privacidade e checkout (páginas públicas) */
+.legal { max-width: 46rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; }
+.legal h2 { font-size: 1.1rem; margin-top: 1.5rem; }
+.legal-links { display: flex; gap: 1rem; }

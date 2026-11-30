@@ -47,13 +47,13 @@ Nenhuma resposta de erro traz stack trace, SQL, nome de classe ou o motivo exato
 
 | Método e rota | Corpo | Resposta |
 |---|---|---|
-| `POST /auth/register` | `email`, `password` (12–128), `displayName`, `locale` (`pt-BR` ou `en`), `timeZone` | 201 `{accessToken, tokenType, expiresIn}` + cookie `jobdragonquest_rt` |
+| `POST /auth/register` | `email`, `password` (12–128), `displayName`, `locale` (`pt-BR` ou `en`), `timeZone` | 201 `{accessToken, tokenType, expiresIn}` + cookie `jobdragon_rt` |
 | `POST /auth/login` | `email`, `password` | 200, igual ao register. 401 genérico. 429 quando o limite estoura |
-| `POST /auth/refresh` | cookie `jobdragonquest_rt` | 200 com novo par. Reusar o token antigo revoga a família inteira |
+| `POST /auth/refresh` | cookie `jobdragon_rt` | 200 com novo par. Reusar o token antigo revoga a família inteira |
 | `POST /auth/logout` | cookie | 204, revoga e limpa o cookie |
 | `GET /me` | — | Dados da conta (sem hash) |
 
-O cookie `jobdragonquest_rt` é `HttpOnly`, `SameSite=Strict`, `Secure` (configurável) e tem `Path=/api/v1/auth`. O token de acesso dura 15 minutos e deve ficar só em memória no front.
+O cookie `jobdragon_rt` é `HttpOnly`, `SameSite=Strict`, `Secure` (configurável) e tem `Path=/api/v1/auth`. O token de acesso dura 15 minutos e deve ficar só em memória no front.
 
 ## Conta
 

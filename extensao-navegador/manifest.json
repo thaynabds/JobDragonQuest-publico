@@ -1,17 +1,46 @@
 {
   "manifest_version": 3,
-  "name": "JobDragonQuest: salvar vaga",
-  "version": "0.9.1",
-  "description": "Salva a vaga da página aberta no seu JobDragonQuest local. Gratuita, sem servidor de terceiros.",
+  "name": "Job Dragon: candidatura em um clique",
+  "version": "1.0.0",
+  "description": "Salva vagas e se candidata por você no Job Dragon (jobdragon.works): preenche o formulário com o seu perfil e, com o envio automático ligado, envia.",
   "action": {
     "default_popup": "popup.html",
-    "default_icon": { "16": "icone-16.png", "48": "icone-48.png", "128": "icone-128.png" }
+    "default_icon": {
+      "16": "icone-16.png",
+      "48": "icone-48.png",
+      "128": "icone-128.png"
+    }
   },
-  "icons": { "16": "icone-16.png", "48": "icone-48.png", "128": "icone-128.png" },
+  "icons": {
+    "16": "icone-16.png",
+    "48": "icone-48.png",
+    "128": "icone-128.png"
+  },
   "options_page": "opcoes.html",
-  "permissions": ["activeTab", "storage", "scripting"],
-  "host_permissions": ["http://127.0.0.1/*", "http://localhost/*"],
-  "optional_host_permissions": ["https://*/*"],
-  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'" },
-  "browser_specific_settings": { "gecko": { "id": "salvar-vaga@jobdragonquest.local", "strict_min_version": "121.0" } }
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*",
+    "http://localhost/*",
+    "https://jobdragon.works/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "salvar-vaga@jobdragon.local",
+      "strict_min_version": "121.0"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  }
 }

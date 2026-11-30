@@ -6,6 +6,17 @@ repositório principal; a lista completa está em [docs/historico-issues-prs.md]
 
 ## [Não lançado]
 
+### Adicionado
+- Meus dados: cota de arquivos por conta (25 MB por padrão, configurável) com barra de uso em Configurações; "Baixar todos os meus dados" gera um ZIP com cada tabela da pessoa em JSON e os arquivos originais, com a senha e uma vez por dia, também com a conta suspensa; sem hash de senha, sessões, códigos de recuperação ou hash de tokens (#265).
+- Apagar a conta agora dá 7 dias para desistir: a conta para na hora (sessões e tokens revogados), entrar de novo dentro do prazo cancela e avisa, e depois do prazo tudo é apagado de vez (#265).
+- Auditoria encadeada por hash: cada registro guarda o hash do anterior e um verificador aponta o primeiro registro alterado ou apagado. No PostgreSQL, um gatilho recusa UPDATE, DELETE e TRUNCATE na auditoria (#265).
+- Contas: papéis Usuário, Suporte, Admin e Acesso Total, e suspensão ou banimento com motivo que vale na hora. A conta suspensa fica em modo restrito (vê a própria conta, os avisos, pode apagar a conta e falar com a equipe) e os tokens pessoais param. A última conta de Acesso Total não pode ser apagada (#263).
+- Painel web: a tela de entrada ganhou o endereço próprio `/entrar` (com `?modo=cadastro` para abrir direto no cadastro). A versão hospedada mostra uma página de apresentação para quem ainda não entrou; a versão pública continua abrindo direto na tela de entrada (#260).
+
+### Alterado
+- Licença: proibições explícitas (cópia, modificação, instalação, execução, hospedagem como serviço, uso comercial e treino de IA), sem exceção. Os READMEs passam a ser só leitura e apontam para a versão hospedada oficial; as instruções de instalação, o prompt para IA e o guia de deploy ficam só no repositório principal, em `docs/comercial/` (#261).
+- Espelho público: o código comercial da versão hospedada (pastas listadas em `scripts/espelho-comercial.mjs`) fica só no repositório principal. O espelho recebe e audita a árvore sem ele, e o CI garante que o núcleo não depende desse código (#258).
+
 ## [0.9.1] - 2026-11-14
 
 ### Adicionado

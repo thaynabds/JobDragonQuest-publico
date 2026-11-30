@@ -10,13 +10,19 @@ if [[ "$(stat -c '%a' "$env_file")" != "600" ]]; then
 fi
 
 # Origens extras passadas na linha de comando (ex.: endereço do Tailscale) valem mais que as do .env.
-override_origins="${JOBDRAGONQUEST_ALLOWED_ORIGINS:-}"
+override_origins="${JOBDRAGON_ALLOWED_ORIGINS:-}"
 set -a
 # shellcheck disable=SC1090
 source "$env_file"
 set +a
+# .env gravado antes da troca de nome (2026-11): repassa as variáveis com o prefixo antigo para o novo.
+legado="JOBDRAGON""QUEST_"
+for antiga in $(compgen -v | grep "^$legado" || true); do
+  nova="JOBDRAGON_${antiga#"$legado"}"
+  [[ -n "${!nova:-}" ]] || export "$nova=${!antiga}"
+done
 if [[ -n "$override_origins" ]]; then
-  export JOBDRAGONQUEST_ALLOWED_ORIGINS="$override_origins"
+  export JOBDRAGON_ALLOWED_ORIGINS="$override_origins"
 fi
-cd "$root/src/jobdragonquest-api"
+cd "$root/src/jobdragon-api"
 exec ./mvnw -q spring-boot:run

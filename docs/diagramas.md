@@ -1,4 +1,4 @@
-# Diagramas do JobDragonQuest
+# Diagramas do Job Dragon
 
 Diagramas em Mermaid, renderizados pelo GitHub. Eles refletem o código da v0.2.0 e as migrações Flyway V1 a V3.
 
@@ -6,25 +6,25 @@ Diagramas em Mermaid, renderizados pelo GitHub. Eles refletem o código da v0.2.
 
 ```mermaid
 C4Context
-  title JobDragonQuest: contexto do sistema
+  title Job Dragon: contexto do sistema
   Person(candidata, "Candidata", "Procura emprego ou estágio e acompanha as candidaturas")
-  System(jobdragonquest, "JobDragonQuest", "Central de perfis, fontes vigiadas, vagas, compatibilidade e candidaturas")
+  System(jobdragon, "Job Dragon", "Central de perfis, fontes vigiadas, vagas, compatibilidade e candidaturas")
   System_Ext(ats, "ATS públicos", "Greenhouse, Lever, SmartRecruiters e Ashby: API pública de vagas")
   System_Ext(assistidas, "Plataformas assistidas", "LinkedIn, Instagram, Facebook, Gupy: sem coleta automática permitida")
   System_Ext(email, "Gmail / Outlook", "Planejado (v0.3.0), por OAuth")
-  Rel(candidata, jobdragonquest, "Usa o painel", "HTTP em 127.0.0.1")
-  Rel(jobdragonquest, ats, "Coleta vagas", "HTTPS/JSON, só leitura")
+  Rel(candidata, jobdragon, "Usa o painel", "HTTP em 127.0.0.1")
+  Rel(jobdragon, ats, "Coleta vagas", "HTTPS/JSON, só leitura")
   Rel(candidata, assistidas, "Confere vagas quando lembrada")
-  Rel(jobdragonquest, email, "Lerá e classificará mensagens", "OAuth, escopos mínimos")
+  Rel(jobdragon, email, "Lerá e classificará mensagens", "OAuth, escopos mínimos")
 ```
 
 ## C4: nível 2, contêineres
 
 ```mermaid
 C4Container
-  title JobDragonQuest: contêineres
+  title Job Dragon: contêineres
   Person(candidata, "Candidata")
-  System_Boundary(jobdragonquest, "JobDragonQuest (máquina local)") {
+  System_Boundary(jobdragon, "Job Dragon (máquina local)") {
     Container(web, "Painel web", "React 19, TypeScript, Vite 7", "SPA em pt-BR/en. Token em memória, proxy /api")
     Container(api, "API", "Java 21, Spring Boot 4.1", "REST /api/v1, segurança, compatibilidade, candidaturas, agendador de coleta")
     ContainerDb(db, "Banco", "PostgreSQL 16", "Cluster do usuário em 127.0.0.1:5433, migrações Flyway")
