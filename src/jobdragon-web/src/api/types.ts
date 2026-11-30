@@ -910,6 +910,9 @@ export interface ProfileOptions {
   documentsInJobLanguage?: boolean | null;
   autoTranslate?: boolean | null;
   translations?: { language: string; headline: string | null; summary: string | null; coverLetter: string | null }[] | null;
+  disabilityTypes?: DisabilityType[] | null;
+  /** Laudo guardado nos Documentos do perfil, para quando a vaga pedir comprovação. */
+  disabilityProofDocumentId?: string | null;
 }
 
 export interface ContestStage {
@@ -942,3 +945,6 @@ export interface Contest extends ContestInput {
   documents: { url: string; status: string; readAt: string }[];
   matches: { url: string; kind: string; confidence: "HIGH" | "MEDIUM"; line: string; foundAt: string }[];
 }
+
+export const DISABILITY_TYPES = ["PHYSICAL", "HEARING", "VISUAL", "INTELLECTUAL", "PSYCHOSOCIAL", "AUTISM", "ADHD", "LEARNING", "SPEECH", "MULTIPLE", "REDUCED_MOBILITY", "OTHER"] as const;
+export type DisabilityType = (typeof DISABILITY_TYPES)[number];

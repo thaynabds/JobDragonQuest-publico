@@ -16,13 +16,13 @@
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1-16a34a)](src/jobdragon-api)
 [![React](https://img.shields.io/badge/React-19-0891b2)](src/jobdragon-web)
 
-**A career management and job application automation platform for jobs and internships, in Brazil and abroad.**
+**A job search platform live at [jobdragon.works](https://jobdragon.works): it finds jobs, shows how well they match and applies for you, in Brazil and abroad.**
 
 **Author:** [Thayná Batista da Silva](https://github.com/thaynabds) · **Repository:** [public](https://github.com/thaynabds/JobDragonQuest-publico) · **Version:** 0.9.1
 
-## See it running
+## Use it now
 
-Job Dragon runs on the **official hosted version**: that is where recruiters, evaluators and customers see the system working. The address will be published here as soon as the server is live.
+Job Dragon is live at **[https://jobdragon.works](https://jobdragon.works)** and open to customers: create an account and use every feature free for **5 days**, no card needed. Then pick a plan (Essencial, Pro or Elite) through Mercado Pago in Brazil or Paddle abroad. This repository is the source code, published read-only.
 
 **This code is read-only.** There is no license to install, run, copy, modify or host Job Dragon, or to use it to train AI (see [License](#license)). The browser extension is also distributed only to users of the official version.
 

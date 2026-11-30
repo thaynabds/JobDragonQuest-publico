@@ -140,6 +140,9 @@ export const api = {
   jobs: (params: { page?: number; size?: number; sourceId?: string; favorite?: boolean }) => request<Page<JobSummary>>(`/api/v1/jobs${query(params)}`),
   job: (jobId: string) => request<Job>(`/api/v1/jobs/${id(jobId)}`),
   createJob: (body: JobInput) => request<Job>("/api/v1/jobs", { method: "POST", body }),
+  /** Candidatura em um clique: deixa a vaga "preparada" e devolve o endereço que a extensão vai preencher. */
+  candidatar: (jobId: string) =>
+    request<{ applicationId: string; url: string; jaEnviada: boolean }>("/api/v1/assist/candidatar", { method: "POST", body: { jobId } }),
   envioAutomatico: () => request<EnvioAutomatico>("/api/v1/assist/envio-automatico/estado", { method: "POST" }),
   definirEnvioAutomatico: (body: { ativo: boolean; avisoAceito: boolean }) =>
     request<EnvioAutomatico>("/api/v1/assist/envio-automatico", { method: "POST", body }),

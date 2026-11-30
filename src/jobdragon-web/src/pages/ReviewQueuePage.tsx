@@ -37,6 +37,33 @@ export function ReviewQueuePage() {
   };
 
   const approve = (ids: string[]) => void decide(ids, "PREPARED", t("review.approvedReason"));
+
+  /** Aprova a fila inteira, não só a página visível: busca todas as recomendadas e manda de 100 em 100 (limite da API). */
+  const approveAll = async () => {
+    if (!window.confirm(t("review.approveAllConfirm", { count: queue.data?.totalElements ?? items.length }))) return;
+    setNotice(null);
+    setBusy(true);
+    let updated = 0;
+    let failed = 0;
+    try {
+      for (let guard = 0; guard < 50; guard++) {
+        const { data } = await api.applications({ state: "RECOMMENDED", size: 100 });
+        const ids = data.content.map((a) => a.id);
+        if (ids.length === 0) break;
+        const { data: r } = await api.batchTransition({ ids, toState: "PREPARED", evidence: t("review.approvedReason") });
+        updated += r.updated;
+        failed += r.failed.length;
+        if (r.updated === 0) break;
+      }
+      setNotice({ tone: failed > 0 ? "error" : "success", text: t("board.batchDone", { updated, failed }) });
+      setSelected(new Set());
+      queue.reload();
+    } catch (err) {
+      setNotice({ tone: "error", text: errorMessage(err) });
+    } finally {
+      setBusy(false);
+    }
+  };
   const discard = (ids: string[]) => void decide(ids, "CLOSED", t("review.discardedReason"));
   const items = queue.data?.content ?? [];
 
@@ -54,6 +81,22 @@ export function ReviewQueuePage() {
       {queue.error ? <Notice tone="error">{errorMessage(queue.error)}</Notice> : null}
       {queue.loading && !queue.data ? <Loading /> : null}
       {queue.data && items.length === 0 && <p className="muted">{t("review.empty")}</p>}
+
+      {items.length > 0 && (
+        <div className="batch-bar" role="group" aria-label={t("review.allActions")}>
+          <label className="check-row">
+            <input
+              type="checkbox"
+              checked={selected.size === items.length}
+              onChange={(e) => setSelected(e.target.checked ? new Set(items.map((i) => i.id)) : new Set())}
+            />
+            {t("review.selectAll")}
+          </label>
+          <Button variant="primary" disabled={busy} onClick={() => void approveAll()}>
+            {t("review.approveAll", { count: queue.data?.totalElements ?? items.length })}
+          </Button>
+        </div>
+      )}
 
       {selected.size > 0 && (
         <div className="batch-bar" role="group" aria-label={t("board.selected", { count: selected.size })}>

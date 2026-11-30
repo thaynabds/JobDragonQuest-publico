@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Set;
+import java.util.UUID;
 
 import dev.jobdragon.common.domain.Seniority;
 import jakarta.validation.Valid;
@@ -69,7 +70,12 @@ public record ProfileOptions(
         @Size(max = 500) List<@Valid @NotNull ExtraLink> extraLinks,
         Boolean documentsInJobLanguage,
         Boolean autoTranslate,
-        @Size(max = 3) List<@Valid @NotNull Translation> translations) {
+        @Size(max = 20) List<@Valid @NotNull Translation> translations,
+        // Tipos de deficiência (múltipla escolha) e documento de comprovação guardado nos Documentos (laudo).
+        @Size(max = 12) Set<@NotNull DisabilityType> disabilityTypes,
+        UUID disabilityProofDocumentId) {
+
+    public enum DisabilityType { PHYSICAL, HEARING, VISUAL, INTELLECTUAL, PSYCHOSOCIAL, AUTISM, ADHD, LEARNING, SPEECH, MULTIPLE, REDUCED_MOBILITY, OTHER }
 
     public enum CoverLetterMode { GENERATED, OWN }
 
@@ -96,7 +102,7 @@ public record ProfileOptions(
 
     /** Textos que a própria pessoa escreveu em outro idioma, usados quando a vaga está nesse idioma. */
     public record Translation(
-            @NotNull @Pattern(regexp = "pt|en|es") String language,
+            @NotNull @Pattern(regexp = "pt|en|es|fr|it|de|nl|sv|no|da|fi|pl|cs|ro|hu|el|tr|ru|uk|ar|he|hi|zh|ja|ko|id|vi|th") String language,
             @Size(max = 220) String headline,
             @Size(max = 4000) String summary,
             @Size(max = 8000) String coverLetter) {

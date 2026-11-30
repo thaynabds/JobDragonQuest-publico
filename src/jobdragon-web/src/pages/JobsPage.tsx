@@ -3,9 +3,10 @@ import { Link, useNavigate } from "react-router";
 
 import { api } from "../api/endpoints";
 import { SENIORITIES, WORK_MODES, type JobInput, type Requirement, type Seniority, type WorkMode } from "../api/types";
-import { Badge, Button, Card, Empty, ExternalLink, Field, Loading, Notice } from "../components/ui";
+import { Badge, Button, Card, Empty, ExternalLink, Field, InfoTip, Loading, Notice } from "../components/ui";
 import { useI18n } from "../i18n/I18nContext";
 import { useAsync } from "../utils/useAsync";
+import { candidatarAVaga } from "./candidatar";
 import { SimilarJobsCard } from "./SimilarJobsCard";
 
 const blank = (value: string) => (value.trim() === "" ? null : value.trim());
@@ -44,6 +45,40 @@ export function JobsPage() {
     } catch (err) {
       setError(errorMessage(err));
     }
+  };
+
+  const [selecionadas, setSelecionadas] = useState<Set<string>>(new Set());
+  const [aviso, setAviso] = useState<{ tone: "success" | "error" | "info"; text: string } | null>(null);
+  const [ocupado, setOcupado] = useState(false);
+
+  /** Um clique: prepara a candidatura e abre a vaga; a extensão preenche e envia. */
+  const candidatar = async (jobId: string, title: string) => {
+    setAviso(null);
+    try {
+      const r = await candidatarAVaga(jobId);
+      setAviso(r.aberta ? { tone: "info", text: t("autoApply.opened", { title }) } : { tone: "error", text: t("autoApply.noUrl") });
+    } catch (err) {
+      setAviso({ tone: "error", text: errorMessage(err) });
+    }
+  };
+
+  /** Várias de uma vez: deixa todas prontas na fila da Candidatura Automática, onde cada uma sai com um clique. */
+  const prepararSelecionadas = async () => {
+    setAviso(null);
+    setOcupado(true);
+    let ok = 0;
+    let falhas = 0;
+    for (const jobId of selecionadas) {
+      try {
+        await api.candidatar(jobId);
+        ok++;
+      } catch {
+        falhas++;
+      }
+    }
+    setOcupado(false);
+    setSelecionadas(new Set());
+    setAviso({ tone: falhas ? "error" : "success", text: t("jobs.preparedBatch", { count: ok, failed: falhas }) });
   };
 
   const [link, setLink] = useState("");
@@ -86,6 +121,8 @@ export function JobsPage() {
       setError(errorMessage(err));
     }
   };
+
+  const lista = jobs.data?.content ?? [];
 
   return (
     <div className="page">
@@ -271,6 +308,13 @@ export function JobsPage() {
         </Card>
       )}
 
+      <p className="muted">{t("jobs.explain")}</p>
+      {aviso && (
+        <Notice tone={aviso.tone} onClose={() => setAviso(null)}>
+          {aviso.text} {aviso.tone !== "error" && <Link to="/candidatura-automatica">{t("nav.autoApply")}</Link>}
+        </Notice>
+      )}
+
       <SimilarJobsCard refreshKey={refreshKey} />
 
       <label className="check">
@@ -290,51 +334,75 @@ export function JobsPage() {
       {jobs.data && jobs.data.content.length === 0 && <Empty />}
       {jobs.data && jobs.data.content.length > 0 && (
         <Card>
-          <div className="table-scroll">
-            <table className="table">
-              <thead>
-                <tr>
-                  <th>
-                    <span className="visually-hidden">{t("jobs.favorite")}</span>
-                  </th>
-                  <th>{t("application.title")}</th>
-                  <th>{t("board.company")}</th>
-                  <th>{t("jobs.location")}</th>
-                  <th>{t("jobs.source")}</th>
-                  <th>{t("jobs.foundAt")}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {jobs.data.content.map((job) => (
-                  <tr key={job.id}>
-                    <td>
-                      <button
-                        type="button"
-                        className="star"
-                        aria-pressed={job.favorite}
-                        aria-label={t(job.favorite ? "jobs.unfavorite" : "jobs.favoriteThis", { title: job.title })}
-                        onClick={() => void toggleFavorite(job.id, !job.favorite)}
-                      >
-                        {job.favorite ? "★" : "☆"}
-                      </button>
-                    </td>
-                    <td>
-                      <Link to={`/vagas/${job.id}`}>{job.title}</Link> {job.status !== "OPEN" && <Badge tone="warn">{job.status}</Badge>}
-                      {job.watchedSourceId && <Badge tone="info">{t("jobs.fromSource")}</Badge>}
-                    </td>
-                    <td>{job.company}</td>
-                    <td className="small">
-                      {job.location ?? t("common.none")} {job.workMode && <Badge>{label("workMode", job.workMode)}</Badge>}
-                    </td>
-                    <td className="small">
-                      {job.source} <ExternalLink href={job.url}>↗</ExternalLink>
-                    </td>
-                    <td className="small">{formatDate(job.foundAt)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="batch-bar" role="group" aria-label={t("jobs.batchActions")}>
+            <label className="check">
+              <input
+                type="checkbox"
+                checked={selecionadas.size > 0 && selecionadas.size === jobs.data.content.length}
+                onChange={(e) => setSelecionadas(e.target.checked ? new Set(lista.map((j) => j.id)) : new Set())}
+              />
+              {t("jobs.selectAll")}
+            </label>
+            <Button variant="primary" disabled={ocupado || selecionadas.size === 0} onClick={() => void prepararSelecionadas()}>
+              {t("jobs.applySelected", { count: selecionadas.size })}
+            </Button>
+            <InfoTip text={t("help.jobs.applySelected")} />
           </div>
+          <ul className="job-cards">
+            {jobs.data.content.map((job) => (
+              <li key={job.id} className="job-card">
+                <input
+                  type="checkbox"
+                  aria-label={t("board.selectCard", { title: job.title })}
+                  checked={selecionadas.has(job.id)}
+                  onChange={() =>
+                    setSelecionadas((atual) => {
+                      const proximo = new Set(atual);
+                      if (proximo.has(job.id)) proximo.delete(job.id);
+                      else proximo.add(job.id);
+                      return proximo;
+                    })
+                  }
+                />
+                <div className="job-card-body">
+                  <Link to={`/vagas/${job.id}`} className="job-card-title">
+                    {job.title}
+                  </Link>{" "}
+                  {job.status !== "OPEN" && <Badge tone="warn">{job.status}</Badge>}
+                  <div className="small">
+                    {job.company} · {job.location ?? t("common.none")} {job.workMode && <Badge>{label("workMode", job.workMode)}</Badge>}
+                  </div>
+                  <div className="small muted">
+                    {formatDate(job.foundAt)} · {job.source}
+                    {job.watchedSourceId && <> · {t("jobs.fromSource")}</>}
+                  </div>
+                </div>
+                <div className="job-card-actions">
+                  <Button variant="primary" disabled={!job.url || job.status !== "OPEN"} onClick={() => void candidatar(job.id, job.title)} title={t("help.jobs.apply")}>
+                    {t("jobs.apply")}
+                  </Button>
+                  <Link className="icon-action" to={`/vagas/${job.id}`} title={t("help.jobs.view")} aria-label={t("help.jobs.view")}>
+                    👁
+                  </Link>
+                  {job.url && (
+                    <ExternalLink href={job.url}>
+                      <span title={t("help.jobs.open")} aria-label={t("help.jobs.open")}>↗</span>
+                    </ExternalLink>
+                  )}
+                  <button
+                    type="button"
+                    className="icon-action"
+                    aria-pressed={job.favorite}
+                    title={t(job.favorite ? "jobs.unfavorite" : "jobs.favoriteThis", { title: job.title })}
+                    aria-label={t(job.favorite ? "jobs.unfavorite" : "jobs.favoriteThis", { title: job.title })}
+                    onClick={() => void toggleFavorite(job.id, !job.favorite)}
+                  >
+                    {job.favorite ? "★" : "☆"}
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
           <div className="pager">
             <Button disabled={page === 0} onClick={() => setPage(page - 1)}>
               ‹

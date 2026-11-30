@@ -1,4 +1,5 @@
 import { chamar, decidirPreenchimento, evidenciaDeEnvio, lerConfig, paginaValida, PADROES_SENSIVEIS, podeEnviar } from "./comum.js";
+import { aplicarPreenchimento, clicarBotaoEnviar, detectarCaptcha, lerCamposDaPagina, marcarBotaoEnviar } from "./pagina.js";
 
 // Caminhos da API do envio automático (POST: a extensão só tem POST liberado no CORS).
 const CAMINHO_ESTADO_AUTOMATICO = "/api/v1/assist/envio-automatico/estado";
@@ -148,70 +149,6 @@ formulario.addEventListener("submit", async (evento) => {
     mostrar("Não deu para cadastrar: " + erro.message);
   }
 });
-
-// Funções que rodam na página aberta, só depois do clique. Não usam nada de fora delas, porque o Chrome as copia para a página.
-// Lê os campos de texto: não envia nada e não escreve nada.
-function lerCamposDaPagina(padroes) {
-  const sensiveis = padroes.map((fonte) => new RegExp(fonte));
-  const normal = (texto) => String(texto ?? "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[*:?]/g, "").replace(/\s+/g, " ").trim();
-  const visivel = (campo) => campo.getClientRects().length > 0 && !campo.disabled && !campo.readOnly;
-  const rotuloDe = (campo) => {
-    const rotulo = campo.id ? document.querySelector(`label[for="${CSS.escape(campo.id)}"]`) : null;
-    return [rotulo?.innerText, campo.getAttribute("aria-label"), campo.placeholder].map((texto) => (texto ?? "").trim()).find(Boolean) ?? "";
-  };
-  const contextoDe = (campo) => [rotuloDe(campo), campo.name, campo.id, campo.closest("label")?.innerText].filter(Boolean).join(" ");
-  const seletor = "input:not([type=hidden]):not([type=password]):not([type=file]):not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=reset]), textarea";
-  return [...document.querySelectorAll(seletor)].filter(visivel).map((campo, indice) => {
-    campo.dataset.jdqIndice = String(indice);
-    const contexto = contextoDe(campo);
-    return {
-      indice,
-      rotulo: rotuloDe(campo),
-      contexto,
-      tipo: campo.tagName === "TEXTAREA" ? "textarea" : campo.type,
-      vazio: campo.value === "",
-      sensivel: sensiveis.some((padrao) => padrao.test(normal(contexto))),
-    };
-  });
-}
-
-function aplicarPreenchimento(atribuicoes) {
-  let total = 0;
-  for (const { indice, valor } of atribuicoes) {
-    const campo = document.querySelector(`[data-jdq-indice="${indice}"]`);
-    if (!campo || campo.value !== "") continue;
-    const descritor = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(campo), "value");
-    if (!descritor || !descritor.set) continue;
-    descritor.set.call(campo, valor);
-    campo.dispatchEvent(new Event("input", { bubbles: true }));
-    campo.dispatchEvent(new Event("change", { bubbles: true }));
-    total += 1;
-  }
-  return total;
-}
-
-// Detecta CAPTCHA: se houver, a extensão para e a pessoa envia.
-function detectarCaptcha() {
-  return document.querySelector('iframe[src*="recaptcha"], iframe[src*="hcaptcha"], iframe[src*="turnstile"], .g-recaptcha, .h-captcha, .cf-turnstile, [data-sitekey]') !== null;
-}
-
-// Marca um único botão de envio da página. Se houver zero ou mais de um candidato, não marca nada.
-function marcarBotaoEnviar() {
-  const padrao = /enviar|candidatar|candidatura|submit|apply|send/i;
-  const candidatos = [...document.querySelectorAll('button[type=submit], input[type=submit], button:not([type])')]
-    .filter((botao) => botao.getClientRects().length > 0 && !botao.disabled)
-    .filter((botao) => padrao.test((botao.innerText || botao.value || "").trim()));
-  if (candidatos.length !== 1) return false;
-  candidatos[0].dataset.jdqEnviar = "1";
-  return true;
-}
-
-function clicarBotaoEnviar() {
-  const botao = document.querySelector('[data-jdq-enviar="1"]');
-  if (!botao) return false;
-  botao.click();
-  return true;
-}
 
 botaoPreencher.addEventListener("click", async () => {
   try {

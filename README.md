@@ -16,13 +16,13 @@
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1-16a34a)](src/jobdragon-api)
 [![React](https://img.shields.io/badge/React-19-0891b2)](src/jobdragon-web)
 
-**Plataforma de gestão de carreira e automação de candidaturas a vagas de emprego e estágio, no Brasil e no exterior.**
+**Plataforma de busca de emprego no ar em [jobdragon.works](https://jobdragon.works): encontra vagas, mostra a compatibilidade e se candidata por você, no Brasil e no exterior.**
 
 **Autora:** [Thayná Batista da Silva](https://github.com/thaynabds) · **Repositório:** [público](https://github.com/thaynabds/JobDragonQuest-publico) · **Versão:** 0.9.1
 
-## Ver funcionando
+## Usar agora
 
-O Job Dragon roda na **versão hospedada oficial**: é lá que recrutadores, avaliadores e clientes veem o sistema funcionando. O endereço será publicado aqui assim que o servidor estiver no ar.
+O Job Dragon está no ar em **[https://jobdragon.works](https://jobdragon.works)**, aberto a clientes: crie a conta e use todos os recursos por **5 dias grátis**, sem cartão. Depois, escolha um plano (Essencial, Pro ou Elite) pelo Mercado Pago, no Brasil, ou pelo Paddle, no exterior. Este repositório é o código-fonte, publicado só para leitura.
 
 **Este código é só para leitura.** Não há licença para instalar, executar, copiar, modificar ou hospedar o Job Dragon, nem para usá-lo no treino de IA (veja [Licença](#licença)). A extensão do navegador também é distribuída só para quem usa a versão oficial.
 
