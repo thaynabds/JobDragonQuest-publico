@@ -33,7 +33,7 @@ export PATH="$work/bin:$PATH" FAKE_LOG="$work/log" XDG_DATA_HOME="$work/xdg"
 # 1. Instala o .desktop com o caminho escapado como pede a especificação.
 out="$(bash "$root/scripts/instalar-atalho.sh")"
 [[ "$out" == *ATALHO_INSTALADO* ]] || falhar "instalação não confirmou"
-desktop="$work/xdg/applications/jobdragonquest.desktop"
+desktop="$work/xdg/applications/jobdragon.desktop"
 [[ -f "$desktop" ]] || falhar ".desktop não criado"
 exec_line="$(grep '^Exec=' "$desktop")"
 expected='Exec=bash "'"$work"'/Meus \$Projetos \"JDQ\" 100%%/scripts/abrir.sh"'
@@ -52,13 +52,13 @@ cp "$repo/scripts/instalar-atalho.sh" "$bad/scripts/"
 if XDG_DATA_HOME="$work/xdg2" bash "$bad/scripts/instalar-atalho.sh" >/dev/null 2>&1; then
   falhar "aceitou caminho com quebra de linha"
 fi
-[[ ! -e "$work/xdg2/applications/jobdragonquest.desktop" ]] || falhar "criou .desktop com caminho inválido"
+[[ ! -e "$work/xdg2/applications/jobdragon.desktop" ]] || falhar "criou .desktop com caminho inválido"
 
 # 3. Painel desligado: liga e abre o navegador no endereço local.
 : >"$FAKE_LOG"
 out="$(bash "$root/scripts/abrir.sh")"
 sleep 0.2
-[[ "$out" == *JOBDRAGONQUEST_ABERTO* ]] || falhar "abrir não confirmou"
+[[ "$out" == *JOBDRAGON_ABERTO* ]] || falhar "abrir não confirmou"
 grep -qx iniciou "$FAKE_LOG" || falhar "não chamou iniciar.sh"
 grep -qx 'abriu http://127.0.0.1:5173' "$FAKE_LOG" || falhar "não abriu o navegador no endereço local"
 

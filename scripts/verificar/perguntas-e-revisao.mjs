@@ -5,10 +5,10 @@ import { join } from "node:path";
 
 import { check, finish, ROOT, run } from "./lib.mjs";
 
-const api = join(ROOT, "src", "jobdragonquest-api");
-const web = join(ROOT, "src", "jobdragonquest-web");
-const mcp = join(ROOT, "src", "jobdragonquest-mcp");
-const assistant = readFileSync(join(api, "src/main/java/dev/jobdragonquest/assist/ApplicationAssistant.java"), "utf8");
+const api = join(ROOT, "src", "jobdragon-api");
+const web = join(ROOT, "src", "jobdragon-web");
+const mcp = join(ROOT, "src", "jobdragon-mcp");
+const assistant = readFileSync(join(api, "src/main/java/dev/jobdragon/assist/ApplicationAssistant.java"), "utf8");
 check("dado ausente vira pendência, não resposta", assistant.includes("Complete no perfil") && assistant.includes("Só adicione se você realmente tiver"));
 check("a revisão bloqueia vaga encerrada e impedimentos", assistant.includes("job_closed") && assistant.includes("blocker_"));
 check("a revisão avisa candidatura repetida", assistant.includes("already_applied"));
@@ -21,7 +21,7 @@ for (const locale of ["pt-BR", "en", "es"]) {
 const pt = readFileSync(join(web, "src/i18n/locales/pt-BR.ts"), "utf8");
 check("rótulos pedidos pela dona", pt.includes('"Analisar perguntas e respostas para esta vaga"') && pt.includes('"Revisar candidatura antes de enviar"'));
 const tools = readFileSync(join(mcp, "src/tools.ts"), "utf8");
-check("o MCP tem respostas e revisão", tools.includes("jobdragonquest_respostas_para_vaga") && tools.includes("jobdragonquest_revisar_candidatura"));
+check("o MCP tem respostas e revisão", tools.includes("jobdragon_respostas_para_vaga") && tools.includes("jobdragon_revisar_candidatura"));
 const apiTests = run("./mvnw", ["-q", "-B", "-Djacoco.skip=true", "-Dtest=AssistTest", "-Dsurefire.failIfNoSpecifiedTests=true", "test"],
   { cwd: api, timeout: 1_200_000 });
 check("testes do assistente na API passam", apiTests.status === 0, (apiTests.stdout + apiTests.stderr).slice(-400));

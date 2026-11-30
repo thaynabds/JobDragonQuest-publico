@@ -5,8 +5,8 @@ import { join } from "node:path";
 
 import { check, finish, ROOT, run } from "./lib.mjs";
 
-const api = join(ROOT, "src", "jobdragonquest-api");
-const main = join(api, "src/main/java/dev/jobdragonquest");
+const api = join(ROOT, "src", "jobdragon-api");
+const main = join(api, "src/main/java/dev/jobdragon");
 const filters = readFileSync(join(main, "matching/PreferenceFilters.java"), "utf8");
 for (const code of ["EXCLUDED_COMPANY", "EXCLUDED_KEYWORD", "MISSING_KEYWORD", "EMPLOYMENT_TYPE", "WORK_AUTHORIZATION", "SALARY"]) {
   check(`impedimento ${code} existe`, filters.includes(`"${code}"`));
@@ -21,7 +21,7 @@ check("o retrato do perfil leva os filtros salvos", /details\.excludedCompanies\
 const tests = run("./mvnw", ["-q", "-B", "-Djacoco.skip=true", "-Dtest=PreferenceFiltersTest,SourceCollectorTest,MatchingEngineTest",
   "-Dsurefire.failIfNoSpecifiedTests=true", "test"], { cwd: api, timeout: 1_200_000 });
 check("testes de filtros, coleta e compatibilidade passam", tests.status === 0, (tests.stdout + tests.stderr).slice(-400));
-const report = readFileSync(join(api, "target/surefire-reports/TEST-dev.jobdragonquest.sources.SourceCollectorTest.xml"), "utf8");
+const report = readFileSync(join(api, "target/surefire-reports/TEST-dev.jobdragon.sources.SourceCollectorTest.xml"), "utf8");
 check("o teste de integração dos filtros rodou", report.includes("profileFiltersApplyToCollectionAndMatching")
   && !/<failure|<error/.test(report));
 finish("FILTROS_OK");

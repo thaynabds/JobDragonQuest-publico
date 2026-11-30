@@ -4,8 +4,8 @@ import { join } from "node:path";
 
 import { check, finish, ROOT, run } from "./lib.mjs";
 
-const pdf = join(ROOT, "docs", "resumo-jobdragonquest.pdf");
-check("docs/resumo-jobdragonquest.pdf existe", existsSync(pdf));
+const pdf = join(ROOT, "docs", "resumo-jobdragon.pdf");
+check("docs/resumo-jobdragon.pdf existe", existsSync(pdf));
 const text = run("pdftotext", ["-layout", pdf, "-"]);
 check("PDF legível como texto", text.status === 0, text.stderr || text.error);
 const content = text.stdout;

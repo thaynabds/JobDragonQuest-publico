@@ -1,8 +1,8 @@
-# Termo de Abertura do Projeto (Project Charter): JobDragonQuest
+# Termo de Abertura do Projeto (Project Charter): Job Dragon
 
 | Item | Valor |
 |---|---|
-| Projeto | JobDragonQuest: plataforma de gestão de carreira e automação de candidaturas |
+| Projeto | Job Dragon: plataforma de gestão de carreira e automação de candidaturas |
 | Responsável | Thayná Batista da Silva |
 | Repositório | Principal privado (`thaynabds/JobDragonQuest`), com issues e PRs. Espelho público com o mesmo código e as mesmas tags: https://github.com/thaynabds/JobDragonQuest-publico ([governança](governanca.md)) |
 | Data de abertura | 05/11/2026 |
@@ -53,7 +53,7 @@ Princípios: veracidade (nunca inventar dados do perfil), respeito às regras da
 
 - Integração com Gmail e Outlook (leitura, classificação e respostas). Planejada para a v0.3.0.
 - Agentes de IA (análise de perguntas eliminatórias, revisão da candidatura e documentos personalizados).
-- Servidor MCP próprio do JobDragonQuest e extensão de navegador.
+- Servidor MCP próprio do Job Dragon e extensão de navegador.
 - Envio automático de formulários de candidatura.
 - Coleta automática em LinkedIn, Indeed, Glassdoor, Instagram e Facebook, proibida pelos termos de uso dessas plataformas. Elas ficam como fontes assistidas.
 - Implantação em nuvem, aplicativo móvel e múltiplos idiomas além de pt-BR e en.

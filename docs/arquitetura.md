@@ -4,14 +4,14 @@
 
 ```
                     ┌──────────────────────────────┐
-  Navegador ───────▶│  jobdragonquest-web (React + Vite)   │   pt-BR / en
+  Navegador ───────▶│  jobdragon-web (React + Vite)   │   pt-BR / en
   Extensão Chrome ─▶│  SPA, consome a API REST     │
                     └──────────────┬───────────────┘
                                    │ HTTPS + JWT (Bearer)
                     ┌──────────────▼───────────────┐
-  Cliente MCP ─────▶│  jobdragonquest-api (Spring Boot 4)  │──▶ PostgreSQL
+  Cliente MCP ─────▶│  jobdragon-api (Spring Boot 4)  │──▶ PostgreSQL
   (Claude Desktop)  │  monólito modular            │──▶ (Redis, fase 2)
-   via jobdragonquest-mcp   │  identity · profiles · jobs  │
+   via jobdragon-mcp   │  identity · profiles · jobs  │
                     │  matching · applications     │──▶ Provedores LLM (fase 2)
                     │  pending · audit · tasks     │──▶ Gmail / Graph (fase 2)
                     └──────────────────────────────┘──▶ ATS públicos (fase 2)
@@ -48,5 +48,5 @@ A API REST é versionada em `/api/v1`. Os erros seguem o formato Problem Details
 | Ambiente | Banco | Como |
 |---|---|---|
 | Testes | H2 em memória, modo PostgreSQL | `./mvnw verify` |
-| Local | PostgreSQL 127.0.0.1:5432 | variáveis `JOBDRAGONQUEST_DB_*` e `./mvnw spring-boot:run` |
+| Local | PostgreSQL 127.0.0.1:5432 | variáveis `JOBDRAGON_DB_*` e `./mvnw spring-boot:run` |
 | Docker | `compose.yaml` (Postgres + API + Web) | `docker compose up` (Docker não está instalado nesta máquina) |

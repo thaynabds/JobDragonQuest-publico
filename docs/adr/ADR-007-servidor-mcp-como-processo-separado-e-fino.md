@@ -5,11 +5,11 @@
 
 ## Contexto
 
-A IA da própria pessoa precisa usar o JobDragonQuest sem ganhar acesso direto ao banco e sem ação destrutiva.
+A IA da própria pessoa precisa usar o Job Dragon sem ganhar acesso direto ao banco e sem ação destrutiva.
 
 ## Decisão
 
-`jobdragonquest-mcp` fala stdio com o cliente de IA e chama a API REST com um token de acesso pessoal (`jdq_…`), revogável, guardado só como hash, que não cria outros tokens. Não há ferramenta de exclusão; argumentos são validados e respostas marcadas como dado não confiável.
+`jobdragon-mcp` fala stdio com o cliente de IA e chama a API REST com um token de acesso pessoal (`jdq_…`), revogável, guardado só como hash, que não cria outros tokens. Não há ferramenta de exclusão; argumentos são validados e respostas marcadas como dado não confiável.
 
 ## Alternativas consideradas
 

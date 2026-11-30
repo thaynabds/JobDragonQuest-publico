@@ -35,7 +35,7 @@ check("template de PR tem Closes, testes, docs e segurança", ["Closes #", "./mv
 
 // Dependabot cobre todos os ecossistemas com manifesto.
 const dependabot = read(".github/dependabot.yml");
-for (const [ecosystem, directory] of [["maven", "/src/jobdragonquest-api"], ["npm", "/src/jobdragonquest-web"], ["npm", "/src/jobdragonquest-mcp"], ["github-actions", "/"]]) {
+for (const [ecosystem, directory] of [["maven", "/src/jobdragon-api"], ["npm", "/src/jobdragon-web"], ["npm", "/src/jobdragon-mcp"], ["github-actions", "/"]]) {
   const block = new RegExp(`package-ecosystem: ${ecosystem}\\s+directory: ${directory.replace(/\//g, "\\/")}\\s`);
   check(`Dependabot: ${ecosystem} em ${directory}`, block.test(dependabot));
 }
@@ -50,11 +50,11 @@ check("docs/governanca.md explica o espelho", /espelho/.test(read("docs/governan
 
 // Versão única: tag mais recente = manifestos = badges dos três READMEs.
 const latest = (tags[0] ?? "").slice(1);
-const pomVersion = (read("src/jobdragonquest-api/pom.xml").match(/<artifactId>jobdragonquest-api<\/artifactId>\s*<version>([^<]+)<\/version>/) ?? [])[1];
+const pomVersion = (read("src/jobdragon-api/pom.xml").match(/<artifactId>jobdragon-api<\/artifactId>\s*<version>([^<]+)<\/version>/) ?? [])[1];
 const versions = {
   "pom.xml": pomVersion,
-  "web/package.json": JSON.parse(read("src/jobdragonquest-web/package.json") || "{}").version,
-  "mcp/package.json": JSON.parse(read("src/jobdragonquest-mcp/package.json") || "{}").version,
+  "web/package.json": JSON.parse(read("src/jobdragon-web/package.json") || "{}").version,
+  "mcp/package.json": JSON.parse(read("src/jobdragon-mcp/package.json") || "{}").version,
   "extensão/manifest.json": JSON.parse(read("extensao-navegador/manifest.json") || "{}").version,
 };
 for (const readme of ["README.md", "README.en.md", "README.es.md"]) {
@@ -88,11 +88,11 @@ check("CI escreve o total de testes no resumo da execução (API, painel e MCP)"
   && /GITHUB_STEP_SUMMARY/.test(read("scripts/resumo-testes.mjs")));
 check("CI analisa dependências (npm audit e OSV-Scanner no SBOM da API com transitivas, no painel e no MCP, fixado por SHA)", /npm audit/.test(ci)
   && /google\/osv-scanner-action\/osv-scanner-action@[0-9a-f]{40}/.test(ci)
-  && ["cyclonedx-maven-plugin", "jobdragonquest-api/target/bom.cdx.json", "jobdragonquest-web/package-lock.json", "jobdragonquest-mcp/package-lock.json"].every((file) => ci.includes(file))
+  && ["cyclonedx-maven-plugin", "jobdragon-api/target/bom.cdx.json", "jobdragon-web/package-lock.json", "jobdragon-mcp/package-lock.json"].every((file) => ci.includes(file))
   && existsSync(join(ROOT, "osv-scanner.toml")));
 check("CI confere Conventional Commits nos PRs", /scripts\/verificar\/commits\.mjs/.test(ci));
-check("painel roda lint no verify", /"lint":\s*"eslint/.test(read("src/jobdragonquest-web/package.json"))
-  && /npm run lint/.test(JSON.parse(read("src/jobdragonquest-web/package.json") || "{}").scripts?.verify ?? ""));
+check("painel roda lint no verify", /"lint":\s*"eslint/.test(read("src/jobdragon-web/package.json"))
+  && /npm run lint/.test(JSON.parse(read("src/jobdragon-web/package.json") || "{}").scripts?.verify ?? ""));
 check("API documenta o formato padrão de erro", /## Formato de erro/.test(read("docs/api.md")) && /RFC 9457/.test(read("docs/api.md")));
 
 finish("GOVERNANCA_OK");
