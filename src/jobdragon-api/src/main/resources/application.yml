@@ -17,6 +17,9 @@ spring:
     # db/migration-comercial só existe no repositório principal (#258); no espelho público o Flyway ignora o local.
     # db/vendor/{vendor}: só o que é específico do banco (ex.: gatilho que deixa a auditoria só de inclusão no PostgreSQL).
     locations: classpath:db/migration,classpath:db/migration-comercial,classpath:db/vendor/{vendor}
+    # As comerciais começam em V1000; uma migração nova do núcleo (V22, V23...) tem número menor e, sem isto, o
+    # Flyway a recusa num banco que já tem V1000+ e a API não sobe (deploy de 30/11). Ordem entre elas não importa.
+    out-of-order: true
   threads:
     virtual:
       enabled: true
