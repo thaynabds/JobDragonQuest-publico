@@ -22,8 +22,8 @@ git fetch -q origin
 git fetch -q --tags origin
 git fetch -q "$remote" main develop
 
-# E-mail do autor: só o endereço privado do GitHub.
-allowed='^[0-9]+\+[A-Za-z0-9-]+@users\.noreply\.github\.com$'
+# E-mail do autor: o pessoal da dona (escolha dela) ou o privado do GitHub.
+allowed='^(thaynabdstec@gmail\.com|[0-9]+\+[A-Za-z0-9-]+@users\.noreply\.github\.com)$'
 email="$(git config user.email)"
 name="$(git config user.name)"
 [[ "$email" =~ $allowed ]] || { echo "O git deste clone não usa o e-mail privado do GitHub: nada foi enviado." >&2; exit 1; }

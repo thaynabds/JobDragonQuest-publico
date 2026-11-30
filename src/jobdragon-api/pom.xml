@@ -10,7 +10,7 @@
 	</parent>
 	<groupId>dev.jobdragon</groupId>
 	<artifactId>jobdragon-api</artifactId>
-	<version>0.9.1</version>
+	<version>1.0.0</version>
 	<name>jobdragon-api</name>
 	<description>API do Job Dragon: perfis, vagas, compatibilidade e candidaturas.</description>
 
