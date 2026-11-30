@@ -3,7 +3,8 @@
 // scripts/novo-idioma.mjs; depois registre o arquivo em LOCALES e LOCALE_NAMES.
 import { en } from "./locales/en";
 import { es } from "./locales/es";
-import { ar, bn, fr, hi, id, it, ja, ru, zh } from "./locales/parciais";
+import { fr } from "./locales/fr";
+import { ar, bn, hi, id, it, ja, ru, zh } from "./locales/parciais";
 import { ptBR } from "./locales/pt-BR";
 
 export type { MessageKey, Messages } from "./locales/pt-BR";

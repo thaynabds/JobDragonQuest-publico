@@ -4,46 +4,7 @@ import type { MessageKey } from "./pt-BR";
 
 type Partial_ = Partial<Record<MessageKey, string>>;
 
-export const fr: Partial_ = {
-  "app.tagline": "Franchissez les étapes de votre recherche d'emploi",
-  "nav.dashboard": "Vue d'ensemble",
-  "nav.board": "Candidatures",
-  "nav.jobs": "Offres",
-  "nav.sources": "Sources suivies",
-  "nav.profiles": "Profils",
-  "nav.logout": "Se déconnecter",
-  "nav.review": "File de révision",
-  "nav.career": "Carrière",
-  "nav.settings": "Paramètres",
-  "nav.menu": "Menu",
-  "nav.assistants": "Assistants IA",
-  "nav.screening": "Questions de présélection",
-  "nav.contests": "Concours",
-  "nav.help": "Aide",
-  "common.save": "Enregistrer",
-  "common.cancel": "Annuler",
-  "common.delete": "Supprimer",
-  "common.edit": "Modifier",
-  "common.add": "Ajouter",
-  "common.remove": "Retirer",
-  "common.loading": "Chargement…",
-  "common.empty": "Rien pour le moment.",
-  "common.open": "Ouvrir",
-  "common.back": "Retour",
-  "common.yes": "Oui",
-  "common.no": "Non",
-  "common.saved": "Enregistré.",
-  "common.all": "Tous",
-  "common.filter": "Filtrer",
-  "auth.loginTitle": "Connexion",
-  "auth.registerTitle": "Créer un compte",
-  "auth.email": "E-mail",
-  "auth.password": "Mot de passe",
-  "auth.login": "Se connecter",
-  "auth.register": "Créer un compte",
-  "auth.toRegister": "Pas de compte ? Créez-en un.",
-  "auth.toLogin": "Déjà un compte ? Connectez-vous.",
-};
+
 
 export const it: Partial_ = {
   "app.tagline": "Supera le fasi della tua ricerca di lavoro",
