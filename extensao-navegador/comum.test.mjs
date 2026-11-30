@@ -27,7 +27,7 @@ test("aceita só API local http sem caminho", () => {
   }
 });
 
-test("token pessoal com formato do JobDragonQuest", () => {
+test("token pessoal com formato do Job Dragon", () => {
   assert.equal(tokenValido("jdq_" + "a".repeat(43)), "jdq_" + "a".repeat(43));
   assert.equal(tokenValido("Bearer jdq_x"), null);
   assert.equal(tokenValido("jdq_<script>alert(1)</script>aaaaaaaaaaaa"), null);

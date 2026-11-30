@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Cria o atalho "JobDragonQuest" no menu de aplicativos (Linux) ou na pasta Aplicativos (macOS). Um clique sobe o que
+# Cria o atalho "Job Dragon" no menu de aplicativos (Linux) ou na pasta Aplicativos (macOS). Um clique sobe o que
 # faltar e abre o painel no navegador, sem terminal.
 #   scripts/instalar-atalho.sh            instala
 #   scripts/instalar-atalho.sh remover    remove
@@ -9,7 +9,7 @@ root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 # Caminho com quebra de linha ou caractere de controle viraria outra linha no .desktop: recusa.
 if [[ "$root" == *[[:cntrl:]]* ]]; then
-  echo "O caminho da pasta do JobDragonQuest tem caracteres inválidos: mova a pasta e rode de novo." >&2
+  echo "O caminho da pasta do Job Dragon tem caracteres inválidos: mova a pasta e rode de novo." >&2
   exit 1
 fi
 
@@ -25,7 +25,7 @@ desktop_quote() {
 }
 
 if [[ "$(uname -s)" == "Darwin" ]]; then
-  target="$HOME/Applications/JobDragonQuest.command"
+  target="$HOME/Applications/JobDragon.command"
   if [[ "${1:-}" == "remover" ]]; then
     rm -f "$target"
     echo "ATALHO_REMOVIDO"
@@ -40,7 +40,7 @@ if [[ "$(uname -s)" == "Darwin" ]]; then
 fi
 
 apps="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
-target="$apps/jobdragonquest.desktop"
+target="$apps/jobdragon.desktop"
 if [[ "${1:-}" == "remover" ]]; then
   rm -f "$target"
   echo "ATALHO_REMOVIDO"
@@ -48,12 +48,12 @@ if [[ "${1:-}" == "remover" ]]; then
 fi
 
 mkdir -p "$apps"
-tmp="$(mktemp "$apps/.jobdragonquest.XXXXXX")"
+tmp="$(mktemp "$apps/.jobdragon.XXXXXX")"
 {
   echo "[Desktop Entry]"
   echo "Type=Application"
   echo "Version=1.0"
-  echo "Name=JobDragonQuest"
+  echo "Name=Job Dragon"
   echo "Comment=Vagas, candidaturas e carreira"
   echo "Exec=bash $(desktop_quote "$root/scripts/abrir.sh")"
   echo "Icon=$root/docs/assets/logo.png"
@@ -64,5 +64,5 @@ tmp="$(mktemp "$apps/.jobdragonquest.XXXXXX")"
 chmod 644 "$tmp"
 mv -f "$tmp" "$target"
 command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database "$apps" >/dev/null 2>&1 || true
-echo "Atalho criado: procure \"JobDragonQuest\" no menu de aplicativos."
+echo "Atalho criado: procure \"Job Dragon\" no menu de aplicativos."
 echo "ATALHO_INSTALADO"

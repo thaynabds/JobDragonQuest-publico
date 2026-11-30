@@ -31,7 +31,7 @@ Nada aqui é apresentado como pronto sem teste que comprove.
 | v0.7.2 | 10/11/2026 | Painel de avisos translúcido; links da tela de entrada sem cara de botão |
 | v0.9.1 | 14/11/2026 | Painel web: em Configurações, a seção Envio automático mostra o aprendizado (10 envios confirmados com um clique) e liga ou desliga o envio automático, com o aviso obrigatório antes de ligar (#246) |
 | v0.9.0 | 12/11/2026 | Envio automático pela extensão, ligado pela pessoa só depois de 10 envios com um clique confirmados e com aviso aceito. O servidor confere a liga e o aprendizado (#246) |
-| v0.8.4 | 12/11/2026 | Envio com um clique a partir do JobDragonQuest: a extensão preenche, confere e envia só com a confirmação da pessoa, e registra o envio com data, hora e o endereço para conferir (#242)
+| v0.8.4 | 12/11/2026 | Envio com um clique a partir do Job Dragon: a extensão preenche, confere e envia só com a confirmação da pessoa, e registra o envio com data, hora e o endereço para conferir (#242)
 | v0.8.3 | 12/11/2026 | Testes da extensão com telefone fictício, para a auditoria de vazamento aprovar o espelho público (#238) |
 | v0.8.2 | 11/11/2026 | Preenchimento da candidatura pela extensão a partir da vaga salva (campos de texto, sem envio e sem dados sensíveis) (#234)
 | v0.8.0 | 10/11/2026 | Chat com a IA dentro do painel (Ollama gratuito, Anthropic ou OpenAI com a chave da pessoa); atalho para abrir sem terminal; visão geral com o que dá para fazer |
@@ -66,7 +66,7 @@ Medição da v0.2.0:
 | 16 | Ferramentas de IA com permissão controlada | ✅ servidor MCP próprio (30 ferramentas sem exclusão, token pessoal revogável) e OpenCode com permissões restritas |
 | 17 | Recuperação de falhas de integração | ✅ recuo exponencial, reserva vencida liberada, falha nas pendências |
 | 18 | Testes automatizados | ✅ |
-| 19 | Instalar e executar pela documentação | ✅ `scripts/instalar.sh` em um comando, ou pelo prompt pronto para IA do README |
+| 19 | Instalar e executar pela documentação | ✅ `scripts/instalar.sh` em um comando, ou pelo prompt pronto para IA, no guia do repositório principal (`docs/comercial/instalacao.md`). O espelho público é só leitura desde a #261; quem avalia usa a versão hospedada |
 
 ## Cenários adicionais (seção 29)
 

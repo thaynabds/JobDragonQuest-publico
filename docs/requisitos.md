@@ -1,4 +1,4 @@
-# Requisitos do JobDragonQuest
+# Requisitos do Job Dragon
 
 Requisitos numerados e rastreáveis. Cada requisito aponta a issue do repositório principal que o entregou (lista completa em [historico-issues-prs.md](historico-issues-prs.md); `v0.1.0` é o núcleo anterior às issues), e aparece nos casos de uso ([casos-de-uso.md](casos-de-uso.md)), nas histórias ([user-stories.md](user-stories.md)) e nos testes.
 
@@ -34,7 +34,7 @@ Requisitos numerados e rastreáveis. Cada requisito aponta a issue do repositór
 | [RF21] | O sistema deve conectar Gmail e Outlook por OAuth com escopos mínimos, classificar mensagens e relacioná-las às candidaturas, nunca apagando e-mails | ⬜ | — | Próxima entrega (roadmap) |
 | [RF22] | O sistema deve analisar perguntas de formulário potencialmente eliminatórias e sugerir respostas verdadeiras | ✅ | #115 | `AssistTest`, `AssistCard.test.tsx` |
 | [RF23] | O sistema deve revisar a candidatura inteira antes do envio | ✅ | #115 | `AssistTest`, `AssistCard.test.tsx` |
-| [RF24] | O sistema deve oferecer ferramentas MCP com permissões controladas | ✅ | #58, #59, #119 | ADR-007, `src/jobdragonquest-mcp`, `scripts/verificar/mcp-real.mjs` |
+| [RF24] | O sistema deve oferecer ferramentas MCP com permissões controladas | ✅ | #58, #59, #119 | ADR-007, `src/jobdragon-mcp`, `scripts/verificar/mcp-real.mjs` |
 | [RF25] | O sistema deve importar histórico de candidaturas em CSV, com relatório de duplicatas | ✅ | #114 | `ApplicationCsvImportTest`, `LinkAndImport.test.tsx` |
 | [RF26] | O sistema deve avisar a pessoa de forma perceptível (pop-up, notificação do sistema e som) sobre etapas, pendências, prazos e vagas novas, com configuração por etapa, tipo e fonte, horário de silêncio e adiamento | ✅ | #55, #56, #94 | `NotificationIntegrationTest`, `notifications.test.tsx`, `SettingsPage.test.tsx` |
 | [RF27] | O sistema deve oferecer tokens de acesso pessoal revogáveis para integrações, sem expor a senha | ✅ | #57 | `PersonalTokenIntegrationTest`, `TokensSection.test.tsx` |

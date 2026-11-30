@@ -13,7 +13,7 @@ export function apiValida(texto) {
   }
 }
 
-/** Token pessoal do JobDragonQuest: prefixo jdq_ e só caracteres seguros. */
+/** Token pessoal do Job Dragon: prefixo jdq_ e só caracteres seguros. */
 export function tokenValido(texto) {
   const token = String(texto ?? "").trim();
   return /^jdq_[A-Za-z0-9_-]{20,200}$/.test(token) ? token : null;
@@ -70,7 +70,7 @@ const TELEFONE = ["telefone", "phone", "phone number", "celular", "mobile", "mob
 const LINK_DO_PERFIL = { linkedin: /linkedin/, github: /github/, portfolio: /portfolio|portfólio|website/ };
 
 /**
- * Decide o que colocar em cada campo de texto vazio, com os dados da vaga salva no JobDragonQuest (previa). Nunca mexe em
+ * Decide o que colocar em cada campo de texto vazio, com os dados da vaga salva no Job Dragon (previa). Nunca mexe em
  * campo sensível, em campo já preenchido, em select ou arquivo, nem usa resposta que falte no perfil.
  * Devolve [{indice, valor}]; quem aplica é a própria página, e nada é enviado.
  */

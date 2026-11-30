@@ -22,3 +22,14 @@ document.getElementById("opcoes").addEventListener("submit", async (evento) => {
   document.getElementById("token").value = "";
   situacao.textContent = "Salvo.";
 });
+
+const situacaoSites = document.getElementById("situacao-sites");
+const mostrarSites = async () => {
+  const ok = await chrome.permissions.contains({ origins: ["https://*/*"] });
+  situacaoSites.textContent = ok ? "Liberado: o painel já pode se candidatar por você." : "Ainda não liberado.";
+};
+document.getElementById("liberar-sites").addEventListener("click", async () => {
+  await chrome.permissions.request({ origins: ["https://*/*"] });
+  await mostrarSites();
+});
+void mostrarSites();

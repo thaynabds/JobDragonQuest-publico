@@ -1,0 +1,29 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:jobdragon;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+
+jobdragon:
+  # Os testes antigos cadastram sem o aceite dos Termos; TermosCadastroTest liga a exigência.
+  termos:
+    exigir-no-cadastro: false
+  # Os testes criam centenas de contas do mesmo IP; o limite real (5 por hora) tem teste próprio.
+  registration:
+    per-ip-per-hour: 100000
+  security:
+    # Segredo exclusivo dos testes (32 bytes aleatórios). Não é usado fora daqui.
+    jwt-secret: "u5Vx3dQ8kq2m0yJ7cP1wT9rL4bN6hF2sA8eZ0gK3vXo="
+    secure-cookies: false
+    login:
+      max-attempts-per-window: 1000
+  sources:
+    scheduler:
+      enabled: false
+  notifications:
+    refresh-interval: PT0S
+  alertas:
+    enabled: false
+  privacy:
+    purge:
+      enabled: false

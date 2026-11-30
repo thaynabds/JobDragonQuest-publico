@@ -1,6 +1,6 @@
 # Acompanhamento de concursos públicos
 
-Este documento descreve os dados de um concurso, onde as notícias oficiais são publicadas e como o JobDragonQuest vai
+Este documento descreve os dados de um concurso, onde as notícias oficiais são publicadas e como o Job Dragon vai
 acompanhar cada etapa. É o requisito da funcionalidade: a implementação segue o que está aqui.
 
 As referências legais são para orientar o desenho do produto, não são aconselhamento jurídico. O edital de cada concurso

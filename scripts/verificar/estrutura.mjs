@@ -35,7 +35,7 @@ const diagramas = read("docs/diagramas.md");
 check("diagramas C4, de classes e DER em Mermaid",
   count(diagramas, /```mermaid/g) >= 3 && diagramas.includes("erDiagram") && diagramas.includes("classDiagram") && diagramas.includes("C4"));
 
-for (const dir of ["src/jobdragonquest-api", "src/jobdragonquest-web"]) {
+for (const dir of ["src/jobdragon-api", "src/jobdragon-web"]) {
   check(`${dir} existe`, existsSync(join(ROOT, dir)) && statSync(join(ROOT, dir)).isDirectory());
 }
 const gitignore = read(".gitignore");
@@ -47,5 +47,7 @@ check("README separa implementado de planejado", readme.includes("Implementado")
 const docs = ["project-charter.md", "requisitos.md", "casos-de-uso.md", "user-stories.md", "diagramas.md"];
 check("README tem link para cada documento obrigatório", docs.every((doc) => readme.includes(`](docs/${doc})`)));
 check("README tem a tabela do fluxo de branches", readme.includes("| `main`") && readme.includes("| `develop`") && readme.includes("feature/issue-"));
-check("README traz instruções de execução", readme.includes("scripts/configurar-local.sh") && readme.includes("scripts/iniciar.sh"));
+// As instruções de execução ficam só no guia privado: a licença não permite que outras pessoas instalem (#261).
+const guia = existsSync(join(ROOT, "docs/comercial/instalacao.md")) ? read("docs/comercial/instalacao.md") : "";
+check("guia privado traz instruções de execução", guia.includes("scripts/configurar-local.sh") && guia.includes("scripts/iniciar.sh"));
 finish("ESTRUTURA_OK");

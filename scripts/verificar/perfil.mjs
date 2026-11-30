@@ -5,11 +5,11 @@ import { join } from "node:path";
 
 import { check, finish, ROOT, run } from "./lib.mjs";
 
-const api = join(ROOT, "src", "jobdragonquest-api");
-const web = join(ROOT, "src", "jobdragonquest-web");
+const api = join(ROOT, "src", "jobdragon-api");
+const web = join(ROOT, "src", "jobdragon-web");
 const expected = ["APPRENTICE", "INTERN", "TRAINEE", "ENTRY", "JUNIOR", "MID", "SENIOR", "SPECIALIST", "LEAD", "COORDINATOR", "MANAGER", "DIRECTOR", "EXECUTIVE"];
 
-const javaEnum = readFileSync(join(api, "src/main/java/dev/jobdragonquest/common/domain/Seniority.java"), "utf8");
+const javaEnum = readFileSync(join(api, "src/main/java/dev/jobdragon/common/domain/Seniority.java"), "utf8");
 const javaValues = [...javaEnum.matchAll(/^\s{4}([A-Z_]+)\(\d\)[,;]/gm)].map((m) => m[1]);
 check(`API com as 13 senioridades em ordem (${javaValues.length})`, JSON.stringify(javaValues) === JSON.stringify(expected), javaValues.join(" "));
 const types = readFileSync(join(web, "src/api/types.ts"), "utf8");

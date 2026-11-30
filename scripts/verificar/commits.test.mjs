@@ -11,7 +11,7 @@ test("aceita mensagens no padrão do projeto", () => {
     "feat: vaga pelo link, importação por CSV e extensão do navegador (#114, #115, #116)",
     "feat(api)!: muda o formato do erro (#131)\n\nBREAKING CHANGE: o campo type sai do corpo.",
     "chore(release): versão 0.4.1",
-    "chore(deps): bump vite from 7.3.6 to 7.3.7 in /src/jobdragonquest-web",
+    "chore(deps): bump vite from 7.3.6 to 7.3.7 in /src/jobdragon-web",
     "docs: README com prompt pronto para IA (#54)\n\nCorpo explicando o porquê.",
   ]) {
     assert.deepEqual(problems(message), [], message);
