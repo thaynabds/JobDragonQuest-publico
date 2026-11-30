@@ -78,12 +78,12 @@ public class LembretesService {
 
     int rodar(Instant agora) {
         List<Alvo> alvos = jdbc.query("select a.user_id, a.fim, a.origem, a.assinatura_externa, a.renovacao_cancelada_em, a.plano, "
-                + "u.email, u.display_name, u.locale, u.time_zone, u.email_verified_at from assinatura a "
+                + "u.email, u.first_name, u.display_name, u.locale, u.time_zone, u.email_verified_at from assinatura a "
                 + "join app_user u on u.id = a.user_id where a.fim is not null and a.fim > ? and a.fim < ?",
                 (rs, n) -> new Alvo(rs.getObject(1, UUID.class), instante(rs.getObject(2)), rs.getString(3),
                         "PAGA".equals(rs.getString(3)) && rs.getString(4) != null && rs.getObject(5) == null,
-                        nomePlano(rs.getString(6)), rs.getString(7), rs.getString(8), rs.getString(9), rs.getString(10),
-                        rs.getObject(11) != null),
+                        nomePlano(rs.getString(6)), rs.getString(7), cumprimento(rs.getString(8), rs.getString(9)), rs.getString(10),
+                        rs.getString(11), rs.getObject(12) != null),
                 Timestamp.from(agora.minus(Duration.ofDays(1))), Timestamp.from(agora.plus(Duration.ofDays(32))));
         int enviados = 0;
         for (Alvo alvo : alvos) {
@@ -127,13 +127,13 @@ public class LembretesService {
         if (fim == null) {
             return;
         }
-        jdbc.query("select u.email, u.display_name, u.locale, u.time_zone, u.email_verified_at, a.plano from app_user u "
+        jdbc.query("select u.email, u.first_name, u.display_name, u.locale, u.time_zone, u.email_verified_at, a.plano from app_user u "
                 + "join assinatura a on a.user_id = u.id where u.id = ?", rs -> {
-                    String locale = rs.getString(3);
-                    LocalDate dia = fim.atZone(fuso(rs.getString(4))).toLocalDate();
-                    Texto t = TextosLembrete.texto(Caso.CANCELADO, 0, nomePlano(rs.getString(6)), dia, locale);
+                    String locale = rs.getString(4);
+                    LocalDate dia = fim.atZone(fuso(rs.getString(5))).toLocalDate();
+                    Texto t = TextosLembrete.texto(Caso.CANCELADO, 0, nomePlano(rs.getString(7)), dia, locale);
                     LembreteConfig sempre = new LembreteConfig(true, 0, 1, true, true, true);
-                    entregar(userId, rs.getString(1), rs.getString(2), locale, rs.getObject(5) != null, sempre, t,
+                    entregar(userId, rs.getString(1), cumprimento(rs.getString(2), rs.getString(3)), locale, rs.getObject(6) != null, sempre, t,
                             "plano-cancelado:" + fim.getEpochSecond(), NotificationPriority.HIGH, fim, false);
                 }, userId);
     }
@@ -148,6 +148,14 @@ public class LembretesService {
             avisos.record(userId, new NotificationDraft(TOPICO, NotificationType.PLAN_REMINDER, prioridade, chave, null, null,
                     null, null, t.assunto(), null, t.frase(), fim, null, null));
         }
+    }
+
+    /** Nome digitado (inteiro, ex.: "Ana Paula"); conta antiga sem nome separado cai na primeira palavra. */
+    static String cumprimento(String primeiro, String completo) {
+        if (primeiro != null && !primeiro.isBlank()) {
+            return primeiro.strip();
+        }
+        return completo == null || completo.isBlank() ? "" : completo.strip().split("\\s+")[0];
     }
 
     static String nomePlano(String plano) {

@@ -83,7 +83,8 @@ final class TextosLembrete {
 
     static Email email(String para, String nome, String locale, Texto t, String linkPlano, boolean comRodape) {
         int i = idioma(locale);
-        String primeiroNome = nome == null || nome.isBlank() ? "" : nome.strip().split("\\s+")[0];
+        // Quem chama já passa como cumprimentar (nome digitado inteiro, ex.: "Ana Paula").
+        String primeiroNome = nome == null || nome.isBlank() ? "" : nome.strip();
         String saudacao = new String[] {"Olá", "Hi", "Hola"}[i] + (primeiroNome.isEmpty() ? "!" : ", " + primeiroNome + "!");
         String botao = new String[] {"Abrir a página do plano", "Open the plan page", "Abrir la página del plan"}[i];
         String rodape = comRodape ? new String[] {"Você pode mudar ou desligar estes avisos na página do plano.",
