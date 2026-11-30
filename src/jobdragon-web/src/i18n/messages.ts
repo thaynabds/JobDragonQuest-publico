@@ -4,7 +4,8 @@
 import { en } from "./locales/en";
 import { es } from "./locales/es";
 import { fr } from "./locales/fr";
-import { ar, bn, hi, id, it, ja, ru, zh } from "./locales/parciais";
+import { zh } from "./locales/zh";
+import { ar, bn, hi, id, it, ja, ru } from "./locales/parciais";
 import { ptBR } from "./locales/pt-BR";
 
 export type { MessageKey, Messages } from "./locales/pt-BR";
