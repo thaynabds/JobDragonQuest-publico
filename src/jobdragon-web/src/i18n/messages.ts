@@ -7,8 +7,9 @@ import { fr } from "./locales/fr";
 import { ar } from "./locales/ar";
 import { bn } from "./locales/bn";
 import { hi } from "./locales/hi";
+import { id } from "./locales/id";
 import { zh } from "./locales/zh";
-import { id, it, ja, ru } from "./locales/parciais";
+import { it, ja, ru } from "./locales/parciais";
 import { ptBR } from "./locales/pt-BR";
 
 export type { MessageKey, Messages } from "./locales/pt-BR";
