@@ -30,7 +30,7 @@ import tools.jackson.databind.json.JsonMapper;
 /**
  * "Baixar todos os meus dados" (#265, LGPD art. 18): um ZIP com cada tabela da pessoa em JSON e os arquivos originais.
  * Exige a senha (quem roubou só a sessão não leva tudo) e vale uma vez por dia. O ZIP é montado num arquivo temporário
- * (só o dono do processo lê) e enviado aos pedaços: a memória usada não cresce com a cota da conta (até 200 MB).
+ * (só o dono do processo lê) e enviado aos pedaços: a memória usada não cresce com o tamanho da cota da conta.
  */
 @Service
 public class DataExportService {

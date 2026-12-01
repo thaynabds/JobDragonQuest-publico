@@ -166,12 +166,11 @@ public class UserAccount extends AssignedIdEntity {
     }
 
     /**
-     * Cota própria em bytes (entre 1 MB e 200 MB); {@code null} volta para a padrão do servidor. O teto protege o servidor:
-     * o "baixar todos os meus dados" monta o ZIP em memória.
+     * Cota própria em bytes (no mínimo 1 MB, sem teto); {@code null} volta para a padrão do servidor.
      */
     public void changeStorageQuota(Long bytes, Instant now) {
-        if (bytes != null && (bytes < 1024L * 1024 || bytes > 200L * 1024 * 1024)) {
-            throw new IllegalArgumentException("A cota precisa ficar entre 1 MB e 200 MB");
+        if (bytes != null && bytes < 1024L * 1024) {
+            throw new IllegalArgumentException("A cota precisa ser de pelo menos 1 MB");
         }
         this.storageQuotaBytes = bytes;
         this.updatedAt = now;
