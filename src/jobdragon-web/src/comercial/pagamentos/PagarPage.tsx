@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 
 import { request } from "../../api/client";
+import { LanguageSelect } from "../../components/LanguageSelect";
+import { useI18n } from "../../i18n/I18nContext";
 import { carregarPaddle, transacaoValida } from "./paddle";
 
 interface PaddlePublico {
@@ -13,6 +15,7 @@ interface PaddlePublico {
 }
 
 export function PagarPage() {
+  const { t } = useI18n();
   const [params] = useSearchParams();
   const [estado, setEstado] = useState<"carregando" | "aberto" | "concluido" | "erro">("carregando");
   const transacao = params.get("_ptxn");
@@ -49,16 +52,17 @@ export function PagarPage() {
   return (
     <main className="legal">
       <h1>Job Dragon</h1>
-      {estado === "carregando" && <p>Opening secure checkout…</p>}
-      {estado === "aberto" && <p>Complete your payment in the Paddle window.</p>}
+      <LanguageSelect />
+      {estado === "carregando" && <p>{t("pagar.abrindo")}</p>}
+      {estado === "aberto" && <p>{t("pagar.janela")}</p>}
       {estado === "concluido" && (
         <p>
-          Payment received. Your plan is activated as soon as Paddle confirms it. <Link to="/plano">Back to my plan</Link>
+          {t("pagar.recebido")} <Link to="/plano">{t("pagar.voltar")}</Link>
         </p>
       )}
       {estado === "erro" && (
         <p role="alert">
-          The checkout could not be opened. <Link to="/plano">Back to my plan</Link>
+          {t("pagar.erro")} <Link to="/plano">{t("pagar.voltar")}</Link>
         </p>
       )}
     </main>

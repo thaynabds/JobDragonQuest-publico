@@ -212,6 +212,13 @@ a:focus-visible {
   text-decoration: none;
 }
 
+.nav-icone {
+  display: inline-block;
+  width: 1.5rem;
+  margin-right: 0.4rem;
+  text-align: center;
+}
+
 .nav-link:hover {
   background: var(--surface-2);
 }
@@ -1371,3 +1378,12 @@ body.aw-themed .bell-panel {
     justify-content: flex-start;
   }
 }
+
+/* Tutorial: fluxo visual em caixas com setas (quebra em linhas no celular). */
+.fluxo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; list-style: none; margin: 0.75rem 0; padding: 0; }
+.fluxo-item { display: inline-flex; align-items: center; gap: 0.4rem; }
+.fluxo-no { display: inline-block; background: var(--primary-soft); color: var(--primary); border-radius: var(--radius); padding: 0.4rem 0.7rem; font-weight: 600; }
+.fluxo-seta { color: var(--muted); font-size: 1.2rem; }
+.passos { padding-left: 1.2rem; }
+.passos li { margin-bottom: 0.6rem; }
+.codigo { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.5rem 0.75rem; overflow-x: auto; }

@@ -46,12 +46,13 @@ class CotaArmazenamentoTest extends ComercialTestSupport {
         putJson(admin.token(), "/api/v1/admin/contas/" + pessoa.id() + "/cota", "{\"megabytes\":5}").andExpect(status().isOk());
         upload(pessoa.token(), perfil, 600).andExpect(status().isCreated());
         putJson(admin.token(), "/api/v1/admin/contas/" + pessoa.id() + "/cota", "{\"megabytes\":0}").andExpect(status().isBadRequest());
-        putJson(admin.token(), "/api/v1/admin/contas/" + pessoa.id() + "/cota", "{\"megabytes\":201}").andExpect(status().isBadRequest());
+        putJson(admin.token(), "/api/v1/admin/contas/" + pessoa.id() + "/cota", "{\"megabytes\":10240}").andExpect(status().isOk())
+                .andExpect(jsonPath("$.cotaPropriaBytes").value(10240L * 1024 * 1024));
         putJson(admin.token(), "/api/v1/admin/contas/" + pessoa.id() + "/cota", "{\"megabytes\":null}").andExpect(status().isOk())
                 .andExpect(jsonPath("$.cotaPropriaBytes").doesNotExist());
         Long registros = jdbc.queryForObject("select count(*) from audit_log where action = 'admin.cota_alterada' and entity_id = ?", Long.class,
                 pessoa.id());
-        assertThat(registros).isEqualTo(3);
+        assertThat(registros).isEqualTo(4);
     }
 
     @Test

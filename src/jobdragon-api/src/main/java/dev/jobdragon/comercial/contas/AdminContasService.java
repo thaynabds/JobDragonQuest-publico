@@ -192,13 +192,13 @@ public class AdminContasService {
         return resumo(conta, null, clock.instant());
     }
 
-    /** Cota de arquivos própria da conta, em MB (1 a 200); vazio volta para a padrão do servidor (#265). */
+    /** Cota de arquivos própria da conta, em MB (mínimo 1, sem teto); vazio volta para a padrão do servidor (#265). */
     @Transactional
     public ContaResumo mudarCota(UUID id, Integer megabytes) {
         UserAccount autor = equipe.exigir(Role.ADMIN);
         UserAccount conta = conta(id);
-        if (megabytes != null && (megabytes < 1 || megabytes > 200)) {
-            throw DomainException.badRequest("invalid_quota", "A cota precisa ficar entre 1 e 200 MB");
+        if (megabytes != null && megabytes < 1) {
+            throw DomainException.badRequest("invalid_quota", "A cota precisa ser de pelo menos 1 MB");
         }
         Instant agora = clock.instant();
         conta.changeStorageQuota(megabytes == null ? null : megabytes * 1024L * 1024L, agora);
