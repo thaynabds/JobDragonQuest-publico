@@ -12,7 +12,7 @@ import { LanguageSelect } from "./LanguageSelect";
 
 // Itens extras do menu da versão hospedada (Falar com a equipe, Administração). Ficam em ../comercial, fora do espelho
 // público (#258); sem a pasta, o glob volta vazio e o menu fica como antes.
-type ItemExtra = { to: string; rotulo: string };
+type ItemExtra = { to: string; rotulo: string; icone: string };
 const extras = import.meta.glob<{ itensDoMenu: (papel: string) => ItemExtra[]; rotaDaEquipe: string }>("../comercial/menu.ts", { eager: true });
 const comercial = Object.values(extras)[0];
 
@@ -85,6 +85,7 @@ export function Layout() {
             ))}
             {comercial?.itensDoMenu(user?.role ?? "USER").map((item) => (
               <NavLink key={item.to} to={item.to} onClick={() => setMenuOpen(false)} className={({ isActive }) => `nav-link${isActive ? " active" : ""}`}>
+                <span className="nav-icone" aria-hidden="true">{item.icone}</span>
                 {item.rotulo}
               </NavLink>
             ))}
@@ -93,6 +94,7 @@ export function Layout() {
             <LanguageSelect />
             {user && <span className="user">{user.displayName}</span>}
             <button type="button" className="btn btn-ghost" onClick={() => void logout()}>
+              <span className="nav-icone" aria-hidden="true">🚪</span>
               {t("nav.logout")}
             </button>
           </div>

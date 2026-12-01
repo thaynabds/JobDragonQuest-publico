@@ -4,11 +4,11 @@ export const rotaDaEquipe = "/equipe";
 
 const EQUIPE = new Set(["SUPPORT", "ADMIN", "OWNER"]);
 
-export function itensDoMenu(papel: string): { to: string; rotulo: string }[] {
+export function itensDoMenu(papel: string): { to: string; rotulo: string; icone: string }[] {
   const itens = [
-    { to: "/plano", rotulo: "Plano e pagamento" },
-    { to: rotaDaEquipe, rotulo: "Falar com a equipe" },
+    { to: "/plano", rotulo: "Plano e pagamento", icone: "💳" },
+    { to: rotaDaEquipe, rotulo: "Falar com a equipe", icone: "💬" },
   ];
-  if (EQUIPE.has(papel)) itens.push({ to: "/admin", rotulo: "Administração" });
+  if (EQUIPE.has(papel)) itens.push({ to: "/admin", rotulo: "Administração", icone: "🛠️" });
   return itens;
 }
