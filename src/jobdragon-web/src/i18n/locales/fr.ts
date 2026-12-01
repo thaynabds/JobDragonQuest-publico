@@ -1299,4 +1299,9 @@ export const fr: Partial<Record<MessageKey, string>> = {
   "workMode.HYBRID": "Hybride",
   "workMode.ONSITE": "Sur site",
   "workMode.REMOTE": "À distance",
+  "pagar.abrindo": "Ouverture du paiement sécurisé…",
+  "pagar.janela": "Finalisez votre paiement dans la fenêtre Paddle.",
+  "pagar.recebido": "Paiement reçu. Votre forfait sera activé dès que Paddle le confirmera.",
+  "pagar.erro": "Impossible d'ouvrir le paiement.",
+  "pagar.voltar": "Retour à mon forfait",
 };

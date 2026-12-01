@@ -1299,4 +1299,9 @@ export const hi: Partial<Record<MessageKey, string>> = {
   "options.license.AB": "AB (मोटरसाइकिल और कार)",
   "options.license.PID": "अंतरराष्ट्रीय परमिट (PID)",
   "options.translationFor": "{language} संस्करण",
+  "pagar.abrindo": "सुरक्षित भुगतान खोला जा रहा है…",
+  "pagar.janela": "Paddle विंडो में अपना भुगतान पूरा करें।",
+  "pagar.recebido": "भुगतान प्राप्त हुआ। Paddle पुष्टि करते ही आपका प्लान सक्रिय हो जाएगा।",
+  "pagar.erro": "भुगतान पेज नहीं खुल सका।",
+  "pagar.voltar": "मेरे प्लान पर वापस जाएँ",
 };

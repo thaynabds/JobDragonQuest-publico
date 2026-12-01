@@ -1299,4 +1299,9 @@ export const ar: Partial<Record<MessageKey, string>> = {
   "options.license.AB": "AB (دراجة نارية وسيارة)",
   "options.license.PID": "رخصة دولية (PID)",
   "options.translationFor": "نسخة {language}",
+  "pagar.abrindo": "جارٍ فتح الدفع الآمن…",
+  "pagar.janela": "أكمل الدفع في نافذة Paddle.",
+  "pagar.recebido": "تم استلام الدفع. سيتم تفعيل خطتك فور تأكيد Paddle.",
+  "pagar.erro": "تعذّر فتح صفحة الدفع.",
+  "pagar.voltar": "العودة إلى خطتي",
 };

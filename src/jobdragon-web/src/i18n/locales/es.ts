@@ -1318,4 +1318,9 @@ export const es: Messages = {
   "options.license.AB": "AB (moto y auto)",
   "options.license.PID": "Permiso internacional",
   "options.translationFor": "Versión en {language}",
+  "pagar.abrindo": "Abriendo el pago seguro…",
+  "pagar.janela": "Completa el pago en la ventana de Paddle.",
+  "pagar.recebido": "Pago recibido. Tu plan se activa en cuanto Paddle lo confirme.",
+  "pagar.erro": "No se pudo abrir el pago.",
+  "pagar.voltar": "Volver a mi plan",
 };

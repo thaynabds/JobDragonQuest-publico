@@ -1299,4 +1299,9 @@ export const bn: Partial<Record<MessageKey, string>> = {
   "options.license.AB": "AB (মোটরসাইকেল ও গাড়ি)",
   "options.license.PID": "আন্তর্জাতিক অনুমতিপত্র (PID)",
   "options.translationFor": "{language} সংস্করণ",
+  "pagar.abrindo": "নিরাপদ চেকআউট খোলা হচ্ছে…",
+  "pagar.janela": "Paddle উইন্ডোতে আপনার পেমেন্ট সম্পন্ন করুন।",
+  "pagar.recebido": "পেমেন্ট পাওয়া গেছে। Paddle নিশ্চিত করলেই আপনার প্ল্যান সক্রিয় হবে।",
+  "pagar.erro": "চেকআউট খোলা যায়নি।",
+  "pagar.voltar": "আমার প্ল্যানে ফিরুন",
 };

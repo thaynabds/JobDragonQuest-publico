@@ -1299,4 +1299,9 @@ export const zh: Partial<Record<MessageKey, string>> = {
   "options.license.AB": "AB（摩托车和汽车）",
   "options.license.PID": "国际驾照（PID）",
   "options.translationFor": "{language} 版本",
+  "pagar.abrindo": "正在打开安全结账…",
+  "pagar.janela": "请在 Paddle 窗口中完成付款。",
+  "pagar.recebido": "已收到付款。Paddle 确认后，您的套餐将立即激活。",
+  "pagar.erro": "无法打开结账页面。",
+  "pagar.voltar": "返回我的套餐",
 };

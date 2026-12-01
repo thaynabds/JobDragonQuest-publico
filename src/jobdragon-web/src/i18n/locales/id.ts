@@ -1299,4 +1299,9 @@ export const id: Partial<Record<MessageKey, string>> = {
   "options.license.AB": "AB (sepeda motor dan mobil)",
   "options.license.PID": "Izin mengemudi internasional (PID)",
   "options.translationFor": "Versi {language}",
+  "pagar.abrindo": "Membuka pembayaran aman…",
+  "pagar.janela": "Selesaikan pembayaran Anda di jendela Paddle.",
+  "pagar.recebido": "Pembayaran diterima. Paket Anda aktif begitu Paddle mengonfirmasinya.",
+  "pagar.erro": "Pembayaran tidak dapat dibuka.",
+  "pagar.voltar": "Kembali ke paket saya",
 };
