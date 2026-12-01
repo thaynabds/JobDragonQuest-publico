@@ -5,7 +5,7 @@ import { Link } from "react-router";
 import { request } from "../../api/client";
 import { LanguageSelect } from "../../components/LanguageSelect";
 import { useI18n } from "../../i18n/I18nContext";
-import { PRIVACIDADE, TERMOS, type Documento } from "./textos";
+import { textosLegais } from "./textos";
 
 export interface DadosLegais {
   nome: string | null;
@@ -39,10 +39,11 @@ function preencher(texto: string, d: DadosLegais | null): string {
     .replaceAll("{versao}", d?.versao ?? "");
 }
 
-function Pagina({ docs }: { docs: Record<"pt" | "en", Documento> }) {
+function Pagina({ tipo }: { tipo: "termos" | "privacidade" }) {
   const { locale } = useI18n();
   const dados = useDadosLegais();
-  const doc = locale === "pt-BR" ? docs.pt : docs.en;
+  const textos = textosLegais(locale);
+  const doc = textos[tipo];
   return (
     <main className="legal">
       <p>
@@ -60,17 +61,17 @@ function Pagina({ docs }: { docs: Record<"pt" | "en", Documento> }) {
         </section>
       ))}
       <p className="small legal-links">
-        <Link to="/termos">{TERMOS[locale === "pt-BR" ? "pt" : "en"].titulo}</Link>
-        <Link to="/privacidade">{PRIVACIDADE[locale === "pt-BR" ? "pt" : "en"].titulo}</Link>
+        <Link to="/termos">{textos.termos.titulo}</Link>
+        <Link to="/privacidade">{textos.privacidade.titulo}</Link>
       </p>
     </main>
   );
 }
 
 export function TermosPage() {
-  return <Pagina docs={TERMOS} />;
+  return <Pagina tipo="termos" />;
 }
 
 export function PrivacidadePage() {
-  return <Pagina docs={PRIVACIDADE} />;
+  return <Pagina tipo="privacidade" />;
 }
