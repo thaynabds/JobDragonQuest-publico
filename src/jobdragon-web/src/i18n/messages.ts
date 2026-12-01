@@ -8,6 +8,7 @@ import { ar } from "./locales/ar";
 import { bn } from "./locales/bn";
 import { hi } from "./locales/hi";
 import { id } from "./locales/id";
+import { ur } from "./locales/ur";
 import { zh } from "./locales/zh";
 import { it, ja, ru } from "./locales/parciais";
 import { ptBR } from "./locales/pt-BR";
@@ -27,11 +28,12 @@ export const LOCALES = {
   bn: { ...en, ...bn },
   ru: { ...en, ...ru },
   id: { ...en, ...id },
+  ur: { ...en, ...ur },
 } as const;
 export type Locale = keyof typeof LOCALES;
 
 /** Nome de cada idioma escrito nele mesmo, para o seletor. */
-export const LOCALE_NAMES: Record<Locale, string> = { "pt-BR": "Português", en: "English", es: "Español", fr: "Français", it: "Italiano", zh: "中文", ja: "日本語", hi: "हिन्दी", ar: "العربية", bn: "বাংলা", ru: "Русский", id: "Bahasa Indonesia" };
+export const LOCALE_NAMES: Record<Locale, string> = { "pt-BR": "Português", en: "English", es: "Español", fr: "Français", it: "Italiano", zh: "中文", ja: "日本語", hi: "हिन्दी", ar: "العربية", bn: "বাংলা", ru: "Русский", id: "Bahasa Indonesia", ur: "اردو" };
 
 export function isLocale(value: unknown): value is Locale {
   return typeof value === "string" && Object.prototype.hasOwnProperty.call(LOCALES, value);
