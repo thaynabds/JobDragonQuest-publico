@@ -21,6 +21,7 @@ import { NotFoundPage } from "./pages/NotFoundPage";
 import { ProfileEditorPage } from "./pages/ProfileEditorPage";
 import { ProfilesPage } from "./pages/ProfilesPage";
 import { SettingsPage } from "./pages/SettingsPage";
+import { TutorialPage } from "./pages/TutorialPage";
 import { SourcesPage } from "./pages/SourcesPage";
 import { ReviewQueuePage } from "./pages/ReviewQueuePage";
 import { CareerPage } from "./pages/CareerPage";
@@ -78,6 +79,7 @@ function Routed() {
         <Route path="triagem" element={<ScreeningPage />} />
         <Route path="concursos" element={<ContestsPage />} />
         <Route path="ajuda" element={<HelpPage />} />
+        <Route path="tutorial" element={<TutorialPage />} />
         <Route path="configuracoes" element={<SettingsPage />} />
         {rotasComerciais.map((rota) => (
           <Route key={rota.path} path={rota.path} element={rota.element} />

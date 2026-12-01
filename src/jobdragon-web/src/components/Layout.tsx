@@ -12,24 +12,25 @@ import { LanguageSelect } from "./LanguageSelect";
 
 // Itens extras do menu da versão hospedada (Falar com a equipe, Administração). Ficam em ../comercial, fora do espelho
 // público (#258); sem a pasta, o glob volta vazio e o menu fica como antes.
-type ItemExtra = { to: string; rotulo: string };
+type ItemExtra = { to: string; rotulo: string; icone: string };
 const extras = import.meta.glob<{ itensDoMenu: (papel: string) => ItemExtra[]; rotaDaEquipe: string }>("../comercial/menu.ts", { eager: true });
 const comercial = Object.values(extras)[0];
 
+// Ordem pelo uso do dia a dia: primeiro encontrar vagas e acompanhar candidaturas; depois ferramentas; por último ajuda e configurações.
 const NAV = [
-  { to: "/", key: "nav.dashboard" },
-  { to: "/candidaturas", key: "nav.board" },
-  { to: "/revisao", key: "nav.review" },
-  { to: "/vagas", key: "nav.jobs" },
-  { to: "/candidatura-automatica", key: "nav.autoApply" },
-  { to: "/fontes", key: "nav.sources" },
-  { to: "/perfis", key: "nav.profiles" },
-  { to: "/carreira", key: "nav.career" },
-  { to: "/assistentes", key: "nav.assistants" },
-  { to: "/triagem", key: "nav.screening" },
-  { to: "/concursos", key: "nav.contests" },
-  { to: "/ajuda", key: "nav.help" },
-  { to: "/configuracoes", key: "nav.settings" },
+  { to: "/", key: "nav.dashboard", icone: "🏠" },
+  { to: "/vagas", key: "nav.jobs", icone: "🔍" },
+  { to: "/candidaturas", key: "nav.board", icone: "📋" },
+  { to: "/revisao", key: "nav.review", icone: "✅" },
+  { to: "/candidatura-automatica", key: "nav.autoApply", icone: "🤖" },
+  { to: "/fontes", key: "nav.sources", icone: "📡" },
+  { to: "/perfis", key: "nav.profiles", icone: "👤" },
+  { to: "/carreira", key: "nav.career", icone: "🧭" },
+  { to: "/assistentes", key: "nav.assistants", icone: "✨" },
+  { to: "/triagem", key: "nav.screening", icone: "📝" },
+  { to: "/concursos", key: "nav.contests", icone: "🎓" },
+  { to: "/ajuda", key: "nav.help", icone: "❓" },
+  { to: "/configuracoes", key: "nav.settings", icone: "⚙️" },
 ] as const;
 
 export function Layout() {
@@ -76,11 +77,15 @@ export function Layout() {
                 onClick={() => setMenuOpen(false)}
                 className={({ isActive }) => `nav-link${isActive ? " active" : ""}`}
               >
+                <span className="nav-icone" aria-hidden="true">
+                  {item.icone}
+                </span>
                 {t(item.key)}
               </NavLink>
             ))}
             {comercial?.itensDoMenu(user?.role ?? "USER").map((item) => (
               <NavLink key={item.to} to={item.to} onClick={() => setMenuOpen(false)} className={({ isActive }) => `nav-link${isActive ? " active" : ""}`}>
+                <span className="nav-icone" aria-hidden="true">{item.icone}</span>
                 {item.rotulo}
               </NavLink>
             ))}
@@ -89,6 +94,7 @@ export function Layout() {
             <LanguageSelect />
             {user && <span className="user">{user.displayName}</span>}
             <button type="button" className="btn btn-ghost" onClick={() => void logout()}>
+              <span className="nav-icone" aria-hidden="true">🚪</span>
               {t("nav.logout")}
             </button>
           </div>

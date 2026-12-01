@@ -5,6 +5,7 @@ import { Link, useLocation } from "react-router";
 import { api } from "../api/endpoints";
 import { PasswordInput } from "../components/PasswordInput";
 import { Button, Field, Notice } from "../components/ui";
+import { LanguageSelect } from "../components/LanguageSelect";
 import { useI18n } from "../i18n/I18nContext";
 
 /** O token vem depois do "#" (nunca vai para log de servidor): lê de #token=… */
@@ -49,6 +50,7 @@ export function ConfirmarEmailPage() {
         {estado === "ok" && <Notice tone="success">{t("email.confirmed")}</Notice>}
         {estado === "erro" && erro && <Notice tone="error">{erro}</Notice>}
         <Link to="/">{t("email.goToPanel")}</Link>
+        <LanguageSelect className="lang lang-inline" />
       </div>
     </div>
   );
@@ -98,6 +100,7 @@ export function RedefinirSenhaPage() {
             </Button>
           </>
         )}
+        <LanguageSelect className="lang lang-inline" />
       </form>
     </div>
   );

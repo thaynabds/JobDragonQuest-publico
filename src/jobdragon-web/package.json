@@ -19,7 +19,7 @@
   },
   "dependencies": {
     "@fontsource/opendyslexic": "5.3.0",
-    "@thaynabds/accessability-widget": "2.3.0",
+    "@thaynabds/accessability-widget": "2.3.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-router": "7.18.5",
@@ -45,6 +45,6 @@
     "vitest": "5.1.0"
   },
   "overrides": {
-    "minimatch": "11.0.1"
+    "minimatch": ">=11.0.8"
   }
 }
