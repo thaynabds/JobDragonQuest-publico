@@ -1,3 +1,5 @@
+import { LanguageSelect } from "../components/LanguageSelect";
+import { Card } from "../components/ui";
 import { useI18n } from "../i18n/I18nContext";
 import { AccountSection } from "./AccountSection";
 import { PrivacySection } from "./PrivacySection";
@@ -13,6 +15,9 @@ export function SettingsPage() {
       <div className="page-header">
         <h1>{t("settings.title")}</h1>
       </div>
+      <Card title={t("lang.label")}>
+        <LanguageSelect />
+      </Card>
       <AccountSection />
       <TwoFactorSection />
       <PrivacySection />
