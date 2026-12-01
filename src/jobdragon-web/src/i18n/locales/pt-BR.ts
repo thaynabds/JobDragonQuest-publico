@@ -1317,6 +1317,11 @@ export const ptBR = {
   "options.license.AB": "AB (moto e carro)",
   "options.license.PID": "Permissão internacional (PID)",
   "options.translationFor": "Versão em {language}",
+  "pagar.abrindo": "Abrindo o checkout seguro…",
+  "pagar.janela": "Conclua o pagamento na janela do Paddle.",
+  "pagar.recebido": "Pagamento recebido. Seu plano é ativado assim que o Paddle confirmar.",
+  "pagar.erro": "Não foi possível abrir o checkout.",
+  "pagar.voltar": "Voltar ao meu plano",
 };
 
 export type MessageKey = keyof typeof ptBR;

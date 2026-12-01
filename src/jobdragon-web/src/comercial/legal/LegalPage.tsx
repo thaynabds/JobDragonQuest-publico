@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 
 import { request } from "../../api/client";
+import { LanguageSelect } from "../../components/LanguageSelect";
 import { useI18n } from "../../i18n/I18nContext";
 import { PRIVACIDADE, TERMOS, type Documento } from "./textos";
 
@@ -47,6 +48,7 @@ function Pagina({ docs }: { docs: Record<"pt" | "en", Documento> }) {
       <p>
         <Link to="/">Job Dragon</Link>
       </p>
+      <LanguageSelect />
       <h1>{doc.titulo}</h1>
       <p className="muted small">{preencher(doc.atualizado, dados)}</p>
       {doc.secoes.map((secao) => (
