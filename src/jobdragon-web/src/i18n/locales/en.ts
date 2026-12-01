@@ -1318,4 +1318,9 @@ export const en: Messages = {
   "options.license.AB": "AB (motorcycle and car)",
   "options.license.PID": "International driving permit (IDP)",
   "options.translationFor": "Version in {language}",
+  "pagar.abrindo": "Opening secure checkout…",
+  "pagar.janela": "Complete your payment in the Paddle window.",
+  "pagar.recebido": "Payment received. Your plan is activated as soon as Paddle confirms it.",
+  "pagar.erro": "The checkout could not be opened.",
+  "pagar.voltar": "Back to my plan",
 };
