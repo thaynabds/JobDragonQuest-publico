@@ -63,7 +63,7 @@ export function arvoreFiltrada(ref, { cwd = ROOT } = {}) {
   const env = { GIT_INDEX_FILE: join(dir, "index") };
   try {
     git(["read-tree", `${ref}^{tree}`], { cwd, env });
-    git(["rm", "-r", "-q", "--cached", "--ignore-unmatch", "--", ...COMERCIAL.map((pasta) => pasta.slice(0, -1))], { cwd, env });
+    git(["rm", "-r", "-q", "--cached", "--ignore-unmatch", "-f", "--", ...COMERCIAL.map((pasta) => pasta.slice(0, -1))], { cwd, env });
     const tree = git(["write-tree"], { cwd, env }).trim();
     const sobrou = git(["ls-tree", "-r", "--name-only", tree], { cwd }).split("\n").filter(ehComercial);
     if (sobrou.length > 0) {
