@@ -188,7 +188,7 @@ export function AdminContaPage() {
           <form className="cm-filtros" onSubmit={enviar(() => void agir(() => adminApi.cota(conta.id, cotaMb ? Number(cotaMb) : null), "Cota alterada."))}>
             <label>
               Nova cota em MB (vazio = padrão)
-              <input type="number" min={1} max={200} value={cotaMb} onChange={(e) => setCotaMb(e.target.value)} />
+              <input type="number" min={1} value={cotaMb} onChange={(e) => setCotaMb(e.target.value)} />
             </label>
             <Button type="submit" variant="primary">
               Salvar cota
