@@ -8,7 +8,7 @@ import { paises } from "../utils/paises";
 import { splitList } from "../utils/safe";
 
 const SENIORITIES: Seniority[] = ["APPRENTICE", "INTERN", "TRAINEE", "ENTRY", "JUNIOR", "MID", "SENIOR", "SPECIALIST", "LEAD", "COORDINATOR", "MANAGER", "DIRECTOR", "EXECUTIVE"];
-const TRANSLATION_LANGUAGES = ["en", "es", "pt", "fr", "it", "de", "nl", "sv", "pl", "ru", "uk", "tr", "ar", "he", "hi", "zh", "ja", "ko", "id", "vi"] as const;
+const TRANSLATION_LANGUAGES = ["en", "es", "pt", "fr", "it", "de", "nl", "sv", "pl", "ru", "uk", "tr", "ar", "he", "hi", "zh", "ja", "ko", "id", "vi", "bn", "ur"] as const;
 /** Estilos prontos para as respostas; "" = escrever o próprio. */
 const ESTILOS = ["formal", "friendly", "direct", "enthusiastic", "technical"] as const;
 /** Categorias de carteira de motorista (Brasil e internacional). */

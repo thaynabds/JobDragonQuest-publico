@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { PRIVACIDADE, TERMOS } from "../legal/textos";
+import { PRIVACIDADE, TERMOS, textosLegais } from "../legal/textos";
 import { linkMercadoPago, transacaoValida } from "./paddle";
 
 describe("pagamento no navegador", () => {
@@ -20,15 +20,17 @@ describe("pagamento no navegador", () => {
     expect(transacaoValida("sub_01hv8m0abcdef")).toBe(false);
   });
 
-  it("Termos e Privacidade existem em português e inglês e citam direitos e reembolso", () => {
-    for (const doc of [TERMOS.pt, TERMOS.en, PRIVACIDADE.pt, PRIVACIDADE.en]) {
-      expect(doc.secoes.length).toBeGreaterThan(4);
+  it("Termos e Privacidade existem em todos os idiomas e citam direitos e reembolso", () => {
+    for (const locale of ["pt-BR", "en", "es", "fr", "zh", "hi", "ar", "bn", "id", "ur"]) {
+      const { termos, privacidade } = textosLegais(locale);
+      expect(termos.secoes.length, locale).toBeGreaterThan(4);
+      expect(privacidade.secoes.length, locale).toBeGreaterThan(4);
     }
     const termos = JSON.stringify(TERMOS.pt);
     expect(termos).toContain("7 dias");
     expect(termos).toContain("Paddle");
     expect(termos).not.toMatch(/garant(e|imos) (emprego|contratação)/);
-    expect(JSON.stringify(TERMOS.en)).toContain("Merchant of Record");
+    expect(JSON.stringify(textosLegais("en").termos)).toContain("Merchant of Record");
     expect(JSON.stringify(PRIVACIDADE.pt)).toContain("ANPD");
   });
 });
