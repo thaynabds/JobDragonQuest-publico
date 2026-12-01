@@ -26,9 +26,20 @@ describe("tutorial", () => {
       </I18nProvider>,
     );
     expect(screen.getByRole("heading", { name: "Como usar o Job Dragon" })).toBeTruthy();
-    expect(container.querySelectorAll("h2").length).toBe(4);
+    expect(container.querySelectorAll("h2").length).toBe(5);
     expect(container.querySelector(".codigo code")?.textContent).toBe("node scripts/conectar-mcp.mjs --cliente claude-desktop");
     expect(container.querySelectorAll(".fluxo-no").length).toBeGreaterThan(9);
+  });
+
+  it("mostra o prompt pronto com o texto da pasta de Curriculo (sem dados pessoais)", () => {
+    const { container } = render(
+      <I18nProvider initial="pt-BR">
+        <TutorialPage />
+      </I18nProvider>,
+    );
+    const texto = container.querySelector(".prompt-texto")?.textContent ?? "";
+    expect(texto.startsWith("Quero que você atualize minha conta no Job Dragon")).toBe(true);
+    expect(texto).not.toMatch(/@|\(81\)|\d{11}/);
   });
 
   it("usa o inglês para idiomas sem texto próprio", () => {

@@ -19,12 +19,20 @@ export interface Parte {
 export interface Tutorial {
   titulo: string;
   intro: string;
+  promptTitulo: string;
+  promptIntro: string;
+  copiar: string;
+  copiado: string;
   visao: string[];
   partes: Parte[];
   ligacao: string;
 }
 
 const pt: Tutorial = {
+  promptTitulo: "Prompt pronto para a sua IA",
+  promptIntro: "Copie este texto e cole numa IA que tenha o MCP do Job Dragon. Ela faz a atualização da sua conta passo a passo e só pede a sua confirmação antes de qualquer envio.",
+  copiar: "Copiar",
+  copiado: "Copiado",
   titulo: "Como usar o Job Dragon",
   intro: "Em três partes você liga a sua IA, deixa o Job Dragon se candidatar com você no comando e faz ele vigiar os sites de vagas.",
   visao: ["👤 Você", "🐉 Job Dragon", "🤖 Sua IA", "🌐 Sites de vagas"],
@@ -114,6 +122,10 @@ const pt: Tutorial = {
 };
 
 const en: Tutorial = {
+  promptTitulo: "Ready-made prompt for your AI",
+  promptIntro: "Copy this text and paste it into an AI that has the Job Dragon MCP. It updates your account step by step and asks for your confirmation before anything is sent. The prompt itself is in Portuguese.",
+  copiar: "Copy",
+  copiado: "Copied",
   titulo: "How to use Job Dragon",
   intro: "In three parts you connect your AI, let Job Dragon prepare applications with you in charge, and have it watch job sites.",
   visao: ["👤 You", "🐉 Job Dragon", "🤖 Your AI", "🌐 Job sites"],
