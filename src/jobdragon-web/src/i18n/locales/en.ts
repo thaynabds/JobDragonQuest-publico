@@ -1221,7 +1221,7 @@ export const en: Messages = {
   "autoApply.step2": "Still in the extension options, click Allow one-click apply.",
   "autoApply.step3": "Turn on auto-send below. Until then, the extension fills in and you just check and click send.",
   "autoApply.step4": "Fields the AI does not know, you fill in once: the extension saves them as ready answers in the profile and fills them by itself next time.",
-  "autoApply.limits": "For safety, the extension never fills passwords, documents, disability, race, gender or consents, and stops when the page has a CAPTCHA. In those cases it fills the rest and tells you on the page.",
+  "autoApply.limits": "For safety, the extension never fills in passwords, CAPTCHA, consents, card or bank details. It fills in everything else, and when the page has a CAPTCHA it stops and tells you on the page itself.",
   "help.jobs.description": "Description: what you did, results and numbers. Goes into the résumé and helps compute the match.",
   "help.profiles.answer": "The answer Job Dragon uses when a form asks this question.",
   "help.profiles.question": "The question as it usually appears in application forms (e.g. Are you willing to travel?).",

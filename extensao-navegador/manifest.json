@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Job Dragon: candidatura em um clique",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Salva vagas e se candidata por você no Job Dragon (jobdragon.works): preenche o formulário com o seu perfil e, com o envio automático ligado, envia.",
   "action": {
     "default_popup": "popup.html",

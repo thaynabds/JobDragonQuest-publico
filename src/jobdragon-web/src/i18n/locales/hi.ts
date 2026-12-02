@@ -1202,7 +1202,7 @@ export const hi: Partial<Record<MessageKey, string>> = {
   "autoApply.step2": "एक्सटेंशन के विकल्पों में ही \"एक क्लिक से आवेदन की अनुमति दें\" पर क्लिक करें।",
   "autoApply.step3": "नीचे स्वचालित भेजना चालू करें। चालू करने तक एक्सटेंशन केवल भरता है; आप जाँचकर भेजने पर क्लिक करते हैं।",
   "autoApply.step4": "जो फ़ील्ड AI नहीं जानता, उन्हें एक बार आप भरें: एक्सटेंशन उन्हें प्रोफ़ाइल के तैयार उत्तरों में सहेज लेता है और अगली नौकरियों में अपने-आप भरता है।",
-  "autoApply.limits": "सुरक्षा के लिए एक्सटेंशन कभी पासवर्ड, दस्तावेज़, दिव्यांगता, नस्ल, लिंग या सहमति वाले फ़ील्ड नहीं भरता, और पेज पर CAPTCHA हो तो रुक जाता है। ऐसे में वह बाकी भरकर पेज पर ही आपको बता देता है।",
+  "autoApply.limits": "For safety, the extension never fills in passwords, CAPTCHA, consents, card or bank details. It fills in everything else, and when the page has a CAPTCHA it stops and tells you on the page itself.",
   "help.jobs.description": "अनुभव का विवरण: आपने क्या किया, परिणाम और आँकड़े। यह रिज़्यूमे में जाता है और मेल की गणना में मदद करता है।",
   "help.profiles.answer": "जब फ़ॉर्म यह प्रश्न पूछे, तब Job Dragon यह उत्तर इस्तेमाल करता है।",
   "help.profiles.question": "प्रश्न जैसा अक्सर आवेदन फ़ॉर्म में दिखता है (जैसे: क्या आप यात्रा के लिए तैयार हैं?)।",

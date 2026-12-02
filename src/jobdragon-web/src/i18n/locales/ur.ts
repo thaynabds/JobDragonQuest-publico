@@ -1202,7 +1202,7 @@ export const ur: Partial<Record<MessageKey, string>> = {
   "autoApply.step2": "ایکسٹینشن کے اختیارات ہی میں \"ایک کلک سے درخواست کی اجازت دیں\" پر کلک کریں۔",
   "autoApply.step3": "نیچے خودکار بھیجنا فعال کریں۔ فعال کرنے تک ایکسٹینشن صرف بھرتی ہے؛ آپ جانچ کر بھیجنے کا بٹن دباتے ہیں۔",
   "autoApply.step4": "جو خانے AI نہیں جانتا، انہیں ایک بار آپ بھریں: ایکسٹینشن انہیں پروفائل میں تیار جوابات کے طور پر محفوظ کرتی ہے اور اگلی ملازمتوں میں خود بھرتی ہے۔",
-  "autoApply.limits": "سیکیورٹی کے لیے ایکسٹینشن کبھی پاس ورڈ، دستاویزات، معذوری، نسل، جنس یا رضامندی کے خانے نہیں بھرتی، اور CAPTCHA ہو تو رک جاتی ہے۔ ایسی صورت میں باقی بھر کر صفحے پر ہی آپ کو بتا دیتی ہے۔",
+  "autoApply.limits": "For safety, the extension never fills in passwords, CAPTCHA, consents, card or bank details. It fills in everything else, and when the page has a CAPTCHA it stops and tells you on the page itself.",
   "help.jobs.description": "تجربے کی تفصیل: آپ نے کیا کیا، نتائج اور اعداد۔ یہ سی وی میں جاتی ہے اور مماثلت کا حساب لگانے میں مدد دیتی ہے۔",
   "help.profiles.answer": "جب فارم یہ سوال پوچھے تو Job Dragon جو جواب استعمال کرتا ہے۔",
   "help.profiles.question": "سوال جیسا عموماً درخواست کے فارموں میں آتا ہے (مثلاً: کیا آپ سفر کے لیے تیار ہیں؟)۔",

@@ -1221,7 +1221,7 @@ export const es: Messages = {
   "autoApply.step2": "En las opciones, haz clic en Permitir postulación con un clic.",
   "autoApply.step3": "Activa el envío automático abajo. Hasta entonces, la extensión llena y tú solo envías.",
   "autoApply.step4": "Los campos que la IA no sepa, los llenas una vez: la extensión los guarda como respuestas listas.",
-  "autoApply.limits": "Por seguridad, la extensión nunca llena contraseñas, documentos, discapacidad, raza, género ni consentimientos, y se detiene ante un CAPTCHA.",
+  "autoApply.limits": "Por seguridad, la extensión nunca llena contraseñas, CAPTCHA, consentimientos, tarjetas ni datos bancarios. Llena el resto y, si la página tiene CAPTCHA, se detiene y te avisa en la propia página.",
   "help.jobs.description": "Descripción: qué hiciste, resultados y números. Va al currículum.",
   "help.profiles.answer": "La respuesta que Job Dragon usa cuando un formulario hace esta pregunta.",
   "help.profiles.question": "La pregunta como suele aparecer en los formularios.",

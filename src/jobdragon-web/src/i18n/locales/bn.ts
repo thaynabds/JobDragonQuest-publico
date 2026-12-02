@@ -1202,7 +1202,7 @@ export const bn: Partial<Record<MessageKey, string>> = {
   "autoApply.step2": "এক্সটেনশনের সেটিংসেই \"এক ক্লিকে আবেদনের অনুমতি দিন\"-এ ক্লিক করুন।",
   "autoApply.step3": "নিচে স্বয়ংক্রিয় পাঠানো চালু করুন। চালু না করা পর্যন্ত এক্সটেনশন শুধু ভরে, আপনি যাচাই করে পাঠানোয় ক্লিক করেন।",
   "autoApply.step4": "AI যেসব ঘর জানে না, সেগুলো একবার আপনি ভরবেন: এক্সটেনশন সেগুলো প্রোফাইলে তৈরি উত্তর হিসেবে সংরক্ষণ করে এবং পরের চাকরিগুলোতে নিজে থেকে ভরে।",
-  "autoApply.limits": "নিরাপত্তার জন্য এক্সটেনশন কখনও পাসওয়ার্ড, নথি, প্রতিবন্ধিতা, জাতিগত পরিচয়, লিঙ্গ বা সম্মতির ঘর ভরে না, এবং পাতায় CAPTCHA থাকলে থেমে যায়। সেক্ষেত্রে বাকিটা ভরে এবং পাতাতেই আপনাকে জানায়।",
+  "autoApply.limits": "For safety, the extension never fills in passwords, CAPTCHA, consents, card or bank details. It fills in everything else, and when the page has a CAPTCHA it stops and tells you on the page itself.",
   "help.jobs.description": "অভিজ্ঞতার বিবরণ: আপনি কী করেছেন, ফলাফল ও সংখ্যা। এটি সিভিতে যায় এবং মিল নির্ণয়ে সাহায্য করে।",
   "help.profiles.answer": "ফর্ম এই প্রশ্ন করলে Job Dragon যে উত্তরটি ব্যবহার করে।",
   "help.profiles.question": "প্রশ্নটি যেভাবে সাধারণত আবেদন ফর্মে আসে (যেমন: আপনি কি ভ্রমণে রাজি?)।",

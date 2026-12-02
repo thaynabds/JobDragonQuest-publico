@@ -1220,7 +1220,7 @@ export const ptBR = {
   "autoApply.step2": "Ainda nas opções da extensão, clique em Permitir candidatura em um clique.",
   "autoApply.step3": "Ligue o envio automático abaixo. Até ligar, a extensão preenche e você só confere e clica em enviar.",
   "autoApply.step4": "Os campos que a IA não souber, você preenche uma vez: a extensão guarda como respostas prontas do perfil e preenche sozinha nas próximas vagas.",
-  "autoApply.limits": "Por segurança, a extensão nunca preenche senha, documento, deficiência, raça, gênero ou consentimentos, e para quando a página tem CAPTCHA. Nesses casos ela preenche o resto e avisa você na própria página.",
+  "autoApply.limits": "Por segurança, a extensão nunca preenche senha, CAPTCHA, consentimentos, cartão nem dados bancários. Ela preenche o resto e, quando a página tem CAPTCHA, para e avisa você na própria página.",
   "help.jobs.description": "Descrição da experiência: o que você fez, resultados e números. Entra no currículo e ajuda a calcular a compatibilidade.",
   "help.profiles.answer": "A resposta que o Job Dragon usa quando um formulário fizer essa pergunta.",
   "help.profiles.question": "A pergunta como costuma aparecer nos formulários de candidatura (ex.: Você tem disponibilidade para viajar?).",

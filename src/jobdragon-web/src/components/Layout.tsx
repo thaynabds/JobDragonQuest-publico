@@ -9,6 +9,8 @@ import { Bell } from "../notifications/Bell";
 import { NotificationsProvider } from "../notifications/NotificationsContext";
 import { Toasts } from "../notifications/Toasts";
 import { LanguageSelect } from "./LanguageSelect";
+import { GuiaProvider, useGuia } from "../tour/GuiaContext";
+import { rotulosDo } from "../tour/guia";
 
 // Itens extras do menu da versão hospedada (Falar com a equipe, Administração). Ficam em ../comercial, fora do espelho
 // público (#258); sem a pasta, o glob volta vazio e o menu fica como antes.
@@ -33,9 +35,19 @@ const NAV = [
   { to: "/configuracoes", key: "nav.settings", icone: "⚙️" },
 ] as const;
 
+/** Área logada: o tutorial guiado decide sozinho quando aparece e fica disponível no menu. */
 export function Layout() {
-  const { t } = useI18n();
+  return (
+    <GuiaProvider>
+      <LayoutInterno />
+    </GuiaProvider>
+  );
+}
+
+function LayoutInterno() {
+  const { t, locale } = useI18n();
   const { user, logout } = useAuth();
+  const { iniciar } = useGuia();
   // O menu fica recolhido e abre de qualquer página pelo botão da barra superior.
   const [menuOpen, setMenuOpen] = useState(false);
   useEffect(() => {
@@ -91,6 +103,10 @@ export function Layout() {
             ))}
           </nav>
           <div className="sidebar-footer">
+            <button type="button" className="btn btn-ghost" onClick={() => { setMenuOpen(false); iniciar(); }}>
+              <span className="nav-icone" aria-hidden="true">🎓</span>
+              {rotulosDo(locale).menu}
+            </button>
             <LanguageSelect />
             {user && <span className="user">{user.displayName}</span>}
             <button type="button" className="btn btn-ghost" onClick={() => void logout()}>

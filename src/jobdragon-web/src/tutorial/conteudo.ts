@@ -87,7 +87,7 @@ const pt: Tutorial = {
           texto: "Confira as respostas e clique em enviar no próprio site. O envio automático só pode ser ligado depois de algumas confirmações com um clique, e você escolhe ligá-lo com aviso.",
         },
       ],
-      aviso: "A extensão nunca preenche senha, documento, dados sensíveis nem consentimentos, e para quando a página tem CAPTCHA.",
+      aviso: "A extensão nunca preenche senha, CAPTCHA, consentimentos, cartão nem dados bancários. Ela preenche o resto e para quando a página tem CAPTCHA.",
     },
     {
       id: "vigiar",
@@ -180,7 +180,7 @@ const en: Tutorial = {
           texto: "Check the answers and press send on the site itself. Automatic sending can only be turned on after some one-click confirmations, and you choose to turn it on with a warning.",
         },
       ],
-      aviso: "The extension never fills in passwords, documents, sensitive data or consents, and it stops when the page has a CAPTCHA.",
+      aviso: "The extension never fills in passwords, CAPTCHA, consents, card or bank details. It fills in the rest and stops when the page has a CAPTCHA.",
     },
     {
       id: "vigiar",
