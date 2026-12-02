@@ -179,8 +179,8 @@ function GuiaOverlay({ passo, total, passoAtual, rotulos, onAnterior, onProximo,
           }}
         />
       )}
-      <div className={destacado ? "guia-camada guia-camada-vazada" : "guia-camada"}>
-        <div className="guia-caixa" role="dialog" aria-modal={destacado ? "false" : "true"} aria-label={rotulos.dialogo} aria-describedby="guia-texto">
+      <div className="guia-camada">
+        <div className="guia-caixa" role="dialog" aria-modal="false" aria-label={rotulos.dialogo} aria-describedby="guia-texto">
           <p className="guia-progresso">{rotulos.passo} {passo + 1} {rotulos.de} {total}</p>
           <h2 className="guia-titulo">{passoAtual.titulo}</h2>
           <p id="guia-texto">{passoAtual.texto}</p>

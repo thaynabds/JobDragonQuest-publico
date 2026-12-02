@@ -1432,14 +1432,14 @@ body.aw-themed .bell-panel {
 .codigo { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.5rem 0.75rem; overflow-x: auto; }
 
 /* Tutorial guiado: caixa centralizada sobre a tela; "Pular" e Esc sempre disponíveis. */
-.guia-camada { position: fixed; inset: 0; z-index: 9500; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgb(0 0 0 / 55%); pointer-events: none; }
-/* Com um elemento destacado, a tela fica visível e usável; a instrução vai para o canto (no celular, para a parte de baixo). */
-.guia-camada-vazada { background: none; align-items: flex-end; justify-content: flex-end; }
+/* Sem escurecer a tela: a pessoa precisa enxergar e usar o que está destacado. A camada não recebe cliques. */
+.guia-camada { position: fixed; inset: 0; z-index: 9500; display: flex; align-items: flex-end; justify-content: flex-end; padding: 16px; background: none; pointer-events: none; }
 .guia-camada .guia-caixa { pointer-events: auto; }
-.guia-destaque { position: fixed; z-index: 9500; border-radius: 10px; outline: 3px solid var(--primary, #6d28d9); box-shadow: 0 0 0 9999px rgb(0 0 0 / 55%); pointer-events: none; transition: top 0.15s, left 0.15s, width 0.15s, height 0.15s; }
+/* Só um contorno em volta do elemento: o resto da tela continua clara e clicável. */
+.guia-destaque { position: fixed; z-index: 9500; border-radius: 10px; outline: 3px solid var(--primary, #6d28d9); outline-offset: 2px; box-shadow: 0 0 0 6px rgb(109 40 217 / 25%); pointer-events: none; transition: top 0.15s, left 0.15s, width 0.15s, height 0.15s; }
 @media (max-width: 640px) {
-  .guia-camada-vazada { padding: 12px; }
-  .guia-camada-vazada .guia-caixa { width: 100%; max-height: 55vh; }
+  .guia-camada { padding: 12px; }
+  .guia-camada .guia-caixa { width: 100%; max-height: 50vh; }
 }
 .guia-caixa { width: min(380px, 100%); max-height: calc(100vh - 32px); overflow-y: auto; display: flex; flex-direction: column; gap: 0.75rem; padding: 1.1rem 1.2rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); box-shadow: 0 12px 32px rgb(0 0 0 / 35%); }
 .guia-progresso { margin: 0; font-size: 0.85rem; color: var(--muted); }
