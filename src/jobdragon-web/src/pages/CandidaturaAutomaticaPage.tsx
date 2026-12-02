@@ -9,6 +9,7 @@ import { useI18n } from "../i18n/I18nContext";
 import { useAsync } from "../utils/useAsync";
 import { candidatarAVaga, enderecoDeCandidatura } from "./candidatar";
 import { EnvioAutomaticoSection } from "./EnvioAutomaticoSection";
+import { InstalarExtensao } from "./InstalarExtensao";
 
 export function CandidaturaAutomaticaPage() {
   const { t, errorMessage } = useI18n();
@@ -85,6 +86,8 @@ export function CandidaturaAutomaticaPage() {
       </Card>
 
       <EnvioAutomaticoSection />
+
+      <InstalarExtensao />
 
       <Card title={t("autoApply.howTitle")}>
         <ol>

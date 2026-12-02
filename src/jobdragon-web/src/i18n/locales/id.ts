@@ -1202,7 +1202,7 @@ export const id: Partial<Record<MessageKey, string>> = {
   "autoApply.step2": "Masih di opsi ekstensi, klik \"Izinkan lamaran satu klik\".",
   "autoApply.step3": "Aktifkan pengiriman otomatis di bawah. Sebelum diaktifkan, ekstensi hanya mengisi; Anda memeriksa lalu mengklik kirim.",
   "autoApply.step4": "Kolom yang tidak diketahui AI cukup Anda isi sekali: ekstensi menyimpannya sebagai jawaban siap di profil dan mengisinya otomatis di lowongan berikutnya.",
-  "autoApply.limits": "Demi keamanan, ekstensi tidak pernah mengisi kata sandi, dokumen, disabilitas, ras, jenis kelamin, atau persetujuan, dan berhenti jika ada CAPTCHA. Dalam kasus itu, ia mengisi sisanya dan memberi tahu Anda di halaman tersebut.",
+  "autoApply.limits": "For safety, the extension never fills in passwords, CAPTCHA, consents, card or bank details. It fills in everything else, and when the page has a CAPTCHA it stops and tells you on the page itself.",
   "help.jobs.description": "Deskripsi pengalaman: apa yang Anda lakukan, hasil, dan angka. Masuk ke CV dan membantu menghitung kecocokan.",
   "help.profiles.answer": "Jawaban yang dipakai Job Dragon saat formulir menanyakan pertanyaan ini.",
   "help.profiles.question": "Pertanyaannya seperti biasanya muncul di formulir lamaran (mis.: Apakah Anda bersedia bepergian?).",

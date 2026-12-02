@@ -34,7 +34,7 @@ export async function lerConfig(armazenamento) {
   return { api: apiValida(dados.api ?? "http://127.0.0.1:8080"), token: tokenValido(dados.token) };
 }
 
-/** Dado do perfil que corresponde ao rótulo de um campo. Senha, documento e pagamento nunca são preenchidos. */
+/** Dado do perfil que corresponde ao rótulo de um campo. Senha e dados de cartão ou banco nunca são preenchidos. */
 export function campoDoPerfil(rotulo) {
   const texto = String(rotulo ?? "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
   if (/senha|password|cpf|ssn|cartao|card|cvv|banc|bank/.test(texto)) return null;
@@ -43,14 +43,13 @@ export function campoDoPerfil(rotulo) {
   return achado ? achado[0] : null;
 }
 
-/** Documento, deficiência, raça, gênero, orientação e consentimentos: a extensão nunca preenche, mesmo com resposta no perfil. */
+/**
+ * Campos que a pessoa preenche sozinha: consentimentos e declarações de privacidade (LGPD). A extensão marca a
+ * vaga como pendente quando um deles está vazio; tudo o mais do perfil ela preenche, inclusive documento,
+ * deficiência, raça e gênero, quando há resposta salva no perfil.
+ */
 export const PADROES_SENSIVEIS = [
-  /cpf|cnpj|\brg\b|documento|identidade|passport|\bssn\b|tax id|national id/,
-  /defici|pcd|disabilit|handicap/,
-  /raca|etnia|racial|ethnic|\brace\b/,
-  /orientacao sexual|sexual orientation|sexuality/,
-  /genero|gender|pronome|pronoun/,
-  /consentimento|consent|demograph|demografic|diversidade|diversity|lgpd|privacidade|privacy/,
+  /consentimento|consent|lgpd|privacidade|privacy|termos|terms of use/,
 ];
 
 const normalizarRotulo = (texto) =>
@@ -62,6 +61,7 @@ export function ehSensivel(texto) {
   return PADROES_SENSIVEIS.some((padrao) => padrao.test(normal));
 }
 
+const SEGREDOS = /senha|password|cartao|card|cvv|banc|bank|\bpix\b/;
 const TIPOS_DE_TEXTO = new Set(["text", "email", "tel", "url", "textarea"]);
 const NOME = ["nome", "first name", "given name", "primeiro nome"];
 const SOBRENOME = ["sobrenome", "last name", "family name", "surname"];
@@ -81,6 +81,8 @@ export function decidirPreenchimento(campos, previa) {
   const valores = [];
   for (const campo of campos ?? []) {
     if (campo.vazio !== true || !TIPOS_DE_TEXTO.has(campo.tipo) || campo.sensivel || ehSensivel(campo.contexto ?? campo.rotulo)) continue;
+    // Senha e dados de cartão ou banco nunca saem do perfil para a página, mesmo com resposta salva.
+    if (SEGREDOS.test(normalizarRotulo(`${campo.rotulo ?? ""} ${campo.contexto ?? ""}`))) continue;
     const valor = valorParaRotulo(normalizarRotulo(campo.rotulo), contato, respostas);
     if (valor) valores.push({ indice: campo.indice, valor: String(valor) });
   }
@@ -127,16 +129,16 @@ export async function chamar(config, caminho, corpo) {
 }
 
 /**
- * Pode enviar? Só com a confirmação marcada, sem CAPTCHA na página e com todo campo sensível preenchido pela pessoa
- * (a extensão nunca preenche esses campos, então se algum estiver vazio o envio para aqui).
+ * Pode enviar? Só com a confirmação marcada, sem CAPTCHA na página e com os consentimentos preenchidos pela pessoa
+ * (a extensão nunca preenche consentimentos, então se algum estiver vazio o envio para aqui).
  */
 export function podeEnviar({ campos, captcha, confirmado, automatico = false }) {
-  // Automático dispensa a confirmação de cada vaga, mas CAPTCHA e campo sensível vazio continuam bloqueando.
+  // Automático dispensa a confirmação de cada vaga, mas CAPTCHA e consentimento vazio continuam bloqueando.
   if (automatico !== true && confirmado !== true) return { ok: false, motivo: "Marque a confirmação antes de enviar." };
   if (captcha === true) return { ok: false, motivo: "Esta página tem CAPTCHA: envie você mesmo." };
   const sensiveisVazios = (campos ?? []).filter((campo) => campo.sensivel === true && campo.vazio === true);
   if (sensiveisVazios.length > 0) {
-    return { ok: false, motivo: "Há campos sensíveis vazios (documento, deficiência, raça, gênero ou consentimentos). Complete você mesmo." };
+    return { ok: false, motivo: "Há consentimentos vazios. Marque você mesmo antes de enviar." };
   }
   return { ok: true, motivo: null };
 }

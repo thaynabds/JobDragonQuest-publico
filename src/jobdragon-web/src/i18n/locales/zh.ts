@@ -1202,7 +1202,7 @@ export const zh: Partial<Record<MessageKey, string>> = {
   "autoApply.step2": "仍在扩展选项中，点击“允许一键投递”。",
   "autoApply.step3": "开启下方的自动投递。在开启之前，扩展只负责填写，您核对后再点击提交。",
   "autoApply.step4": "AI 无法填写的字段，您只需填写一次：扩展会把它们保存为资料的现成回答，并在之后的职位中自动填写。",
-  "autoApply.limits": "出于安全考虑，扩展绝不会填写密码、证件、残障、种族、性别或同意类内容，并且遇到验证码（CAPTCHA）时会停止。这种情况下，它会填写其余部分并在页面上提醒您。",
+  "autoApply.limits": "For safety, the extension never fills in passwords, CAPTCHA, consents, card or bank details. It fills in everything else, and when the page has a CAPTCHA it stops and tells you on the page itself.",
   "help.jobs.description": "工作经历描述：您做了什么、取得的成果和数字。会出现在简历中，并有助于计算匹配度。",
   "help.profiles.answer": "当表单提出此问题时，Job Dragon 使用的回答。",
   "help.profiles.question": "问题通常在投递表单中出现的样子（例如：您是否可以出差？）。",

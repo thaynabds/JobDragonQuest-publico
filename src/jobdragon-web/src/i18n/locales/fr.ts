@@ -211,7 +211,7 @@ export const fr: Partial<Record<MessageKey, string>> = {
   "autoApply.empty": "Aucune candidature prête pour le moment. Choisissez des offres dans",
   "autoApply.howTitle": "Comment ça marche (une seule fois)",
   "autoApply.intro": "Ces candidatures sont déjà prêtes (vous les avez approuvées ou cliqué sur Postuler). Cliquez sur Postuler ou sur Suivante : l'offre s'ouvre dans un nouvel onglet et l'extension de Job Dragon remplit le formulaire avec votre profil et, avec l'envoi automatique activé, envoie et enregistre toute seule.",
-  "autoApply.limits": "Par sécurité, l'extension ne remplit jamais mot de passe, document, handicap, origine, genre ni consentements, et s'arrête quand la page a un CAPTCHA. Dans ces cas, elle remplit le reste et vous prévient sur la page.",
+  "autoApply.limits": "Par sécurité, l'extension ne remplit jamais les mots de passe, le CAPTCHA, les consentements, les cartes ni les données bancaires. Elle remplit le reste et, si la page a un CAPTCHA, elle s'arrête et vous prévient sur la page.",
   "autoApply.next": "Offre suivante ({count})",
   "autoApply.noUrl": "Cette offre n'a pas d'adresse pour postuler. Ouvrez l'offre et postulez sur le site.",
   "autoApply.opened": "Nous avons ouvert « {title} » dans un nouvel onglet. L'extension est en train de remplir ; vérifiez l'onglet.",

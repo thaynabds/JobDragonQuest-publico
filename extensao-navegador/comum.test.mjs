@@ -64,14 +64,22 @@ test("preenchimento nunca usa senha, CPF ou cartão e reconhece os campos comuns
   assert.equal(campoDoPerfil("Celular"), "telefone");
 });
 
-test("sensíveis nunca são preenchidos: documento, deficiência, raça, gênero, orientação e consentimento", () => {
-  for (const rotulo of ["CPF", "Qual é o seu CPF?", "Você é uma pessoa com deficiência?", "Raça ou etnia", "Gênero", "Orientação sexual", "Consentimento - Diversidade e Inclusão (D&I)", "Do you live with any disabilities?", "Which racial/ethnic group best represents you?"]) {
+test("consentimentos nunca são preenchidos pela extensão; documento, deficiência, raça e gênero são preenchidos quando há resposta no perfil", () => {
+  for (const rotulo of ["Consentimento - Tratamento de dados (LGPD)", "Li e concordo com a Política de Privacidade", "Aceito os termos de uso"]) {
     assert.equal(ehSensivel(rotulo), true, rotulo);
   }
   assert.equal(ehSensivel("Nome"), false);
   assert.equal(ehSensivel("Link do seu LinkedIn"), false);
-  const campos = [campo(0, "CPF"), campo(1, "Você é uma pessoa com deficiência?"), campo(2, "Gênero"), campo(3, "Nome")];
-  assert.deepEqual(decidirPreenchimento(campos, previaDeExemplo), [{ indice: 3, valor: "Ana" }]);
+  assert.equal(ehSensivel("CPF"), false);
+  assert.equal(ehSensivel("Você é uma pessoa com deficiência?"), false);
+  assert.equal(ehSensivel("Gênero"), false);
+  const campos = [campo(0, "CPF"), campo(1, "Gênero"), campo(2, "Nome"), campo(3, "Consentimento de dados")];
+  assert.deepEqual(decidirPreenchimento(campos, previaDeExemplo), [{ indice: 2, valor: "Ana" }]);
+});
+
+test("senha, cartão e banco nunca são preenchidos, mesmo com resposta salva no perfil", () => {
+  const previa = { name: "Ana Souza", answers: [{ question: "Senha", answer: "x123", category: null }, { question: "Número do cartão", answer: "4111", category: null }] };
+  assert.deepEqual(decidirPreenchimento([campo(0, "Senha"), campo(1, "Número do cartão"), campo(2, "Nome")], previa), [{ indice: 2, valor: "Ana" }]);
 });
 
 test("preenche nome, sobrenome, e-mail, telefone, links e respostas do perfil, só em campo vazio", () => {

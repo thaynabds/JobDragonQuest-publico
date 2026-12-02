@@ -1202,7 +1202,7 @@ export const ar: Partial<Record<MessageKey, string>> = {
   "autoApply.step2": "في خيارات الملحق نفسها، انقر \"السماح بالتقديم بنقرة واحدة\".",
   "autoApply.step3": "فعّل الإرسال التلقائي أدناه. قبل ذلك يكتفي الملحق بالملء، فتراجع وتضغط أنت إرسال.",
   "autoApply.step4": "الحقول التي لا يعرف الذكاء الاصطناعي إجابتها تملؤها مرة واحدة: يحفظها الملحق كإجابات جاهزة في الملف ويملؤها تلقائياً في الوظائف التالية.",
-  "autoApply.limits": "لأسباب أمنية، لا يملأ الملحق أبداً كلمات المرور والمستندات والإعاقة والعرق والنوع الاجتماعي والموافقات، ويتوقف عند وجود CAPTCHA. وفي هذه الحالات يملأ الباقي وينبّهك في الصفحة نفسها.",
+  "autoApply.limits": "For safety, the extension never fills in passwords, CAPTCHA, consents, card or bank details. It fills in everything else, and when the page has a CAPTCHA it stops and tells you on the page itself.",
   "help.jobs.description": "وصف الخبرة: ماذا فعلت، والنتائج والأرقام. يدخل في السيرة الذاتية ويساعد في حساب التطابق.",
   "help.profiles.answer": "الإجابة التي يستخدمها Job Dragon عندما يطرح النموذج هذا السؤال.",
   "help.profiles.question": "السؤال كما يظهر عادةً في نماذج التقديم (مثال: هل أنت مستعد للسفر؟).",
