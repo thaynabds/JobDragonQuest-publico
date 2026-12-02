@@ -38,7 +38,7 @@ export function InstalarExtensao() {
   return (
     <Card title={texto.titulo}>
       <p>{texto.intro}</p>
-      <p><a className="btn btn-primary" href={ARQUIVO_EXTENSAO} download>{texto.baixar}</a></p>
+      <p><a className="btn btn-primary" href={ARQUIVO_EXTENSAO} download data-tour="baixar-extensao">{texto.baixar}</a></p>
       <ol>
         {texto.passos.map((passo) => (
           <li key={passo}>{passo}</li>

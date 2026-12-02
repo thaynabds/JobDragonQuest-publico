@@ -25,7 +25,7 @@ export function HelpPage() {
         <p><Link to="/tutorial">{tutorialDo(locale).ligacao}</Link></p>
       </Card>
       <Card title={rotulosDo(locale).menu}>
-        <p><button type="button" className="btn btn-primary" onClick={iniciar}>{rotulosDo(locale).menu}</button></p>
+        <p><button type="button" className="btn btn-primary" onClick={iniciar} data-tour="refazer-guia">{rotulosDo(locale).menu}</button></p>
       </Card>
       <Card title={t("help.more")}>
         <p><a href="https://github.com/thaynabds/JobDragonQuest-publico/issues" target="_blank" rel="noopener noreferrer">{t("help.issues")}</a></p>

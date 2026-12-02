@@ -13,7 +13,7 @@ export function ProfilesPage() {
     <div className="page">
       <div className="page-header">
         <h1>{t("profiles.title")}</h1>
-        <Link className="btn btn-primary" to="/perfis/novo">
+        <Link className="btn btn-primary" to="/perfis/novo" data-tour="perfil-novo">
           {t("profiles.new")}
         </Link>
       </div>
