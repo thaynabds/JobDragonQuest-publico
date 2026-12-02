@@ -167,3 +167,54 @@ describe("perfil completo", () => {
     expect(api.updateProfile).not.toHaveBeenCalled();
   });
 });
+
+describe("itens menos importantes", () => {
+  const entry = (title: string, showInResume: boolean) => ({
+    kind: "COURSE" as const,
+    title,
+    organization: "DIO",
+    startDate: null,
+    endDate: null,
+    description: null,
+    url: null,
+    location: null,
+    employmentType: null,
+    current: null,
+    degree: null,
+    fieldOfStudy: null,
+    status: null,
+    credentialId: null,
+    expirationDate: null,
+    hours: null,
+    skills: null,
+    showInResume,
+  });
+
+  it("guarda os itens fora do currículo numa parte recolhida e permite mandar mais um para lá", async () => {
+    api.profile.mockResolvedValue({ data: { ...saved, entries: [entry("Bootcamp principal", true), entry("Curso antigo", false)] } });
+    api.updateProfile.mockResolvedValue({ data: saved });
+    const user = userEvent.setup({ delay: null });
+    const { container } = renderAt("/perfis/p1");
+
+    expect(await screen.findByDisplayValue("Curso antigo", {}, { timeout: 15_000 })).toBeTruthy();
+    const details = container.querySelector("details.secondary-entries") as HTMLDetailsElement;
+    expect(details).toBeTruthy();
+    expect(details.open).toBe(false);
+    expect(details.querySelector("summary")?.textContent).toBe("Itens menos importantes (1)");
+    expect(details.contains(screen.getByDisplayValue("Curso antigo"))).toBe(true);
+    expect(details.contains(screen.getByDisplayValue("Bootcamp principal"))).toBe(false);
+
+    const principal = screen.getAllByRole("checkbox", { name: "Mostrar no currículo" }).find((box) => !details.contains(box)) as HTMLInputElement;
+    expect(principal.checked).toBe(true);
+    await user.click(principal);
+    expect(details.querySelector("summary")?.textContent).toBe("Itens menos importantes (2)");
+
+    await user.click(screen.getByRole("button", { name: "Salvar" }));
+    await waitFor(() => expect(api.updateProfile).toHaveBeenCalled());
+    const body = api.updateProfile.mock.calls[0]?.[1];
+    expect(body.entries.map((e: { title: string; showInResume: boolean }) => [e.title, e.showInResume])).toEqual([
+      ["Bootcamp principal", false],
+      ["Curso antigo", false],
+    ]);
+  }, 60_000);
+});
