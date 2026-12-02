@@ -349,8 +349,8 @@ export function JobsPage() {
             <InfoTip text={t("help.jobs.applySelected")} />
           </div>
           <ul className="job-cards">
-            {jobs.data.content.map((job) => (
-              <li key={job.id} className="job-card">
+            {jobs.data.content.map((job, indice) => (
+              <li key={job.id} className="job-card" data-tour={indice === 0 ? "primeira-vaga" : undefined}>
                 <input
                   type="checkbox"
                   aria-label={t("board.selectCard", { title: job.title })}

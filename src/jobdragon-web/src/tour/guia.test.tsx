@@ -1,4 +1,4 @@
-import { act, render, screen } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { beforeEach, describe, expect, it } from "vitest";
@@ -108,5 +108,40 @@ describe("tutorial guiado na tela", () => {
     expect(screen.getByText("Passo 7 de 7")).toBeTruthy();
     await usuario.click(screen.getByRole("button", { name: "Concluir" }));
     expect(screen.queryByRole("dialog")).toBeNull();
+  });
+});
+
+describe("destaque sobre a tela real", () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+  });
+
+  it("destaca o elemento marcado com data-tour e deixa a instrução ao lado", async () => {
+    render(
+      <I18nProvider initial="pt-BR">
+        <MemoryRouter>
+          <GuiaProvider>
+            <button type="button" data-tour="menu-botao">Menu</button>
+          </GuiaProvider>
+        </MemoryRouter>
+      </I18nProvider>,
+    );
+    await screen.findByRole("dialog");
+    await waitFor(() => expect(document.querySelector(".guia-destaque")).not.toBeNull());
+    expect(screen.getByRole("dialog").getAttribute("aria-modal")).toBe("false");
+  });
+
+  it("sem o elemento na tela, mostra só a instrução centralizada", async () => {
+    render(
+      <I18nProvider initial="pt-BR">
+        <MemoryRouter>
+          <GuiaProvider>
+            <span>sem alvo</span>
+          </GuiaProvider>
+        </MemoryRouter>
+      </I18nProvider>,
+    );
+    await screen.findByRole("dialog");
+    await waitFor(() => expect(document.querySelector(".guia-destaque")).toBeNull());
   });
 });

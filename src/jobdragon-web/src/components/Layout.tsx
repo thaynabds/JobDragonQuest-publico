@@ -65,7 +65,7 @@ function LayoutInterno() {
       </a>
       <div className="shell">
         <header className="topbar">
-          <button type="button" className="btn btn-ghost" aria-expanded={menuOpen} aria-controls="menu-principal" onClick={() => setMenuOpen(!menuOpen)}>
+          <button type="button" className="btn btn-ghost" data-tour="menu-botao" aria-expanded={menuOpen} aria-controls="menu-principal" onClick={() => setMenuOpen(!menuOpen)}>
             ☰ {t("nav.menu")}
           </button>
           <strong className="topbar-name">{t("app.name")}</strong>

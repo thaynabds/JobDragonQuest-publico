@@ -336,8 +336,8 @@ export function BoardPage() {
       {board.error ? <Notice tone="error">{errorMessage(board.error)}</Notice> : null}
       {board.loading && !board.data ? <Loading /> : null}
       <div className="board">
-        {columns.map((column) => (
-          <section key={column.state} className="column" aria-label={label("state", column.state)}>
+        {columns.map((column, indice) => (
+          <section key={column.state} className="column" data-tour={indice === 0 ? "quadro-candidaturas" : undefined} aria-label={label("state", column.state)}>
             <header className="column-header">
               <span>{label("state", column.state)}</span>
               <Badge>{column.count}</Badge>

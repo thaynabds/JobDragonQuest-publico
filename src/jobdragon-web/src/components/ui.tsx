@@ -104,12 +104,15 @@ export function Stat({
   tone,
   to,
   info,
+  tour,
 }: {
   label: string;
   value: number | string;
   tone?: "warn" | "good" | "bad";
   to?: string;
   info?: string;
+  /** Marca do guia de primeiros passos (data-tour), para destacar este cartão na tela. */
+  tour?: string;
 }) {
   const className = `stat${tone ? ` stat-${tone}` : ""}`;
   const content = (
@@ -119,7 +122,7 @@ export function Stat({
     </>
   );
   return (
-    <div className="stat-wrap">
+    <div className="stat-wrap" data-tour={tour}>
       {to ? (
         <Link className={`${className} stat-link`} to={to}>
           {content}

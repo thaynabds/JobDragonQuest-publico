@@ -1,5 +1,5 @@
-// Tutorial guiado do Job Dragon: passos curtos sobre as telas principais, com opção de pular.
-// Aparece no primeiro acesso e de novo depois de um tempo sem entrar no site neste navegador.
+// Tutorial guiado do Job Dragon: leva a pessoa pelas telas reais, destaca o botão ou o campo de cada passo e
+// explica o que fazer ali. Aparece no primeiro acesso e de novo depois de um tempo sem entrar neste navegador.
 // Fica no localStorage: nenhum dado pessoal sai do aparelho.
 
 export const CHAVE_REGISTRO = "jobdragon.guia";
@@ -13,7 +13,10 @@ export interface RegistroGuia {
 }
 
 export interface PassoGuia {
+  /** Tela onde o passo acontece: o guia leva a pessoa até lá. */
   rota: string;
+  /** Marca (data-tour) do elemento a destacar na tela. Sem marca, o passo só explica. */
+  alvo?: string;
   titulo: string;
   texto: string;
 }
@@ -47,34 +50,34 @@ export function gravarRegistro(agora: number): void {
   }
 }
 
-/** Textos do tutorial. Português e inglês; os demais idiomas usam o inglês, como no tutorial completo. */
+/** Passos do tutorial. Português e inglês; os demais idiomas usam o inglês, como no tutorial completo. */
 export function passosDo(locale: string): PassoGuia[] {
   if (locale.toLowerCase().startsWith("pt")) {
     return [
-      { rota: "/", titulo: "Bem-vinda ao Job Dragon", texto: "Este guia mostra as telas principais em poucos passos. Você pode pular a qualquer momento e refazê-lo pelo menu." },
-      { rota: "/", titulo: "Visão geral", texto: "Aqui estão o resumo das vagas, das candidaturas e as pendências. Toque no “i” de um cartão para entender o número." },
-      { rota: "/perfis", titulo: "Perfis", texto: "Cadastre seus dados e seu currículo. Cada vaga é comparada com o perfil, por isso vale preencher com cuidado." },
-      { rota: "/vagas", titulo: "Vagas", texto: "Veja as vagas encontradas, filtre e favorite as que mais interessam." },
-      { rota: "/candidaturas", titulo: "Candidaturas", texto: "Acompanhe cada candidatura em etapas, do envio até a resposta." },
-      { rota: "/candidatura-automatica", titulo: "Candidatura automática", texto: "A extensão do navegador preenche os formulários por você. Senha, CAPTCHA e consentimentos ficam sempre com você." },
-      { rota: "/ajuda", titulo: "Ajuda", texto: "Na Ajuda estão as respostas rápidas, o tutorial completo e a opção de refazer este guia." },
+      { rota: "/", alvo: "menu-botao", titulo: "Bem-vinda ao Job Dragon", texto: "Vou levar você pelas telas. Pelo botão ☰ Menu você troca de tela a qualquer momento. Toque em Próximo para seguir." },
+      { rota: "/", alvo: "cartao-vagas", titulo: "Visão geral", texto: "Estes números mostram o que o Job Dragon já achou para você. Toque em um cartão para abrir a lista certa." },
+      { rota: "/perfis", alvo: "perfil-novo", titulo: "Crie o seu perfil", texto: "Toque em Novo perfil e preencha nome, e-mail, telefone e, se tiver, o link do LinkedIn. Cada vaga é comparada com este perfil." },
+      { rota: "/vagas", alvo: "primeira-vaga", titulo: "Vagas", texto: "Aqui aparecem as vagas encontradas. Toque numa vaga para ver a descrição e a nota de compatibilidade com o seu perfil." },
+      { rota: "/candidaturas", alvo: "quadro-candidaturas", titulo: "Candidaturas", texto: "Cada candidatura anda pelas colunas conforme o andamento. Toque numa candidatura para mudar a etapa dela." },
+      { rota: "/candidatura-automatica", alvo: "baixar-extensao", titulo: "Candidatura automática", texto: "Baixe a extensão aqui e siga os passos da página para instalar. Ela preenche os formulários. Senha, CAPTCHA e consentimentos ficam com você." },
+      { rota: "/ajuda", alvo: "refazer-guia", titulo: "Ajuda", texto: "Quando quiser, refaça este tutorial por este botão ou pelo menu 🎓 Tutorial guiado." },
     ];
   }
   return [
-    { rota: "/", titulo: "Welcome to Job Dragon", texto: "This guide shows the main screens in a few steps. You can skip it at any time and start it again from the menu." },
-    { rota: "/", titulo: "Overview", texto: "Here are the summary of jobs, applications and pending items. Tap the “i” on a card to understand the number." },
-    { rota: "/perfis", titulo: "Profiles", texto: "Fill in your details and résumé. Each job is compared with your profile, so it is worth filling it in carefully." },
-    { rota: "/vagas", titulo: "Jobs", texto: "See the jobs found, filter them and favorite the ones you like most." },
-    { rota: "/candidaturas", titulo: "Applications", texto: "Follow each application through its stages, from submission to the answer." },
-    { rota: "/candidatura-automatica", titulo: "Automatic application", texto: "The browser extension fills in forms for you. Passwords, CAPTCHA and consents always stay with you." },
-    { rota: "/ajuda", titulo: "Help", texto: "Help has quick answers, the full tutorial and the option to start this guide again." },
+    { rota: "/", alvo: "menu-botao", titulo: "Welcome to Job Dragon", texto: "I'll take you through the screens. The ☰ Menu button takes you to any screen at any time. Tap Next to continue." },
+    { rota: "/", alvo: "cartao-vagas", titulo: "Overview", texto: "These numbers show what Job Dragon has already found for you. Tap a card to open the right list." },
+    { rota: "/perfis", alvo: "perfil-novo", titulo: "Create your profile", texto: "Tap New profile and fill in your name, email, phone and, if you have one, your LinkedIn link. Each job is compared with this profile." },
+    { rota: "/vagas", alvo: "primeira-vaga", titulo: "Jobs", texto: "The jobs found appear here. Tap a job to see its description and the match score with your profile." },
+    { rota: "/candidaturas", alvo: "quadro-candidaturas", titulo: "Applications", texto: "Each application moves across the columns as it progresses. Tap an application to change its stage." },
+    { rota: "/candidatura-automatica", alvo: "baixar-extensao", titulo: "Automatic application", texto: "Download the extension here and follow the steps on the page to install it. It fills in forms. Passwords, CAPTCHA and consents stay with you." },
+    { rota: "/ajuda", alvo: "refazer-guia", titulo: "Help", texto: "Whenever you want, start this tour again with this button or with 🎓 Guided tour in the menu." },
   ];
 }
 
 /** Rótulos dos botões e do menu, no mesmo idioma dos passos. */
-export function rotulosDo(locale: string): Record<"pular" | "anterior" | "proximo" | "concluir" | "irParaTela" | "menu" | "passo" | "de" | "dialogo", string> {
+export function rotulosDo(locale: string): Record<"pular" | "anterior" | "proximo" | "concluir" | "menu" | "passo" | "de" | "dialogo", string> {
   if (locale.toLowerCase().startsWith("pt")) {
-    return { pular: "Pular tutorial", anterior: "Voltar", proximo: "Próximo", concluir: "Concluir", irParaTela: "Ir para esta tela", menu: "Tutorial guiado", passo: "Passo", de: "de", dialogo: "Tutorial do Job Dragon" };
+    return { pular: "Pular tutorial", anterior: "Voltar", proximo: "Próximo", concluir: "Concluir", menu: "Tutorial guiado", passo: "Passo", de: "de", dialogo: "Tutorial do Job Dragon" };
   }
-  return { pular: "Skip tutorial", anterior: "Back", proximo: "Next", concluir: "Finish", irParaTela: "Go to this screen", menu: "Guided tour", passo: "Step", de: "of", dialogo: "Job Dragon tour" };
+  return { pular: "Skip tutorial", anterior: "Back", proximo: "Next", concluir: "Finish", menu: "Guided tour", passo: "Step", de: "of", dialogo: "Job Dragon tour" };
 }

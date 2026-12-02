@@ -16,7 +16,7 @@ export function DashboardPage() {
       {summary.loading && !summary.data ? <Loading /> : null}
       {summary.data && (
         <div className="stats">
-          <Stat to="/vagas" info={t("dashboard.help.jobsFound")} label={t("dashboard.jobsFound")} value={summary.data.jobsFound} />
+          <Stat tour="cartao-vagas" to="/vagas" info={t("dashboard.help.jobsFound")} label={t("dashboard.jobsFound")} value={summary.data.jobsFound} />
           <Stat to="/candidaturas" info={t("dashboard.help.applications")} label={t("dashboard.applications")} value={summary.data.applicationsTotal} />
           <Stat to="/candidaturas" info={t("dashboard.help.submitted")} label={t("dashboard.submitted")} value={summary.data.submitted} />
           <Stat to="/candidaturas" info={t("dashboard.help.inProgress")} label={t("dashboard.inProgress")} value={summary.data.inProgress} />
