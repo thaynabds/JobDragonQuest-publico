@@ -16,6 +16,7 @@
   --warn-soft: #fff3d6;
   --bad: #b42318;
   --bad-soft: #fde8e6;
+  --on-bad: #ffffff;
   --info: #6d28d9;
   --info-soft: #f1e9fe;
   --radius: 10px;
@@ -45,10 +46,50 @@
     --warn-soft: #33290f;
     --bad: #ff8a80;
     --bad-soft: #3a1b19;
+    --on-bad: #2a0a08;
     --info: #c4b5fd;
     --info-soft: #2a1d47;
     color-scheme: dark;
   }
+}
+
+/* Tema do widget de acessibilidade: o app segue o tema escolhido pela pessoa, e não o modo do sistema.
+   O widget põe as cores do tema em --aw-* no <html>; temaWidget.ts marca se o tema é claro ou escuro. */
+html.aw-themed {
+  --bg: var(--aw-page-bg);
+  --surface: var(--aw-surface);
+  --surface-2: var(--aw-hover);
+  --text: var(--aw-text);
+  --muted: var(--aw-text);
+  --border: var(--aw-border);
+  --primary: var(--aw-accent);
+  --primary-text: var(--aw-active-text);
+  --primary-soft: var(--aw-hover);
+  --info: var(--aw-accent);
+  --info-soft: var(--aw-hover);
+  --link: var(--aw-accent);
+}
+
+html.aw-modo-claro {
+  color-scheme: light;
+  --good: #137a3d;
+  --good-soft: #e3f5ea;
+  --warn: #8a5a00;
+  --warn-soft: #fff3d6;
+  --bad: #b42318;
+  --bad-soft: #fde8e6;
+  --on-bad: #ffffff;
+}
+
+html.aw-modo-escuro {
+  color-scheme: dark;
+  --good: #5cd18f;
+  --good-soft: #15301f;
+  --warn: #f2c35b;
+  --warn-soft: #33290f;
+  --bad: #ff8a80;
+  --bad-soft: #3a1b19;
+  --on-bad: #2a0a08;
 }
 
 * {
@@ -853,9 +894,9 @@ body.aw-themed .link-button {
 
 @media (max-width: 860px) {
 
+  /* O menu é uma gaveta lateral também no celular: os itens ficam um embaixo do outro. */
   .sidebar nav {
-    flex-direction: row;
-    flex-wrap: wrap;
+    flex-direction: column;
   }
 
   .content {
@@ -910,7 +951,7 @@ body.aw-themed .link-button {
   padding: 0 0.3rem;
   border-radius: 999px;
   background: var(--bad);
-  color: #ffffff;
+  color: var(--on-bad);
   font-size: 0.72rem;
   font-weight: 700;
   line-height: 1.3rem;
