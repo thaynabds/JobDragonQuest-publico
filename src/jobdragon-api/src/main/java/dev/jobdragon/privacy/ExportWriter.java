@@ -42,6 +42,11 @@ public final class ExportWriter {
         sections.computeIfAbsent(section, k -> new java.util.ArrayList<>()).addAll(rows);
     }
 
+    /** Linhas já prontas (por exemplo, dados que ficam cifrados no banco e o módulo decifra para a própria pessoa). */
+    public void rows(String section, List<Map<String, Object>> rows) {
+        sections.computeIfAbsent(section, k -> new java.util.ArrayList<>()).addAll(rows);
+    }
+
     /** Arquivo original, num nome sem pasta e sem caractere estranho (o ZIP nunca escreve fora da pasta de quem abre). */
     public void file(String name, byte[] data) {
         file(name, new java.io.ByteArrayInputStream(data));
@@ -80,7 +85,7 @@ public final class ExportWriter {
     private static Map<String, Object> clean(Map<String, Object> row) {
         Map<String, Object> out = new LinkedHashMap<>();
         boolean secretSetting = row.containsKey("setting_key")
-                && String.valueOf(row.get("setting_key")).toLowerCase(Locale.ROOT).matches(".*(key|token|secret|senha|password).*");
+                && String.valueOf(row.get("setting_key")).toLowerCase(Locale.ROOT).matches(".*(key|token|secret|senha|password|documentos).*");
         row.forEach((column, value) -> {
             String name = column.toLowerCase(Locale.ROOT);
             if (NUNCA.contains(name) || value instanceof byte[]) {

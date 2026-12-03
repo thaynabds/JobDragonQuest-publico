@@ -55,7 +55,7 @@ import type {
   TransitionResult,
   SystemVersion,
 } from "./types";
-import type { Contest, ContestInput, TwoFactorChallenge, TwoFactorSetup, TwoFactorStatus } from "./types";
+import type { Contest, ContestInput, DocumentosPessoais, TwoFactorChallenge, TwoFactorSetup, TwoFactorStatus } from "./types";
 
 const id = (value: string) => encodeURIComponent(value);
 
@@ -178,6 +178,10 @@ export const api = {
   appendEntry: (profileId: string, entry: Partial<Entry> & { kind: string; title: string }) =>
     request<Profile>(`/api/v1/profiles/${id(profileId)}/entries`, { method: "POST", body: entry }),
   accessibility: () => request<A11yPrefs | null>("/api/v1/me/accessibility"),
+  documentos: () => request<DocumentosPessoais | null>("/api/v1/me/documentos"),
+  documentosCompletos: () => request<DocumentosPessoais | null>("/api/v1/me/documentos/completo"),
+  salvarDocumentos: (docs: DocumentosPessoais) => request<DocumentosPessoais | null>("/api/v1/me/documentos", { method: "PUT", body: docs }),
+  apagarDocumentos: () => request<void>("/api/v1/me/documentos", { method: "DELETE" }),
   saveAccessibility: (prefs: A11yPrefs) => request<A11yPrefs>("/api/v1/me/accessibility", { method: "PUT", body: prefs }),
   jobFromLink: (url: string) => request<LinkDraft>("/api/v1/jobs/from-link", { method: "POST", body: { url } }),
   importApplications: (csv: string) => request<ImportResult>("/api/v1/applications/import", { method: "POST", body: { csv } }),

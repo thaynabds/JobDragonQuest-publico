@@ -32,6 +32,7 @@ import { countryCode, countryName, countryOptions, languageName, languageOptions
 import { splitList } from "../utils/safe";
 import { ComprovanteDeficiencia } from "./ComprovanteDeficiencia";
 import { DocumentsSection } from "./DocumentsSection";
+import { DocumentosPessoaisSection } from "./DocumentosPessoaisSection";
 import { ResumeBuilder } from "../components/ResumeBuilder";
 import { ExtraLinksEditor, ProfileOptionsSection } from "./ProfileOptionsSection";
 
@@ -842,6 +843,9 @@ export function ProfileEditorPage() {
           )}
         </Section>
       </form>
+      <div className="page">
+        <DocumentosPessoaisSection />
+      </div>
       {!isNew && id && (
         <div className="page">
           <DocumentsSection
