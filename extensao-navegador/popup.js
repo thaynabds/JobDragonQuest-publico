@@ -43,7 +43,7 @@ async function paginaAtual() {
 async function iniciar() {
   const config = await lerConfig(chrome.storage.local);
   if (!config.api || !config.token) {
-    mostrar("Configure a API local e o token pessoal (link abaixo).");
+    mostrar("Configure o seu token pessoal do Job Dragon (link abaixo).");
     return;
   }
   const { pagina } = await paginaAtual();

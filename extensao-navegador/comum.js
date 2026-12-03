@@ -29,9 +29,12 @@ export function paginaValida(texto) {
   }
 }
 
+/** Sem configuração, a extensão fala com o Job Dragon no ar. */
+export const API_PADRAO = "https://jobdragon.works";
+
 export async function lerConfig(armazenamento) {
   const dados = await armazenamento.get(["api", "token"]);
-  return { api: apiValida(dados.api ?? "http://127.0.0.1:8080"), token: tokenValido(dados.token) };
+  return { api: apiValida(dados.api ?? API_PADRAO), token: tokenValido(dados.token) };
 }
 
 /** Dado do perfil que corresponde ao rótulo de um campo. Senha e dados de cartão ou banco nunca são preenchidos. */
