@@ -6,7 +6,8 @@
 //   node scripts/conectar-mcp.mjs --cliente claude-code
 //   node scripts/conectar-mcp.mjs --cliente cursor
 //   node scripts/conectar-mcp.mjs --cliente json          (só mostra o bloco para colar em outro cliente)
-// Opções: --api http://127.0.0.1:8080  --nome jobdragon  --token-arquivo <caminho>  --config <arquivo do cliente>
+// Opções: --api https://jobdragon.works (versão no ar) ou http://127.0.0.1:8080 (local)  --nome jobdragon  --token-arquivo <caminho>  --config <arquivo do cliente>
+//         --servidor <caminho do dist/index.js> (uma cópia estável do MCP fora do repositório)
 //         --sem-testar-token   (não confere o token na API antes de salvar; usado nos testes automáticos)
 import { spawnSync } from "node:child_process";
 import { chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
@@ -25,7 +26,7 @@ function fail(message) {
 }
 
 export function parseArgs(argv) {
-  const options = { client: null, api: "http://127.0.0.1:8080", name: "jobdragon", tokenFile: join(homedir(), ".config", "jobdragon", "mcp-token"), config: null, checkToken: true };
+  const options = { client: null, api: "http://127.0.0.1:8080", name: "jobdragon", tokenFile: join(homedir(), ".config", "jobdragon", "mcp-token"), config: null, checkToken: true, server: SERVER };
   const rest = [...argv];
   while (rest.length > 0) {
     const arg = rest.shift();
@@ -35,6 +36,7 @@ export function parseArgs(argv) {
     else if (arg === "--nome") options.name = value();
     else if (arg === "--token-arquivo") options.tokenFile = resolve(value());
     else if (arg === "--config") options.config = resolve(value());
+    else if (arg === "--servidor") options.server = resolve(value());
     else if (arg === "--sem-testar-token") options.checkToken = false;
     else fail(`opção desconhecida: ${arg}`);
   }
@@ -164,10 +166,20 @@ async function askHidden(question) {
   });
 }
 
+/**
+ * Variáveis do servidor MCP. Endereço HTTPS escolhido pela própria pessoa no --api liga JOBDRAGON_ALLOW_REMOTE: sem ela o
+ * MCP recusa o endereço remoto (trava contra um prompt que tente mandar o token para outro lugar). Endereço local não liga.
+ */
+export function mcpEnv(options) {
+  const env = { JOBDRAGON_TOKEN_FILE: options.tokenFile, JOBDRAGON_API_URL: options.api };
+  if (new URL(options.api).protocol === "https:") env.JOBDRAGON_ALLOW_REMOTE = "1";
+  return env;
+}
+
 export async function main(argv) {
   const options = parseArgs(argv);
   if (!validApi(options.api)) fail("--api precisa ser http://127.0.0.1 (ou localhost) ou HTTPS");
-  if (!existsSync(SERVER)) fail("servidor MCP não compilado: rode scripts/instalar.sh (ou npm ci && npm run build em src/jobdragon-mcp)");
+  if (!existsSync(options.server) || !options.server.endsWith(".js")) fail("servidor MCP não compilado (ou --servidor não aponta para o index.js): rode scripts/instalar.sh (ou npm ci && npm run build em src/jobdragon-mcp)");
 
   const typed = process.env.JOBDRAGON_TOKEN || (await askHidden("Cole o token do Job Dragon (não aparece na tela) e aperte Enter: "));
   const token = cleanToken(typed);
@@ -179,9 +191,9 @@ export async function main(argv) {
   }
   writePrivate(options.tokenFile, token + "\n");
 
-  const env = { JOBDRAGON_TOKEN_FILE: options.tokenFile, JOBDRAGON_API_URL: options.api };
+  const env = mcpEnv(options);
   // Caminho absoluto do Node: apps de desktop não herdam o PATH do terminal (nvm).
-  const entry = { command: process.execPath, args: [SERVER], env };
+  const entry = { command: process.execPath, args: [options.server], env };
 
   if (options.client === "json") {
     console.log(JSON.stringify({ mcpServers: { [options.name]: entry } }, null, 2));
