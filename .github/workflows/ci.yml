@@ -153,6 +153,8 @@ jobs:
         run: node scripts/extensao/empacotar.mjs && npx --yes addons-linter@10.17.0 --output text dist-extensao/jobdragon-firefox.zip
       - name: Teste do atalho para abrir sem terminal
         run: bash scripts/verificar/atalho.test.sh
+      - name: Teste da escolha do Node na publicação
+        run: bash scripts/verificar/node-certo.test.sh
       - name: Testes do plugin sem rede
         run: python -m unittest discover -s integrations/congo -p 'test_*.py' -v
 

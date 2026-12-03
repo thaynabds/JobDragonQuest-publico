@@ -8,6 +8,9 @@ alvo="$1"; porta="${2:-22}"
 raiz="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 versao="$(date -u +%Y%m%d%H%M%S)"
 ( cd "$raiz/src/jobdragon-api" && ./mvnw -q -B package -DskipTests )
+# shellcheck source=node-certo.sh
+. "$raiz/scripts/servidor/node-certo.sh"
+garantir_node
 ( cd "$raiz/src/jobdragon-web" && npm ci --no-audit --no-fund && npm run build )
 jar="$(ls "$raiz"/src/jobdragon-api/target/jobdragon-api-*.jar | grep -v -- '-plain' | head -1)"
 

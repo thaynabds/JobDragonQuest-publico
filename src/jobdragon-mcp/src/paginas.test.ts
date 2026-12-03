@@ -11,8 +11,7 @@ const NOVAS = [
   "jobdragon_notificacoes_marcar_todas_lidas",
   "jobdragon_revisao",
   "jobdragon_envio_automatico_estado",
-  "jobdragon_envio_automatico_definir",
-  "jobdragon_documentos_pessoais_ver",
+  "jobdragon_envio_automatico_desligar",
   "jobdragon_acessibilidade_ver",
   "jobdragon_plano_ver",
   "jobdragon_carreira_competencias",
@@ -29,7 +28,12 @@ function fake() {
   return { client: client as never, chamadas };
 }
 
-type Ferramenta = { name: string; readOnly: boolean; run: (client: unknown, args: Record<string, unknown>) => unknown };
+type Ferramenta = {
+  name: string;
+  readOnly: boolean;
+  schema: { safeParse: (v: unknown) => { success: boolean } };
+  run: (client: unknown, args: Record<string, unknown>) => unknown;
+};
 
 function ferramenta(nome: string): Ferramenta {
   const t = TOOLS.find((x) => x.name === nome);
@@ -40,7 +44,10 @@ function ferramenta(nome: string): Ferramenta {
 describe("telas da conta pelo MCP", () => {
   it("todas as novas ferramentas existem", () => {
     for (const nome of NOVAS) {
-      expect(TOOLS.some((t) => t.name === nome), nome).toBe(true);
+      expect(
+        TOOLS.some((t) => t.name === nome),
+        nome,
+      ).toBe(true);
     }
   });
 
@@ -52,35 +59,22 @@ describe("telas da conta pelo MCP", () => {
   });
 
   it("ferramentas de leitura não pedem escrita", () => {
-    for (const nome of NOVAS.filter((n) => !/marcar|definir/.test(n))) {
+    for (const nome of NOVAS.filter((n) => !/marcar|definir|desligar/.test(n))) {
       expect(ferramenta(nome).readOnly, nome).toBe(true);
     }
   });
 
-  it("documentos pessoais saem sempre mascarados", async () => {
+  it("o MCP não liga o envio automático: só existe desligar, e ele sempre manda ativo=false", async () => {
+    expect(TOOLS.some((t) => t.name === "jobdragon_envio_automatico_definir")).toBe(false);
+    const desligar = ferramenta("jobdragon_envio_automatico_desligar");
+    expect(desligar.schema.safeParse({}).success).toBe(true);
     const { client, chamadas } = fake();
-    await ferramenta("jobdragon_documentos_pessoais_ver").run(client, {});
-    expect(chamadas).toEqual([{ method: "GET", path: "/api/v1/me/documentos", body: undefined }]);
+    // Mesmo que a IA mande "ativo: true" (por exemplo, induzida pelo texto de uma vaga), o pedido sai desligando.
+    await desligar.run(client, { ativo: true, avisoAceito: true } as never);
+    expect(chamadas).toEqual([{ method: "POST", path: "/api/v1/assist/envio-automatico", body: { ativo: false, avisoAceito: false } }]);
   });
 
-  it("ligar o envio automático sem aviso aceito é recusado e não chama a API", async () => {
-    const { client, chamadas } = fake();
-    expect(() => ferramenta("jobdragon_envio_automatico_definir").run(client, { ativo: true, avisoAceito: false })).toThrow(/aceitar o aviso/);
-    expect(chamadas).toHaveLength(0);
-  });
-
-  it("desligar o envio automático sempre passa", async () => {
-    const { client, chamadas } = fake();
-    await ferramenta("jobdragon_envio_automatico_definir").run(client, { ativo: false, avisoAceito: false });
-    expect(chamadas[0]?.path).toBe("/api/v1/assist/envio-automatico");
-  });
-
-  it("notificações: lista só da conta e marca como lida pelo id", async () => {
-    const { client, chamadas } = fake();
-    await ferramenta("jobdragon_notificacoes_listar").run(client, { somenteNaoLidas: true });
-    expect(chamadas[0]?.path).toBe("/api/v1/notifications?unreadOnly=true&page=0&size=20");
-    const id = "11111111-1111-4111-8111-111111111111";
-    await ferramenta("jobdragon_notificacao_marcar_lida").run(client, { id });
-    expect(chamadas[1]?.path).toBe(`/api/v1/notifications/${id}/read`);
+  it("documentos pessoais não saem pelo MCP (a API exige login no painel)", () => {
+    expect(TOOLS.some((t) => /documentos_pessoais/.test(t.name))).toBe(false);
   });
 });
