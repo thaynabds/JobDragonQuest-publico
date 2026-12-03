@@ -32,10 +32,17 @@ export function manifestPara(base, alvo) {
   delete m.browser_specific_settings;
   if (alvo === "firefox") {
     m.background = { scripts: ["background.js"], type: "module" };
+    // O Firefox para Android não tem options_page: a mesma página abre numa aba pelo options_ui (vale no computador também).
+    if (m.options_page) {
+      m.options_ui = { page: m.options_page, open_in_tab: true };
+      delete m.options_page;
+    }
     m.browser_specific_settings = {
+      // Versões a partir das quais o Firefox entende a declaração de dados coletados (computador e Android).
+      gecko_android: { strict_min_version: "142.0" },
       gecko: {
         id: ID_FIREFOX,
-        strict_min_version: "128.0",
+        strict_min_version: "140.0",
         // A extensão manda para a conta da própria pessoa no Job Dragon: o endereço e o texto da vaga aberta, as
         // respostas que ela digitou no formulário (para reaproveitar) e o token pessoal que ela mesma colou.
         data_collection_permissions: { required: ["websiteActivity", "websiteContent", "personallyIdentifyingInfo", "authenticationInfo"] },

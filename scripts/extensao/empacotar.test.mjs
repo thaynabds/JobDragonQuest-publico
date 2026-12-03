@@ -46,6 +46,15 @@ test("Chrome usa service worker; Firefox usa background.scripts, id próprio e d
   assert.equal(firefox.version, BASE.version);
 });
 
+test("Firefox para Android: declarado, e a página de opções vai em options_ui (o Android não tem options_page)", () => {
+  assert.ok(BASE.options_page, "controle: o manifest de desenvolvimento usa options_page");
+  const firefox = manifestPara(BASE, "firefox");
+  assert.equal(firefox.options_page, undefined);
+  assert.deepEqual(firefox.options_ui, { page: BASE.options_page, open_in_tab: true });
+  assert.ok(firefox.browser_specific_settings.gecko_android.strict_min_version);
+  assert.equal(manifestPara(BASE, "chrome").options_page, BASE.options_page);
+});
+
 test("o pacote da loja tem o manifest na raiz e só arquivos de execução (sem testes nem package.json)", () => {
   const arquivos = abrir(pacote("firefox"));
   assert.ok(arquivos.has("manifest.json"));

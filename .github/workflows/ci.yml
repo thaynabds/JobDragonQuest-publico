@@ -149,6 +149,8 @@ jobs:
         run: node scripts/verificar/contar-testes.mjs --verificar
       - name: Extensão do site gerada do código atual
         run: node scripts/extensao/empacotar.mjs --verificar
+      - name: Pacote do Firefox no validador oficial da Mozilla (addons-linter)
+        run: node scripts/extensao/empacotar.mjs && npx --yes addons-linter@10.17.0 --output text dist-extensao/jobdragon-firefox.zip
       - name: Teste do atalho para abrir sem terminal
         run: bash scripts/verificar/atalho.test.sh
       - name: Testes do plugin sem rede
