@@ -557,6 +557,103 @@ export const TOOLS = [
         })),
       }),
   }),
+  // Telas da conta além de vagas e candidaturas. Sempre só da pessoa dona do token (o servidor resolve a conta pelo token).
+  // Fora de propósito: senha, 2FA, códigos de recuperação, tokens, exclusão e exportação de conta: ficam só no painel.
+  tool({
+    name: "jobdragon_conta_ver",
+    title: "Ver a minha conta",
+    description: "Mostra a conta da pessoa: nome, e-mail, idioma e situação. Não mostra senha nem dados de acesso.",
+    schema: z.object({}),
+    readOnly: true,
+    run: (client) => client.request("GET", apiPath(["me"])),
+  }),
+  tool({
+    name: "jobdragon_notificacoes_listar",
+    title: "Listar avisos do sino",
+    description: "Lista os avisos da conta (sino de notificações). Pode mostrar só os não lidos.",
+    schema: z.object({ somenteNaoLidas: z.boolean().optional(), pagina: page }),
+    readOnly: true,
+    run: (client, args) =>
+      client.request("GET", apiPath(["notifications"], { unreadOnly: args.somenteNaoLidas ?? false, page: args.pagina ?? 0, size: 20 })),
+  }),
+  tool({
+    name: "jobdragon_notificacao_marcar_lida",
+    title: "Marcar aviso como lido",
+    description: "Marca um aviso do sino como lido.",
+    schema: z.object({ id }),
+    readOnly: false,
+    run: (client, args) => client.request("POST", apiPath(["notifications", args.id, "read"]), {}),
+  }),
+  tool({
+    name: "jobdragon_notificacoes_marcar_todas_lidas",
+    title: "Marcar todos os avisos como lidos",
+    description: "Marca todos os avisos do sino da conta como lidos.",
+    schema: z.object({}),
+    readOnly: false,
+    run: (client) => client.request("POST", apiPath(["notifications", "read-all"]), {}),
+  }),
+  tool({
+    name: "jobdragon_revisao",
+    title: "Ver a fila de revisão",
+    description: "Mostra as candidaturas que esperam a revisão da pessoa antes do envio.",
+    schema: z.object({}),
+    readOnly: true,
+    run: (client) => client.request("GET", apiPath(["assist", "review"])),
+  }),
+  tool({
+    name: "jobdragon_envio_automatico_estado",
+    title: "Ver o envio automático",
+    description: "Mostra se o envio automático está ligado e o que ainda falta para ele funcionar.",
+    schema: z.object({}),
+    readOnly: true,
+    run: (client) => client.request("POST", apiPath(["assist", "envio-automatico", "estado"]), {}),
+  }),
+  tool({
+    name: "jobdragon_envio_automatico_definir",
+    title: "Ligar ou desligar o envio automático",
+    description: "Liga ou desliga o envio automático. Para ligar, a pessoa precisa ter aceito o aviso (avisoAceito = true). Desligar é sempre permitido.",
+    schema: z.object({ ativo: z.boolean(), avisoAceito: z.boolean() }),
+    readOnly: false,
+    run: (client, args) => {
+      if (args.ativo && !args.avisoAceito) {
+        throw new Error("Para ligar o envio automático, a pessoa precisa aceitar o aviso antes.");
+      }
+      return client.request("POST", apiPath(["assist", "envio-automatico"]), { ativo: args.ativo, avisoAceito: args.avisoAceito });
+    },
+  }),
+  tool({
+    name: "jobdragon_documentos_pessoais_ver",
+    title: "Ver os documentos pessoais (mascarados)",
+    description: "Mostra os documentos pessoais da conta já mascarados (CPF, RG, registros em conselho). Os valores completos não saem por aqui.",
+    schema: z.object({}),
+    readOnly: true,
+    run: (client) => client.request("GET", apiPath(["me", "documentos"])),
+  }),
+  tool({
+    name: "jobdragon_acessibilidade_ver",
+    title: "Ver as preferências de acessibilidade",
+    description: "Mostra as preferências de acessibilidade salvas na conta (tema, tamanho da fonte, filtros).",
+    schema: z.object({}),
+    readOnly: true,
+    run: (client) => client.request("GET", apiPath(["me", "accessibility"])),
+  }),
+  tool({
+    name: "jobdragon_plano_ver",
+    title: "Ver o plano e os limites",
+    description: "Mostra o plano atual, até quando vale e os limites de uso (perfis, currículos por mês, frequência da busca).",
+    schema: z.object({}),
+    readOnly: true,
+    run: (client) => client.request("GET", apiPath(["planos", "meu"])),
+  }),
+  tool({
+    name: "jobdragon_carreira_competencias",
+    title: "Ver competências para a carreira",
+    description: "Mostra as competências em alta e as que faltam, com base nas vagas encontradas.",
+    schema: z.object({}),
+    readOnly: true,
+    run: (client) => client.request("GET", apiPath(["career", "skills"])),
+  }),
+
 ];
 
 /** Resultado em texto para a IA: aviso de dados não confiáveis e JSON cortado no limite. */

@@ -11,7 +11,7 @@
 [![Versão](https://img.shields.io/badge/vers%C3%A3o-0.9.1-7c3aed)](https://github.com/thaynabds/JobDragonQuest-publico/releases/tag/v0.9.1)
 [![Licença](https://img.shields.io/badge/licen%C3%A7a-todos%20os%20direitos%20reservados-6b7280)](#licença)
 [![CI](https://github.com/thaynabds/JobDragonQuest-publico/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/thaynabds/JobDragonQuest-publico/actions/workflows/ci.yml)
-[![Testes](https://img.shields.io/badge/testes-508%20passando%20(API%20411%20%2B%20painel%20183)-16a34a)](#qualidade-e-segurança)
+[![Testes](https://img.shields.io/badge/testes-623%20passando%20(API%20411%20%2B%20painel%20183%20%2B%20MCP%2029)-16a34a)](#qualidade-e-segurança)
 [![Java](https://img.shields.io/badge/Java-21-ea580c)](src/jobdragon-api)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1-16a34a)](src/jobdragon-api)
 [![React](https://img.shields.io/badge/React-19-0891b2)](src/jobdragon-web)
