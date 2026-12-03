@@ -58,6 +58,11 @@ class RefreshToken extends AssignedIdEntity {
         return revokedAt != null;
     }
 
+    /** Trocado há pouco (no máximo {@code janela} atrás) e ainda dentro da validade. */
+    boolean trocadoHaPouco(java.time.Duration janela, Instant now) {
+        return revokedAt != null && !revokedAt.isBefore(now.minus(janela)) && expiresAt.isAfter(now);
+    }
+
     void revoke(Instant now) {
         if (revokedAt == null) {
             revokedAt = now;

@@ -14,4 +14,12 @@ public interface AtsClient {
      * @throws CollectionException quando o ATS recusa, não responde ou devolve algo inesperado
      */
     List<CollectedJob> fetch(String identifier);
+
+    /**
+     * Completa a descrição de uma vaga que veio sem ela (lista leve de um board grande). Só é chamado para vagas que já
+     * passaram no filtro por título. Sem como completar, devolve a vaga como está.
+     */
+    default CollectedJob describe(String identifier, CollectedJob job) {
+        return job;
+    }
 }

@@ -142,10 +142,53 @@ class AuthIntegrationTest extends ApiTestSupport {
         Cookie second = rotated.getResponse().getCookie(AuthController.REFRESH_COOKIE);
         assertThat(second.getValue()).isNotEqualTo(first.getValue());
 
-        // Reapresentar o token antigo indica roubo: recusa e revoga também o token novo.
+        // Reapresentar o token antigo depois da janela de renovação simultânea indica roubo: recusa e revoga o novo também.
+        envelhecer(first);
         mvc.perform(post("/api/v1/auth/refresh").cookie(first)).andExpect(status().isUnauthorized());
         mvc.perform(post("/api/v1/auth/refresh").cookie(second)).andExpect(status().isUnauthorized());
         assertThat(audit.findAll()).anyMatch(entry -> entry.getAction().equals("auth.refresh_reuse_detected"));
+    }
+
+    /** Duas abas renovam juntas com o mesmo token: a segunda ganha sessão nova e nada é revogado nem vira alerta. */
+    @Test
+    void renovacaoSimultaneaDeOutraAbaNaoDerrubaASessao() throws Exception {
+        MvcResult cadastro = register(email());
+        Cookie first = cadastro.getResponse().getCookie(AuthController.REFRESH_COOKIE);
+        String acesso = com.jayway.jsonpath.JsonPath.read(cadastro.getResponse().getContentAsString(), "$.accessToken");
+        String userId = com.jayway.jsonpath.JsonPath.read(mvc.perform(get("/api/v1/me").header(HttpHeaders.AUTHORIZATION, "Bearer " + acesso))
+                .andReturn().getResponse().getContentAsString(), "$.id");
+
+        Cookie abaA = mvc.perform(post("/api/v1/auth/refresh").cookie(first)).andExpect(status().isOk())
+                .andReturn().getResponse().getCookie(AuthController.REFRESH_COOKIE);
+        Cookie abaB = mvc.perform(post("/api/v1/auth/refresh").cookie(first)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.accessToken").isNotEmpty())
+                .andReturn().getResponse().getCookie(AuthController.REFRESH_COOKIE);
+
+        mvc.perform(post("/api/v1/auth/refresh").cookie(abaA)).andExpect(status().isOk());
+        mvc.perform(post("/api/v1/auth/refresh").cookie(abaB)).andExpect(status().isOk());
+        assertThat(audit.findAll()).noneMatch(entry -> entry.getAction().equals("auth.refresh_reuse_detected")
+                && UUID.fromString(userId).equals(entry.getUserId()));
+    }
+
+    /** Saiu (logout) e alguém usa o token antigo dentro da janela: continua recusado, a tolerância não reabre sessão. */
+    @Test
+    void depoisDoLogoutOTokenAntigoNaoReabreSessao() throws Exception {
+        Cookie first = register(email()).getResponse().getCookie(AuthController.REFRESH_COOKIE);
+        Cookie second = mvc.perform(post("/api/v1/auth/refresh").cookie(first)).andExpect(status().isOk())
+                .andReturn().getResponse().getCookie(AuthController.REFRESH_COOKIE);
+        mvc.perform(post("/api/v1/auth/logout").cookie(second)).andExpect(status().isNoContent());
+
+        mvc.perform(post("/api/v1/auth/refresh").cookie(first)).andExpect(status().isUnauthorized());
+        mvc.perform(post("/api/v1/auth/refresh").cookie(second)).andExpect(status().isUnauthorized());
+    }
+
+    @Autowired
+    private org.springframework.jdbc.core.JdbcTemplate jdbc;
+
+    /** Leva a troca do token para antes da janela de renovação simultânea. */
+    private void envelhecer(Cookie token) {
+        jdbc.update("update refresh_token set revoked_at = ? where token_hash = ?",
+                java.sql.Timestamp.from(java.time.Instant.now().minus(java.time.Duration.ofMinutes(2))), TokenService.hash(token.getValue()));
     }
 
     @Test

@@ -55,7 +55,7 @@ public class BoundedHttpFetcher {
                 }
                 byte[] bytes = body.readNBytes(MAX_BYTES + 1);
                 if (bytes.length > MAX_BYTES) {
-                    throw new CollectionException("Resposta do ATS acima de 8 MiB");
+                    throw new RespostaGrandeDemaisException();
                 }
                 return bytes;
             }

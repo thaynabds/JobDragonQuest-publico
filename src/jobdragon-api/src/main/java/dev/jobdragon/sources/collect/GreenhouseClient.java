@@ -9,7 +9,11 @@ import org.springframework.stereotype.Component;
 import dev.jobdragon.sources.SourceKind;
 import tools.jackson.databind.JsonNode;
 
-/** Job Board API pública do Greenhouse: {@code GET boards-api.greenhouse.io/v1/boards/{board}/jobs?content=true}. */
+/**
+ * Job Board API pública do Greenhouse: {@code GET boards-api.greenhouse.io/v1/boards/{board}/jobs?content=true}. Board
+ * grande demais para vir com as descrições numa resposta só (passa do limite de leitura) cai na lista leve, sem
+ * {@code content}, e a descrição de cada vaga que passar no filtro por título vem depois em {@code /jobs/{id}}.
+ */
 @Component
 public class GreenhouseClient implements AtsClient {
 
@@ -26,7 +30,29 @@ public class GreenhouseClient implements AtsClient {
 
     @Override
     public List<CollectedJob> fetch(String identifier) {
-        return parse(fetcher.get(URI.create("https://boards-api.greenhouse.io/v1/boards/" + AtsPaths.segment(identifier) + "/jobs?content=true")));
+        String base = "https://boards-api.greenhouse.io/v1/boards/" + AtsPaths.segment(identifier) + "/jobs";
+        try {
+            return parse(fetcher.get(URI.create(base + "?content=true")));
+        } catch (RespostaGrandeDemaisException ex) {
+            return parse(fetcher.get(URI.create(base)));
+        }
+    }
+
+    @Override
+    public CollectedJob describe(String identifier, CollectedJob job) {
+        if (job.description() != null || job.externalId() == null || !job.externalId().matches("\\d{1,20}")) {
+            return job;
+        }
+        try {
+            JsonNode detail = AtsParsing.read(fetcher.get(URI.create("https://boards-api.greenhouse.io/v1/boards/"
+                    + AtsPaths.segment(identifier) + "/jobs/" + job.externalId())));
+            String content = AtsParsing.plain(AtsParsing.text(detail, "content"));
+            return content == null ? job
+                    : new CollectedJob(job.externalId(), job.title(), job.url(), job.location(), job.country(), job.workMode(), content);
+        } catch (CollectionException ex) {
+            // Sem a descrição a vaga ainda serve (título, local e link): a coleta segue com as outras.
+            return job;
+        }
     }
 
     static List<CollectedJob> parse(byte[] body) {
