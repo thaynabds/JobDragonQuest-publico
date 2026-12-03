@@ -1053,6 +1053,7 @@ export const ur: Partial<Record<MessageKey, string>> = {
   "contests.confidence.MEDIUM": "درمیانہ اعتماد (کوئی ہم نام شخص ہو سکتا ہے)",
   "account.deleteTitle": "اکاؤنٹ حذف کریں",
   "account.deleteWarning": "اکاؤنٹ فوراً بند ہو جائے گا۔ اگر آپ 7 دن کے اندر دوبارہ لاگ اِن کریں تو حذف منسوخ ہو جائے گا؛ اس کے بعد سب کچھ مستقل طور پر مٹ جائے گا اور واپس نہیں آ سکتا۔ پہلے اپنا ڈیٹا ڈاؤن لوڈ کر لیں۔",
+  "account.inactivityRule": "Accounts that go 90 days without signing in and have no paid subscription are deleted, together with all their data. Email warnings start at 20 days without signing in. To keep your account, just sign in.",
   "account.delete": "میرا اکاؤنٹ حذف کریں",
   "privacy.title": "میرا ڈیٹا",
   "privacy.storageTitle": "فائلوں کی جگہ",

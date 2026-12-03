@@ -1071,6 +1071,7 @@ export const ptBR = {
   "contests.confidence.MEDIUM": "Confiança média (pode ser homônimo)",
   "account.deleteTitle": "Excluir conta",
   "account.deleteWarning": "A conta para na hora. Se você entrar de novo em até 7 dias, a exclusão é cancelada; depois disso, tudo é apagado de vez e não dá para recuperar. Baixe seus dados antes.",
+  "account.inactivityRule": "Contas que passam 90 dias sem entrar e sem assinatura paga são excluídas, junto com todos os dados. Os avisos por e-mail começam aos 20 dias sem entrar. Para manter a conta, basta entrar.",
   "account.delete": "Excluir minha conta",
   "privacy.title": "Meus dados",
   "privacy.storageTitle": "Espaço de arquivos",

@@ -1053,6 +1053,7 @@ export const bn: Partial<Record<MessageKey, string>> = {
   "contests.confidence.MEDIUM": "মাঝারি আস্থা (একই নামের অন্য কেউ হতে পারে)",
   "account.deleteTitle": "অ্যাকাউন্ট মুছুন",
   "account.deleteWarning": "অ্যাকাউন্ট তৎক্ষণাৎ বন্ধ হয়ে যাবে। 7 দিনের মধ্যে আবার লগইন করলে মুছে ফেলা বাতিল হবে; তারপর সব চিরতরে মুছে যাবে এবং ফেরানো যাবে না। আগে আপনার তথ্য ডাউনলোড করে নিন।",
+  "account.inactivityRule": "Accounts that go 90 days without signing in and have no paid subscription are deleted, together with all their data. Email warnings start at 20 days without signing in. To keep your account, just sign in.",
   "account.delete": "আমার অ্যাকাউন্ট মুছুন",
   "privacy.title": "আমার তথ্য",
   "privacy.storageTitle": "ফাইল স্থান",

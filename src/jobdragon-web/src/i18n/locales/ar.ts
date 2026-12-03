@@ -1053,6 +1053,7 @@ export const ar: Partial<Record<MessageKey, string>> = {
   "contests.confidence.MEDIUM": "ثقة متوسطة (قد يكون شخصاً آخر بالاسم نفسه)",
   "account.deleteTitle": "حذف الحساب",
   "account.deleteWarning": "يتوقف الحساب فوراً. إذا سجّلت الدخول مجدداً خلال 7 أيام يُلغى الحذف؛ وبعدها يُمحى كل شيء نهائياً ولا يمكن استرجاعه. نزّل بياناتك قبل ذلك.",
+  "account.inactivityRule": "Accounts that go 90 days without signing in and have no paid subscription are deleted, together with all their data. Email warnings start at 20 days without signing in. To keep your account, just sign in.",
   "account.delete": "حذف حسابي",
   "privacy.title": "بياناتي",
   "privacy.storageTitle": "مساحة الملفات",

@@ -50,6 +50,7 @@ export const fr: Partial<Record<MessageKey, string>> = {
   "account.delete": "Supprimer mon compte",
   "account.deleteTitle": "Supprimer le compte",
   "account.deleteWarning": "Le compte s'arrête immédiatement. Si vous vous reconnectez dans les 7 jours, la suppression est annulée ; après cela, tout est effacé définitivement et ne peut pas être récupéré. Téléchargez vos données avant.",
+  "account.inactivityRule": "Les comptes sans connexion depuis 90 jours et sans abonnement payant sont supprimés, avec toutes leurs données. Les avertissements par e-mail commencent après 20 jours sans connexion. Pour garder votre compte, il suffit de vous connecter.",
   "account.email": "E-mail de connexion",
   "account.name": "Nom",
   "account.newPassword": "Nouveau mot de passe",

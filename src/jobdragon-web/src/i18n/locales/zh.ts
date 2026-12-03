@@ -1053,6 +1053,7 @@ export const zh: Partial<Record<MessageKey, string>> = {
   "contests.confidence.MEDIUM": "可信度中（可能是同名人）",
   "account.deleteTitle": "删除账户",
   "account.deleteWarning": "账户将立即停止使用。如果您在 7 天内重新登录，删除会被取消；之后所有数据将被永久删除，无法恢复。请先下载您的数据。",
+  "account.inactivityRule": "Accounts that go 90 days without signing in and have no paid subscription are deleted, together with all their data. Email warnings start at 20 days without signing in. To keep your account, just sign in.",
   "account.delete": "删除我的账户",
   "privacy.title": "我的数据",
   "privacy.storageTitle": "文件空间",

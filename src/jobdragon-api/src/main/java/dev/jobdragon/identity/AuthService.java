@@ -180,6 +180,7 @@ public class AuthService {
         }
         current.revoke(now);
         UserAccount user = users.findById(current.getUserId()).orElseThrow(AuthService::invalidSession);
+        user.registrarAtividade(now);
         return openSession(user, current.getFamilyId(), now);
     }
 
@@ -227,6 +228,22 @@ public class AuthService {
         refreshTokens.revokeAllOfUser(userId, now);
         personalTokens.revokeAllOfUser(userId, now);
         audit.record(userId, "privacy.deletion_requested", "user", userId, null);
+    }
+
+    /**
+     * Exclusão pela regra de inatividade (sem assinatura paga e sem entrar pelo prazo). Não tem prazo extra: o registro
+     * vai para a limpeza, que apaga no próximo ciclo. Revoga as sessões e os tokens pessoais na hora.
+     */
+    @Transactional
+    public void excluirPorInatividade(UUID userId, Instant now) {
+        UserAccount user = get(userId);
+        if (user.getDeletionRequestedAt() != null) {
+            return;
+        }
+        user.requestDeletion(now.minus(privacy.privacy().deletionGrace()));
+        refreshTokens.revokeAllOfUser(userId, now);
+        personalTokens.revokeAllOfUser(userId, now);
+        audit.record(userId, "privacy.inactive_deletion", "user", userId, null);
     }
 
     /** Apaga de vez as contas cujo prazo para desistir já passou. Devolve quantas apagou. */

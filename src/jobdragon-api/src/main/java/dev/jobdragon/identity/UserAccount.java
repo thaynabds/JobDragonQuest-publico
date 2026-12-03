@@ -55,6 +55,10 @@ public class UserAccount extends AssignedIdEntity {
     @Column(name = "locked_until")
     private Instant lockedUntil;
 
+    /** Último acesso (login ou renovação da sessão). Quem não entra por muito tempo, sem assinatura paga, perde a conta. */
+    @Column(name = "last_login_at")
+    private Instant lastLoginAt;
+
     @Enumerated(EnumType.STRING)
     @JdbcTypeCode(SqlTypes.VARCHAR)
     @Column(nullable = false, length = 20)
@@ -107,6 +111,7 @@ public class UserAccount extends AssignedIdEntity {
         this.timeZone = timeZone;
         this.createdAt = now;
         this.updatedAt = now;
+        this.lastLoginAt = now;
     }
 
     /** Situação valendo agora: uma suspensão com prazo vencido já conta como ativa. */
@@ -261,7 +266,19 @@ public class UserAccount extends AssignedIdEntity {
     void registerSuccessfulLogin(Instant now) {
         failedLogins = 0;
         lockedUntil = null;
+        lastLoginAt = now;
         updatedAt = now;
+    }
+
+    /** Renovação da sessão: conta como acesso, mas grava no máximo uma vez por dia para não escrever a cada renovação. */
+    void registrarAtividade(Instant now) {
+        if (lastLoginAt == null || lastLoginAt.isBefore(now.minus(Duration.ofDays(1)))) {
+            lastLoginAt = now;
+        }
+    }
+
+    public Instant getLastLoginAt() {
+        return lastLoginAt;
     }
 
     public UUID getId() {

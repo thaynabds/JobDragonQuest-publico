@@ -21,6 +21,9 @@ public interface UserAccountRepository extends JpaRepository<UserAccount, UUID> 
 
     List<UserAccount> findByDeletionRequestedAtBefore(java.time.Instant limit);
 
+    /** Contas sem exclusão pedida cujo último acesso é anterior ao limite (candidatas à regra de inatividade). */
+    List<UserAccount> findByDeletionRequestedAtIsNullAndLastLoginAtBefore(java.time.Instant limit);
+
     List<UserAccount> findByRoleIn(Collection<Role> roles);
 
     /** Busca por parte do e-mail ou do nome, sem diferenciar maiúsculas. O termo é parâmetro, nunca concatenado. */

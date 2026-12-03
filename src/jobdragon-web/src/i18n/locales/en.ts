@@ -1072,6 +1072,7 @@ export const en: Messages = {
   "contests.confidence.MEDIUM": "Medium confidence (may be a namesake)",
   "account.deleteTitle": "Delete account",
   "account.deleteWarning": "The account stops immediately. If you sign in again within 7 days, the deletion is cancelled; after that, everything is deleted for good and cannot be recovered. Download your data first.",
+  "account.inactivityRule": "Accounts that go 90 days without signing in and have no paid subscription are deleted, together with all their data. Email warnings start at 20 days without signing in. To keep your account, just sign in.",
   "account.delete": "Delete my account",
   "privacy.title": "My data",
   "privacy.storageTitle": "File storage",

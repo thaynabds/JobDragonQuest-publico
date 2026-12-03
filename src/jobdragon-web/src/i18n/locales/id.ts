@@ -1053,6 +1053,7 @@ export const id: Partial<Record<MessageKey, string>> = {
   "contests.confidence.MEDIUM": "Keyakinan sedang (bisa orang lain dengan nama sama)",
   "account.deleteTitle": "Hapus akun",
   "account.deleteWarning": "Akun langsung berhenti digunakan. Jika Anda masuk lagi dalam 7 hari, penghapusan dibatalkan; setelah itu semua data dihapus permanen dan tidak dapat dipulihkan. Unduh data Anda terlebih dahulu.",
+  "account.inactivityRule": "Accounts that go 90 days without signing in and have no paid subscription are deleted, together with all their data. Email warnings start at 20 days without signing in. To keep your account, just sign in.",
   "account.delete": "Hapus akun saya",
   "privacy.title": "Data saya",
   "privacy.storageTitle": "Ruang berkas",
