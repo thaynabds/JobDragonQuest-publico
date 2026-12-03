@@ -10,11 +10,12 @@ import java.util.UUID;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import dev.jobdragon.comercial.planos.PlanosService;
+import dev.jobdragon.common.limits.PlanoPago;
 import dev.jobdragon.email.EmailService;
 import dev.jobdragon.identity.AuthService;
 import dev.jobdragon.identity.UserAccount;
@@ -27,15 +28,15 @@ class InatividadeService {
     private static final Logger log = LoggerFactory.getLogger(InatividadeService.class);
 
     private final UserAccountRepository users;
-    private final PlanosService planos;
+    private final ObjectProvider<PlanoPago> planoPago;
     private final AuthService auth;
     private final EmailService email;
     private final JdbcTemplate jdbc;
     private final Clock clock;
 
-    InatividadeService(UserAccountRepository users, PlanosService planos, AuthService auth, EmailService email, JdbcTemplate jdbc, Clock clock) {
+    InatividadeService(UserAccountRepository users, ObjectProvider<PlanoPago> planoPago, AuthService auth, EmailService email, JdbcTemplate jdbc, Clock clock) {
         this.users = users;
-        this.planos = planos;
+        this.planoPago = planoPago;
         this.auth = auth;
         this.email = email;
         this.jdbc = jdbc;
@@ -64,7 +65,7 @@ class InatividadeService {
     private boolean aplicar(UserAccount conta, Instant agora, LocalDate hoje) {
         UUID id = conta.getId();
         long dias = Duration.between(conta.getLastLoginAt(), agora).toDays();
-        boolean paga = planos.atual(id).isPresent();
+        boolean paga = planoPago.getIfAvailable(() -> PlanoPago.NENHUM).temPlanoPago(id);
         switch (RegraInatividade.acaoPara(dias, paga)) {
             case EXCLUIR -> {
                 auth.excluirPorInatividade(id, agora);

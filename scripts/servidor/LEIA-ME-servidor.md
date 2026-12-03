@@ -32,6 +32,9 @@ jobdragon versao      # versão no ar e anteriores
 sudo jobdragon-configurar   # dados da vendedora e chaves de pagamento, sem abrir editor
 ```
 
+Chave própria para cifrar os documentos pessoais (uma vez; só aplica se nenhum documento foi salvo ainda):
+`sudo bash chave-documentos.sh`
+
 Publicar versão nova (no seu computador, na raiz do repositório):
 `scripts/servidor/publicar.sh jobdragon.works 8060`
 
