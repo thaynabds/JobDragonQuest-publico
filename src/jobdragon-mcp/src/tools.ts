@@ -645,6 +645,16 @@ export const TOOLS = [
     readOnly: true,
     run: (client) => client.request("GET", apiPath(["career", "skills"])),
   }),
+
+  tool({
+    name: "jobdragon_triagem_ver",
+    title: "Ver a triagem do perfil",
+    description: "Mostra as perguntas de triagem e as respostas já dadas no perfil (o que as empresas costumam perguntar antes da entrevista).",
+    schema: z.object({ perfilId: id }),
+    readOnly: true,
+    run: (client, args) => client.request("GET", apiPath(["profiles", args.perfilId])),
+  }),
+
 ];
 
 /** Resultado em texto para a IA: aviso de dados não confiáveis e JSON cortado no limite. */
