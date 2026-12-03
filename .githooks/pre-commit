@@ -34,6 +34,11 @@ if has '^src/jobdragon-web/.*\.(ts|tsx|js)$'; then
   echo "pre-commit: ESLint do painel..."
   (cd src/jobdragon-web && npx --no-install eslint --max-warnings=0 .)
 fi
+# Teste novo ou removido: atualiza sozinho o contador de testes dos READMEs e põe no mesmo commit.
+if has '(^src/jobdragon-api/src/test/|\.test\.(ts|tsx|js|mjs)$|(^|/)test_[^/]*\.py$)'; then
+  node scripts/verificar/contar-testes.mjs --atualizar >/dev/null
+  git add README.md README.en.md README.es.md
+fi
 if has '\.py$'; then
   if command -v ruff >/dev/null; then echo "pre-commit: Ruff..."; ruff check .
   else echo "pre-commit: Ruff não instalado (pip install ruff==0.17.1); o CI confere o Python." >&2; fi
