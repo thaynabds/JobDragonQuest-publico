@@ -178,9 +178,9 @@ public class SourceCollector {
             return finish(sourceId, trigger, RunStatus.FAILED, 0, 0, 0, ex.getMessage(), startedAt);
         }
 
-        List<CollectedJob> byTitle = fetched.stream()
+        List<CollectedJob> byTitle = describeMissing(client, plan.identifier(), fetched.stream()
                 .filter(job -> plan.terms().isEmpty() || plan.terms().stream().anyMatch(term -> TitleMatcher.containsAllWords(job.title(), term)))
-                .toList();
+                .toList());
         // Empresa excluída, palavra excluída ou nenhuma palavra obrigatória em TODOS os perfis ligados: a vaga nem entra.
         List<CollectedJob> wanted = byTitle.stream().filter(job -> !filteredOut(plan, job)).toList();
         int filtered = byTitle.size() - wanted.size();
@@ -223,6 +223,25 @@ public class SourceCollector {
             publisher.publishEvent(new JobsCollectedEvent(plan.userId(), sourceId, plan.companyName(), scores, response.id()));
         }
         return response;
+    }
+
+    /**
+     * Board grande veio na lista leve, sem descrições: completa só as vagas que passaram no filtro por título, no máximo
+     * {@link #MAX_JOBS_PER_RUN} pedidos por coleta. As demais seguem sem descrição.
+     */
+    static List<CollectedJob> describeMissing(AtsClient client, String identifier, List<CollectedJob> jobs) {
+        List<CollectedJob> result = new ArrayList<>(jobs.size());
+        int pedidos = 0;
+        for (CollectedJob job : jobs) {
+            if (job.description() != null || pedidos >= MAX_JOBS_PER_RUN) {
+                result.add(job);
+                continue;
+            }
+            pedidos++;
+            CollectedJob described = client.describe(identifier, job);
+            result.add(described == null ? job : described);
+        }
+        return result;
     }
 
     private static boolean filteredOut(Plan plan, CollectedJob job) {

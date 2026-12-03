@@ -164,12 +164,26 @@ public class AuthService {
         return java.util.Map.entry(openSession(user, UUID.randomUUID(), now), ok.rememberMe());
     }
 
-    /** Troca o refresh token por um novo par. Um token já usado revoga a família inteira (detecção de roubo). */
+    /**
+     * Duas abas renovando a sessão ao mesmo tempo mandam o mesmo token: a segunda chega logo depois da troca. Dentro
+     * desta janela, com a família ainda ativa, ela ganha uma sessão nova em vez de derrubar todas como roubo.
+     */
+    static final java.time.Duration TOLERANCIA_RENOVACAO = java.time.Duration.ofSeconds(30);
+
+    /**
+     * Troca o refresh token por um novo par. Um token já usado revoga a família inteira (detecção de roubo), salvo a
+     * renovação simultânea de outra aba, logo depois da troca e com a sessão ainda ativa ({@link #TOLERANCIA_RENOVACAO}).
+     */
     @Transactional(noRollbackFor = DomainException.class)
     public Session refresh(String presentedToken) {
         Instant now = clock.instant();
         RefreshToken current = refreshTokens.findByTokenHash(TokenService.hash(presentedToken))
                 .orElseThrow(AuthService::invalidSession);
+        if (current.trocadoHaPouco(TOLERANCIA_RENOVACAO, now) && refreshTokens.existsByFamilyIdAndRevokedAtIsNull(current.getFamilyId())) {
+            UserAccount user = users.findById(current.getUserId()).orElseThrow(AuthService::invalidSession);
+            user.registrarAtividade(now);
+            return openSession(user, current.getFamilyId(), now);
+        }
         if (current.isRevoked()) {
             refreshTokens.revokeFamily(current.getFamilyId(), now);
             audit.recordIndependently(current.getUserId(), "auth.refresh_reuse_detected", "família revogada");
