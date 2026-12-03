@@ -114,6 +114,15 @@ definir JOBDRAGON_DB_URL "jdbc:postgresql://127.0.0.1:5432/jobdragon"
 definir JOBDRAGON_DB_USER jobdragon
 definir JOBDRAGON_JWT_SECRET "$(segredo 64)"
 definir JOBDRAGON_TOTP_KEY "$(openssl rand -base64 32)"
+# Chave própria dos documentos pessoais, só se nenhum documento foi salvo ainda: os já salvos usam a chave derivada
+# do JWT e deixariam de abrir. Num servidor antigo com documentos, a derivada continua valendo.
+salvos=erro
+case "$(sudo -u postgres psql -d jobdragon -tAc "SELECT to_regclass('public.account_setting') IS NULL" 2>/dev/null)" in
+  t) salvos=0 ;;
+  f) salvos="$(sudo -u postgres psql -d jobdragon -tAc \
+       "SELECT count(*) FROM account_setting WHERE setting_key = 'documentos_pessoais'" 2>/dev/null || echo erro)" ;;
+esac
+[[ "$salvos" == 0 ]] && definir JOBDRAGON_DOCUMENTOS_KEY "$(openssl rand -base64 32)"
 definir JOBDRAGON_ALLOWED_ORIGINS "https://$DOMINIO"
 definir JOBDRAGON_SECURE_COOKIES true
 definir JOBDRAGON_ADDRESS 127.0.0.1
