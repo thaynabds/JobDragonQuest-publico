@@ -218,11 +218,13 @@ export const TOOLS = [
     title: "Assistente de carreira",
     description:
       "Roteiro para você mesmo conduzir entrevista simulada, negociação, orientação de carreira, currículo, carta, salários, caminhos, aprendizado, mercado, revisão de triagem ou otimização da busca. Devolve objetivo e regras.",
-    schema: z.object({
-      assistente: z.enum(Object.keys(ASSISTENTES) as [Assistente, ...Assistente[]]),
-      idioma: z.string().max(40).optional(),
-      dados: z.record(z.string().max(40), z.string().max(1000)).optional(),
-    }).refine((v) => Object.keys(v.dados ?? {}).length <= 20, "Dados demais") as never,
+    schema: z
+      .object({
+        assistente: z.enum(Object.keys(ASSISTENTES) as [Assistente, ...Assistente[]]),
+        idioma: z.string().max(40).optional(),
+        dados: z.record(z.string().max(40), z.string().max(1000)).optional(),
+      })
+      .refine((v) => Object.keys(v.dados ?? {}).length <= 20, "Dados demais") as never,
     readOnly: true,
     run: async (_client, args) => {
       const a = args as { assistente: Assistente; idioma?: string; dados?: Record<string, string> };
@@ -232,7 +234,8 @@ export const TOOLS = [
   tool({
     name: "jobdragon_listar_concursos",
     title: "Concursos acompanhados",
-    description: "Concursos da conta com etapas, páginas vigiadas, documentos lidos e possíveis menções. Toda menção precisa ser conferida no documento oficial.",
+    description:
+      "Concursos da conta com etapas, páginas vigiadas, documentos lidos e possíveis menções. Toda menção precisa ser conferida no documento oficial.",
     schema: z.object({}),
     readOnly: true,
     run: (client) => client.request("GET", apiPath(["contests"])),
@@ -573,8 +576,7 @@ export const TOOLS = [
     description: "Lista os avisos da conta (sino de notificações). Pode mostrar só os não lidos.",
     schema: z.object({ somenteNaoLidas: z.boolean().optional(), pagina: page }),
     readOnly: true,
-    run: (client, args) =>
-      client.request("GET", apiPath(["notifications"], { unreadOnly: args.somenteNaoLidas ?? false, page: args.pagina ?? 0, size: 20 })),
+    run: (client, args) => client.request("GET", apiPath(["notifications"], { unreadOnly: args.somenteNaoLidas ?? false, page: args.pagina ?? 0, size: 20 })),
   }),
   tool({
     name: "jobdragon_notificacao_marcar_lida",
@@ -609,25 +611,15 @@ export const TOOLS = [
     run: (client) => client.request("POST", apiPath(["assist", "envio-automatico", "estado"]), {}),
   }),
   tool({
-    name: "jobdragon_envio_automatico_definir",
-    title: "Ligar ou desligar o envio automático",
-    description: "Liga ou desliga o envio automático. Para ligar, a pessoa precisa ter aceito o aviso (avisoAceito = true). Desligar é sempre permitido.",
-    schema: z.object({ ativo: z.boolean(), avisoAceito: z.boolean() }),
-    readOnly: false,
-    run: (client, args) => {
-      if (args.ativo && !args.avisoAceito) {
-        throw new Error("Para ligar o envio automático, a pessoa precisa aceitar o aviso antes.");
-      }
-      return client.request("POST", apiPath(["assist", "envio-automatico"]), { ativo: args.ativo, avisoAceito: args.avisoAceito });
-    },
-  }),
-  tool({
-    name: "jobdragon_documentos_pessoais_ver",
-    title: "Ver os documentos pessoais (mascarados)",
-    description: "Mostra os documentos pessoais da conta já mascarados (CPF, RG, registros em conselho). Os valores completos não saem por aqui.",
+    name: "jobdragon_envio_automatico_desligar",
+    title: "Desligar o envio automático",
+    description:
+      "Desliga o envio automático das candidaturas. Ligar não é possível por aqui: só a pessoa liga, no painel ou na extensão, depois de ler o aviso.",
     schema: z.object({}),
-    readOnly: true,
-    run: (client) => client.request("GET", apiPath(["me", "documentos"])),
+    readOnly: false,
+    // Ligar fica fora do MCP de propósito: um texto de vaga com instrução escondida poderia fazer a IA ligar o envio
+    // automático sozinha, e um "aviso aceito" mandado pela própria IA não prova que a pessoa concordou.
+    run: (client) => client.request("POST", apiPath(["assist", "envio-automatico"]), { ativo: false, avisoAceito: false }),
   }),
   tool({
     name: "jobdragon_acessibilidade_ver",
@@ -653,7 +645,6 @@ export const TOOLS = [
     readOnly: true,
     run: (client) => client.request("GET", apiPath(["career", "skills"])),
   }),
-
 ];
 
 /** Resultado em texto para a IA: aviso de dados não confiáveis e JSON cortado no limite. */
