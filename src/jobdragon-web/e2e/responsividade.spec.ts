@@ -98,7 +98,7 @@ test("todas as telas cabem em todas as larguras", async ({ page }) => {
   // Menu aberto numa janela baixa: rola por dentro e o botão de sair, no fim, continua alcançável.
   await page.setViewportSize({ width: 1280, height: 480 });
   await page.getByRole("button", { name: /Menu/ }).click();
-  const sair = page.locator(".sidebar-footer .btn");
+  const sair = page.locator(".sidebar-footer").getByRole("button", { name: /Sair/ });
   await sair.scrollIntoViewIfNeeded();
   const caixaSair = await sair.boundingBox();
   if (!caixaSair || caixaSair.y + caixaSair.height > 480) problemas.push(`botão de sair fora do menu: ${JSON.stringify(caixaSair)}`);

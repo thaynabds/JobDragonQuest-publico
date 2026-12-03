@@ -948,3 +948,39 @@ export interface Contest extends ContestInput {
 
 export const DISABILITY_TYPES = ["PHYSICAL", "HEARING", "VISUAL", "INTELLECTUAL", "PSYCHOSOCIAL", "AUTISM", "ADHD", "LEARNING", "SPEECH", "MULTIPLE", "REDUCED_MOBILITY", "OTHER"] as const;
 export type DisabilityType = (typeof DISABILITY_TYPES)[number];
+
+/** Registro em conselho de classe (CRM, CRMV, CREA, OAB, COREN etc.). */
+export interface RegistroConselho {
+  conselho: string;
+  numero: string;
+  uf?: string | null;
+  validade?: string | null;
+}
+
+/** Documentos pessoais da conta (iguais para todos os perfis). Na leitura comum os números chegam mascarados. */
+export interface DocumentosPessoais {
+  cpf?: string | null;
+  rgNumero?: string | null;
+  rgOrgaoEmissor?: string | null;
+  rgUf?: string | null;
+  rgDataEmissao?: string | null;
+  ctpsNumero?: string | null;
+  ctpsSerie?: string | null;
+  ctpsUf?: string | null;
+  ctpsDigital?: boolean | null;
+  passaporteNumero?: string | null;
+  passaportePais?: string | null;
+  passaporteValidade?: string | null;
+  rnmNumero?: string | null;
+  rnmValidade?: string | null;
+  cnhNumero?: string | null;
+  cnhCategoria?: string | null;
+  cnhValidade?: string | null;
+  tituloEleitorNumero?: string | null;
+  tituloEleitorZona?: string | null;
+  tituloEleitorSecao?: string | null;
+  pisNumero?: string | null;
+  reservistaNumero?: string | null;
+  cnsNumero?: string | null;
+  conselhos?: RegistroConselho[] | null;
+}

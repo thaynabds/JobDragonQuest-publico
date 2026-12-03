@@ -14,6 +14,7 @@ const api = vi.hoisted(() => ({
   deleteProfile: vi.fn(),
   profile: vi.fn(),
   profileDocuments: vi.fn(),
+  documentos: vi.fn(),
 }));
 vi.mock("../api/endpoints", () => ({ api }));
 
@@ -82,6 +83,7 @@ const saved: Profile = {
 beforeEach(() => {
   Object.values(api).forEach((mock) => mock.mockReset());
   api.profileDocuments.mockResolvedValue({ data: [] });
+  api.documentos.mockResolvedValue({ data: null });
 });
 
 describe("nomes de idiomas e países", () => {
