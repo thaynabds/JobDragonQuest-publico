@@ -15,6 +15,7 @@ const NOVAS = [
   "jobdragon_acessibilidade_ver",
   "jobdragon_plano_ver",
   "jobdragon_carreira_competencias",
+  "jobdragon_triagem_ver",
 ];
 
 function fake() {
