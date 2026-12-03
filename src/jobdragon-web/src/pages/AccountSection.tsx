@@ -142,6 +142,7 @@ export function AccountSection() {
       <form onSubmit={(event) => run(event, async () => { await api.deleteAccount(deletePassword); await logout(); })}>
         <h3>{t("account.deleteTitle")}</h3>
         <p className="muted small">{t("account.deleteWarning")}</p>
+        <Notice tone="info">{t("account.inactivityRule")}</Notice>
         <Field label={t("auth.password")}><PasswordInput value={deletePassword} required maxLength={128} autoComplete="current-password" onChange={(e) => setDeletePassword(e.target.value)} /></Field>
         <Button type="submit" disabled={busy || !deletePassword}>{t("account.delete")}</Button>
       </form>

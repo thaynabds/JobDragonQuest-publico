@@ -1072,6 +1072,7 @@ export const es: Messages = {
   "contests.confidence.MEDIUM": "Confianza media (puede ser homónimo)",
   "account.deleteTitle": "Eliminar cuenta",
   "account.deleteWarning": "La cuenta se detiene al instante. Si vuelves a entrar en 7 días, la eliminación se cancela; después, todo se borra para siempre y no se puede recuperar. Descarga tus datos antes.",
+  "account.inactivityRule": "Las cuentas que pasan 90 días sin entrar y sin suscripción paga se eliminan, junto con todos sus datos. Los avisos por correo empiezan a los 20 días sin entrar. Para mantener la cuenta, basta con entrar.",
   "account.delete": "Eliminar mi cuenta",
   "privacy.title": "Mis datos",
   "privacy.storageTitle": "Espacio de archivos",

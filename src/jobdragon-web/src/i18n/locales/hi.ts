@@ -1053,6 +1053,7 @@ export const hi: Partial<Record<MessageKey, string>> = {
   "contests.confidence.MEDIUM": "मध्यम विश्वास (समनाम हो सकता है)",
   "account.deleteTitle": "खाता हटाएँ",
   "account.deleteWarning": "खाता तुरंत रुक जाएगा। 7 दिनों के भीतर फिर से लॉगिन करने पर हटाना रद्द हो जाता है; उसके बाद सब कुछ स्थायी रूप से मिट जाएगा और वापस नहीं आएगा। पहले अपना डेटा डाउनलोड कर लें।",
+  "account.inactivityRule": "Accounts that go 90 days without signing in and have no paid subscription are deleted, together with all their data. Email warnings start at 20 days without signing in. To keep your account, just sign in.",
   "account.delete": "मेरा खाता हटाएँ",
   "privacy.title": "मेरा डेटा",
   "privacy.storageTitle": "फ़ाइल स्थान",
