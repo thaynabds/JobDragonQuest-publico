@@ -39,6 +39,11 @@ if has '(^src/jobdragon-api/src/test/|\.test\.(ts|tsx|js|mjs)$|(^|/)test_[^/]*\.
   node scripts/verificar/contar-testes.mjs --atualizar >/dev/null
   git add README.md README.en.md README.es.md
 fi
+# Extensão mudou: regenera o zip do site para ele não ficar diferente do código.
+if has '^extensao-navegador/'; then
+  node scripts/extensao/empacotar.mjs >/dev/null
+  git add src/jobdragon-web/public/extensao-jobdragon.zip
+fi
 if has '\.py$'; then
   if command -v ruff >/dev/null; then echo "pre-commit: Ruff..."; ruff check .
   else echo "pre-commit: Ruff não instalado (pip install ruff==0.17.1); o CI confere o Python." >&2; fi

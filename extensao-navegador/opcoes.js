@@ -6,7 +6,7 @@ document.getElementById("opcoes").addEventListener("submit", async (evento) => {
   const api = apiValida(document.getElementById("api").value);
   const token = tokenValido(document.getElementById("token").value);
   if (!api) {
-    situacao.textContent = "Use http://127.0.0.1:PORTA, http://localhost:PORTA ou https://seu-servidor, sem caminho.";
+    situacao.textContent = "Use https://jobdragon.works (padrão) ou, em desenvolvimento, http://127.0.0.1:PORTA, sem caminho.";
     return;
   }
   if (!token) {
