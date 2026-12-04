@@ -560,6 +560,18 @@ export const TOOLS = [
         })),
       }),
   }),
+  tool({
+    name: "jobdragon_ligar_fontes",
+    title: "Ligar ou desligar fontes vigiadas",
+    description: "Liga ou desliga fontes vigiadas (uma ou mais) pelo id. Fonte desligada não é coletada até ser ligada de novo.",
+    schema: z.object({ ids: z.array(id).min(1).max(50), ativa: z.boolean() }),
+    readOnly: false,
+    run: (client, args) =>
+      client.request("POST", apiPath(["sources", "bulk-update"]), {
+        sourceIds: args.ids,
+        enabled: args.ativa,
+      }),
+  }),
   // Telas da conta além de vagas e candidaturas. Sempre só da pessoa dona do token (o servidor resolve a conta pelo token).
   // Fora de propósito: senha, 2FA, códigos de recuperação, tokens, exclusão e exportação de conta: ficam só no painel.
   tool({
