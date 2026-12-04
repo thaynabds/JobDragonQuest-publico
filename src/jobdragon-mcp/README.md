@@ -28,7 +28,7 @@ Servidor MCP (stdio) para uma IA usar o Job Dragon que roda no seu computador. O
 
 ## Ferramentas
 
-`jobdragon_resumo`, `jobdragon_pendencias`, `jobdragon_avisos`, `jobdragon_marcar_aviso_lido`, `jobdragon_listar_perfis`, `jobdragon_listar_vagas`, `jobdragon_ver_vaga`, `jobdragon_compatibilidade`, `jobdragon_cadastrar_vaga`, `jobdragon_listar_candidaturas`, `jobdragon_ver_candidatura`, `jobdragon_registrar_candidatura`, `jobdragon_atualizar_etapa`, `jobdragon_adicionar_nota`, `jobdragon_listar_fontes`, `jobdragon_coletar_fonte` e `jobdragon_cadastrar_fontes`.
+`jobdragon_resumo`, `jobdragon_pendencias`, `jobdragon_avisos`, `jobdragon_marcar_aviso_lido`, `jobdragon_listar_perfis`, `jobdragon_listar_vagas`, `jobdragon_ver_vaga`, `jobdragon_compatibilidade`, `jobdragon_cadastrar_vaga`, `jobdragon_listar_candidaturas`, `jobdragon_ver_candidatura`, `jobdragon_registrar_candidatura`, `jobdragon_atualizar_etapa`, `jobdragon_adicionar_nota`, `jobdragon_listar_fontes`, `jobdragon_coletar_fonte`, `jobdragon_cadastrar_fontes` e `jobdragon_ligar_fontes`.
 
 ## Segurança
 

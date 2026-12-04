@@ -201,6 +201,16 @@ describe("ferramentas", () => {
     ).toBe(false);
   });
 
+  it("ligar fontes só aceita ids de fonte (UUID) e true/false, e chama o lote da API", async () => {
+    const request = vi.fn().mockResolvedValue([]);
+    const client: Client = { request };
+    expect(byName.jobdragon_ligar_fontes!.schema.safeParse({ ids: ["../../me"], ativa: true }).success).toBe(false);
+    expect(byName.jobdragon_ligar_fontes!.schema.safeParse({ ids: [ID], ativa: "sim" }).success).toBe(false);
+    expect(byName.jobdragon_ligar_fontes!.schema.safeParse({ ids: [], ativa: true }).success).toBe(false);
+    await byName.jobdragon_ligar_fontes!.run(client, { ids: [ID], ativa: false } as never);
+    expect(request).toHaveBeenCalledWith("POST", "/api/v1/sources/bulk-update", { sourceIds: [ID], enabled: false });
+  });
+
   it("mudança de etapa sempre entra como agente e cadastro usa chave de idempotência", async () => {
     const request = vi.fn().mockResolvedValue({});
     const client: Client = { request };
