@@ -7,7 +7,10 @@ export const ARQUIVO_EXTENSAO = "/extensao-jobdragon.zip";
 /** Página da extensão no Firefox (Mozilla Add-ons). Instala com um clique, inclusive no Firefox para Android. */
 export const LOJA_FIREFOX = "https://addons.mozilla.org/pt-BR/firefox/addon/job-dragon/";
 
-type Texto = { titulo: string; intro: string; baixar: string; firefox: string; passos: string[]; atualizar: string };
+/** Página da extensão na Chrome Web Store. Instala com um clique no Chrome, Edge e navegadores Chromium. */
+export const LOJA_CHROME = "https://chromewebstore.google.com/detail/job-dragon-candidatura-em/ljjdmihmffgdmpllcodjaobenalomihn";
+
+type Texto = { titulo: string; intro: string; baixar: string; firefox: string; chrome: string; passos: string[]; atualizar: string };
 
 /** Textos do cartão em cada idioma do painel (mesmas chaves em todos). */
 const TEXTOS: Record<string, Texto> = {
@@ -16,6 +19,7 @@ const TEXTOS: Record<string, Texto> = {
     intro: "A extensão preenche os formulários de candidatura com o seu perfil. É gratuita e não passa por loja: você baixa o arquivo e instala no seu navegador.",
     baixar: "Baixar a extensão (.zip)",
     firefox: "Instalar no Firefox (um clique)",
+    chrome: "Instalar no Chrome (um clique)",
     passos: [
       "Baixe o arquivo e descompacte-o numa pasta fixa. Não apague essa pasta depois da instalação.",
       "No Chrome, Edge ou Brave, abra chrome://extensions (ou edge://extensions), ligue o “Modo do desenvolvedor” e clique em “Carregar sem compactação”. Escolha a pasta descompactada.",
@@ -29,6 +33,7 @@ const TEXTOS: Record<string, Texto> = {
     intro: "The extension fills in application forms with your profile. It is free and not distributed through a paid store: you download the file and install it in your browser.",
     baixar: "Download the extension (.zip)",
     firefox: "Install in Firefox (one click)",
+    chrome: "Install in Chrome (one click)",
     passos: [
       "Download the file and unzip it into a folder you will keep. Do not delete that folder after installing.",
       "In Chrome, Edge or Brave, open chrome://extensions (or edge://extensions), turn on “Developer mode” and click “Load unpacked”. Choose the unzipped folder.",
@@ -42,6 +47,7 @@ const TEXTOS: Record<string, Texto> = {
     intro: "La extensión completa los formularios de postulación con tu perfil. Es gratuita y no pasa por una tienda: descargas el archivo e instalas en tu navegador.",
     baixar: "Descargar la extensión (.zip)",
     firefox: "Instalar en Firefox (un clic)",
+    chrome: "Instalar en Chrome (un clic)",
     passos: [
       "Descarga el archivo y descomprímelo en una carpeta fija. No borres esa carpeta después de instalar.",
       "En Chrome, Edge o Brave, abre chrome://extensions (o edge://extensions), activa el “Modo de desarrollador” y haz clic en “Cargar extensión sin empaquetar”. Elige la carpeta descomprimida.",
@@ -55,6 +61,7 @@ const TEXTOS: Record<string, Texto> = {
     intro: "L'extension remplit les formulaires de candidature avec votre profil. Elle est gratuite et ne passe pas par une boutique : vous téléchargez le fichier et l'installez dans votre navigateur.",
     baixar: "Télécharger l'extension (.zip)",
     firefox: "Installer dans Firefox (un clic)",
+    chrome: "Installer dans Chrome (un clic)",
     passos: [
       "Téléchargez le fichier et décompressez-le dans un dossier fixe. Ne supprimez pas ce dossier après l'installation.",
       "Dans Chrome, Edge ou Brave, ouvrez chrome://extensions (ou edge://extensions), activez le « Mode développeur » et cliquez sur « Charger l'extension non empaquetée ». Choisissez le dossier décompressé.",
@@ -68,6 +75,7 @@ const TEXTOS: Record<string, Texto> = {
     intro: "L'estensione compila i moduli di candidatura con il tuo profilo. È gratuita e non passa da uno store: scarichi il file e lo installi nel browser.",
     baixar: "Scarica l'estensione (.zip)",
     firefox: "Installa su Firefox (un clic)",
+    chrome: "Installa su Chrome (un clic)",
     passos: [
       "Scarica il file e decomprimilo in una cartella fissa. Non eliminare quella cartella dopo l'installazione.",
       "In Chrome, Edge o Brave, apri chrome://extensions (o edge://extensions), attiva la “Modalità sviluppatore” e clicca su “Carica estensione non pacchettizzata”. Scegli la cartella decompressa.",
@@ -81,6 +89,7 @@ const TEXTOS: Record<string, Texto> = {
     intro: "该扩展会用你的个人资料填写申请表。它免费，不通过应用商店分发：你下载文件后装进浏览器即可。",
     baixar: "下载扩展（.zip）",
     firefox: "在 Firefox 中安装（一键）",
+    chrome: "在 Chrome 中安装（一键）",
     passos: [
       "下载文件并解压到一个固定的文件夹。安装后请不要删除该文件夹。",
       "在 Chrome、Edge 或 Brave 中，打开 chrome://extensions（或 edge://extensions），开启“开发者模式”，点击“加载已解压的扩展程序”，选择解压后的文件夹。",
@@ -94,6 +103,7 @@ const TEXTOS: Record<string, Texto> = {
     intro: "この拡張機能は、あなたのプロフィールで応募フォームを自動入力します。無料で、ストアは通しません。ファイルをダウンロードしてブラウザにインストールします。",
     baixar: "拡張機能をダウンロード（.zip）",
     firefox: "Firefox にインストール（ワンクリック）",
+    chrome: "Chrome にインストール（ワンクリック）",
     passos: [
       "ファイルをダウンロードし、固定のフォルダに解凍してください。インストール後もそのフォルダは削除しないでください。",
       "Chrome、Edge、Brave では chrome://extensions（または edge://extensions）を開き、「デベロッパー モード」をオンにして「パッケージ化されていない拡張機能を読み込む」をクリックします。解凍したフォルダを選んでください。",
@@ -107,6 +117,7 @@ const TEXTOS: Record<string, Texto> = {
     intro: "यह एक्सटेंशन आपकी प्रोफ़ाइल से आवेदन फ़ॉर्म भरता है। यह मुफ़्त है और किसी स्टोर से नहीं आता: आप फ़ाइल डाउनलोड करके अपने ब्राउज़र में इंस्टॉल करती हैं।",
     baixar: "एक्सटेंशन डाउनलोड करें (.zip)",
     firefox: "Firefox में इंस्टॉल करें (एक क्लिक)",
+    chrome: "Chrome में इंस्टॉल करें (एक क्लिक)",
     passos: [
       "फ़ाइल डाउनलोड करके उसे एक स्थायी फ़ोल्डर में अनज़िप करें। इंस्टॉल के बाद वह फ़ोल्डर न हटाएँ।",
       "Chrome, Edge या Brave में chrome://extensions (या edge://extensions) खोलें, “डेवलपर मोड” चालू करें और “अनपैक्ड लोड करें” दबाएँ। अनज़िप किया हुआ फ़ोल्डर चुनें।",
@@ -120,6 +131,7 @@ const TEXTOS: Record<string, Texto> = {
     intro: "تملأ الإضافة نماذج التقديم بملفك الشخصي. وهي مجانية ولا تمر عبر متجر: تنزّل الملف وتثبّته في متصفحك.",
     baixar: "تنزيل الإضافة (.zip)",
     firefox: "التثبيت في Firefox (نقرة واحدة)",
+    chrome: "التثبيت في Chrome (نقرة واحدة)",
     passos: [
       "نزّل الملف وفكّ ضغطه في مجلد ثابت. لا تحذف هذا المجلد بعد التثبيت.",
       "في Chrome أو Edge أو Brave، افتح chrome://extensions (أو edge://extensions)، وفعّل «وضع المطوّر»، واضغط «تحميل إضافة غير مضغوطة». اختر المجلد بعد فك الضغط.",
@@ -133,6 +145,7 @@ const TEXTOS: Record<string, Texto> = {
     intro: "এই এক্সটেনশন আপনার প্রোফাইল দিয়ে আবেদন ফর্ম পূরণ করে। এটি বিনামূল্যে এবং কোনো স্টোরের মাধ্যমে আসে না: ফাইলটি ডাউনলোড করে আপনার ব্রাউজারে ইনস্টল করুন।",
     baixar: "এক্সটেনশন ডাউনলোড করুন (.zip)",
     firefox: "Firefox-এ ইনস্টল করুন (এক ক্লিকে)",
+    chrome: "Chrome-এ ইনস্টল করুন (এক ক্লিকে)",
     passos: [
       "ফাইলটি ডাউনলোড করে একটি নির্দিষ্ট ফোল্ডারে আনজিপ করুন। ইনস্টলের পরে ওই ফোল্ডার মুছবেন না।",
       "Chrome, Edge বা Brave-এ chrome://extensions (বা edge://extensions) খুলুন, “Developer mode” চালু করুন এবং “Load unpacked” ক্লিক করুন। আনজিপ করা ফোল্ডারটি বেছে নিন।",
@@ -146,6 +159,7 @@ const TEXTOS: Record<string, Texto> = {
     intro: "Расширение заполняет формы отклика вашим профилем. Оно бесплатное и распространяется не через магазин: вы скачиваете файл и устанавливаете его в свой браузер.",
     baixar: "Скачать расширение (.zip)",
     firefox: "Установить в Firefox (в один клик)",
+    chrome: "Установить в Chrome (в один клик)",
     passos: [
       "Скачайте файл и распакуйте его в постоянную папку. Не удаляйте эту папку после установки.",
       "В Chrome, Edge или Brave откройте chrome://extensions (или edge://extensions), включите «Режим разработчика» и нажмите «Загрузить распакованное расширение». Выберите распакованную папку.",
@@ -159,6 +173,7 @@ const TEXTOS: Record<string, Texto> = {
     intro: "Ekstensi ini mengisi formulir lamaran dengan profil Anda. Gratis dan tidak melalui toko: Anda mengunduh berkas lalu memasangnya di peramban.",
     baixar: "Unduh ekstensi (.zip)",
     firefox: "Pasang di Firefox (satu klik)",
+    chrome: "Pasang di Chrome (satu klik)",
     passos: [
       "Unduh berkas dan ekstrak ke folder tetap. Jangan hapus folder itu setelah dipasang.",
       "Di Chrome, Edge, atau Brave, buka chrome://extensions (atau edge://extensions), nyalakan “Mode pengembang”, lalu klik “Muat tanpa kemasan”. Pilih folder hasil ekstraksi.",
@@ -172,6 +187,7 @@ const TEXTOS: Record<string, Texto> = {
     intro: "یہ ایکسٹینشن آپ کے پروفائل سے درخواست کے فارم بھرتی ہے۔ یہ مفت ہے اور کسی اسٹور سے نہیں آتی: آپ فائل ڈاؤن لوڈ کر کے اپنے براؤزر میں انسٹال کرتے ہیں۔",
     baixar: "ایکسٹینشن ڈاؤن لوڈ کریں (.zip)",
     firefox: "Firefox میں انسٹال کریں (ایک کلک)",
+    chrome: "Chrome میں انسٹال کریں (ایک کلک)",
     passos: [
       "فائل ڈاؤن لوڈ کریں اور اسے ایک مستقل فولڈر میں ان زپ کریں۔ انسٹال کرنے کے بعد وہ فولڈر نہ حذف کریں۔",
       "Chrome، Edge یا Brave میں chrome://extensions (یا edge://extensions) کھولیں، “Developer mode” آن کریں اور “Load unpacked” دبائیں۔ ان زپ کیا ہوا فولڈر چنیں۔",
@@ -199,6 +215,7 @@ export function InstalarExtensao() {
       <p>{texto.intro}</p>
       <p>
         <a className="btn btn-primary" href={LOJA_FIREFOX} target="_blank" rel="noopener noreferrer" data-tour="instalar-firefox">{texto.firefox}</a>{" "}
+        <a className="btn btn-primary" href={LOJA_CHROME} target="_blank" rel="noopener noreferrer" data-tour="instalar-chrome">{texto.chrome}</a>{" "}
         <a className="btn" href={ARQUIVO_EXTENSAO} download data-tour="baixar-extensao">{texto.baixar}</a>
       </p>
       <ol>
