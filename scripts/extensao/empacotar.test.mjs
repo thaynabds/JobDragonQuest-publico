@@ -34,6 +34,13 @@ test("lojas e site não levam permissão de localhost; o manifest de desenvolvim
   }
 });
 
+test("a descrição cabe no limite da Chrome Web Store (132 caracteres) em todos os pacotes", () => {
+  for (const alvo of ["chrome", "firefox"]) {
+    const d = manifestPara(BASE, alvo).description;
+    assert.ok(d.length <= 132, `${alvo}: descrição com ${d.length} caracteres (máximo 132)`);
+  }
+});
+
 test("Chrome usa service worker; Firefox usa background.scripts, id próprio e declara os dados enviados", () => {
   const chrome = manifestPara(BASE, "chrome");
   assert.equal(chrome.background.service_worker, "background.js");

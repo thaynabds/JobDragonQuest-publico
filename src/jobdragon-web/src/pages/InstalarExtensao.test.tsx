@@ -4,7 +4,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { I18nProvider } from "../i18n/I18nContext";
-import { ARQUIVO_EXTENSAO, InstalarExtensao } from "./InstalarExtensao";
+import { ARQUIVO_EXTENSAO, InstalarExtensao, LOJA_FIREFOX } from "./InstalarExtensao";
 
 describe("instalação da extensão", () => {
   it("oferece o download do arquivo que existe no site", () => {
@@ -13,6 +13,15 @@ describe("instalação da extensão", () => {
     expect(link.getAttribute("href")).toBe(ARQUIVO_EXTENSAO);
     expect(link.hasAttribute("download")).toBe(true);
     expect(existsSync(join(process.cwd(), "public", ARQUIVO_EXTENSAO))).toBe(true);
+  });
+
+  it("aponta para a página oficial da extensão no Firefox, em nova aba e com link seguro", () => {
+    render(<I18nProvider initial="pt-BR"><InstalarExtensao /></I18nProvider>);
+    const link = screen.getByRole("link", { name: "Instalar no Firefox (um clique)" });
+    expect(link.getAttribute("href")).toBe("https://addons.mozilla.org/pt-BR/firefox/addon/job-dragon/");
+    expect(link.getAttribute("href")).toBe(LOJA_FIREFOX);
+    expect(link.getAttribute("target")).toBe("_blank");
+    expect(link.getAttribute("rel")).toContain("noopener");
   });
 
   it("o zip publicado traz o manifesto da extensão com a versão atual", () => {
