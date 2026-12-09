@@ -4,11 +4,15 @@ import { useI18n } from "../i18n/I18nContext";
 /** Arquivo da extensão, servido pelo próprio site (grátis: sem loja paga). Gerado a partir de extensao-navegador/. */
 export const ARQUIVO_EXTENSAO = "/extensao-jobdragon.zip";
 
+/** Página da extensão no Firefox (Mozilla Add-ons). Instala com um clique, inclusive no Firefox para Android. */
+export const LOJA_FIREFOX = "https://addons.mozilla.org/pt-BR/firefox/addon/job-dragon/";
+
 const TEXTOS = {
   pt: {
     titulo: "Instalar a extensão do navegador",
     intro: "A extensão preenche os formulários de candidatura com o seu perfil. É gratuita e não passa por loja: você baixa o arquivo e instala no seu navegador.",
     baixar: "Baixar a extensão (.zip)",
+    firefox: "Instalar no Firefox (um clique)",
     passos: [
       "Baixe o arquivo e descompacte-o numa pasta fixa. Não apague essa pasta depois da instalação.",
       "No Chrome, Edge ou Brave, abra chrome://extensions (ou edge://extensions), ligue o “Modo do desenvolvedor” e clique em “Carregar sem compactação”. Escolha a pasta descompactada.",
@@ -21,6 +25,7 @@ const TEXTOS = {
     titulo: "Install the browser extension",
     intro: "The extension fills in application forms with your profile. It is free and not distributed through a paid store: you download the file and install it in your browser.",
     baixar: "Download the extension (.zip)",
+    firefox: "Install in Firefox (one click)",
     passos: [
       "Download the file and unzip it into a folder you will keep. Do not delete that folder after installing.",
       "In Chrome, Edge or Brave, open chrome://extensions (or edge://extensions), turn on “Developer mode” and click “Load unpacked”. Choose the unzipped folder.",
@@ -38,7 +43,10 @@ export function InstalarExtensao() {
   return (
     <Card title={texto.titulo}>
       <p>{texto.intro}</p>
-      <p><a className="btn btn-primary" href={ARQUIVO_EXTENSAO} download data-tour="baixar-extensao">{texto.baixar}</a></p>
+      <p>
+        <a className="btn btn-primary" href={LOJA_FIREFOX} target="_blank" rel="noopener noreferrer" data-tour="instalar-firefox">{texto.firefox}</a>{" "}
+        <a className="btn" href={ARQUIVO_EXTENSAO} download data-tour="baixar-extensao">{texto.baixar}</a>
+      </p>
       <ol>
         {texto.passos.map((passo) => (
           <li key={passo}>{passo}</li>
