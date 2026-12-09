@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
+import { LOCALES } from "../i18n/messages";
 import { I18nProvider } from "../i18n/I18nContext";
 import { ARQUIVO_EXTENSAO, InstalarExtensao, LOJA_FIREFOX } from "./InstalarExtensao";
 
@@ -27,5 +28,18 @@ describe("instalação da extensão", () => {
   it("o zip publicado traz o manifesto da extensão com a versão atual", () => {
     const zip = readFileSync(join(process.cwd(), "public", ARQUIVO_EXTENSAO));
     expect(zip.includes(Buffer.from("jobdragon-extensao/manifest.json"))).toBe(true);
+  });
+
+  it("o cartão tem título, passos e botões em todos os idiomas do painel", () => {
+    for (const idioma of Object.keys(LOCALES)) {
+      const { unmount } = render(<I18nProvider initial={idioma as never}><InstalarExtensao /></I18nProvider>);
+      const links = document.querySelectorAll("a.btn");
+      expect(links.length, `botões em ${idioma}`).toBe(2);
+      expect(document.querySelectorAll("ol li").length, `passos em ${idioma}`).toBe(4);
+      for (const el of document.querySelectorAll("h2, p, li, a.btn")) {
+        expect(el.textContent?.trim().length, `texto vazio em ${idioma}`).toBeGreaterThan(0);
+      }
+      unmount();
+    }
   });
 });
